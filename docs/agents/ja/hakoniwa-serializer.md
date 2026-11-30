@@ -1,5 +1,18 @@
 # 箱庭用DataPortインターフェースとシリアライザ
 
+## C++ 版の通信プラグイン
+
+`examples/hakoniwa_transport/` に Python 版と C++ 版の汎用 PDU 転送実装を収録する。C++ プラグイン単体は次のコマンドでビルドする。型変換とドローン操作 RTC が必要な場合は、同じ CMake コマンドのソースに `examples/hakoniwa_transport/cpp` を指定し、`-DBUILD_TESTING=OFF` を付けて別の出力先にビルドする。
+
+```bash
+cmake -S examples/hakoniwa_transport -B build/hakoniwa-transport -DHAKONIWA_ROOT="$HAKONIWA_ROOT"
+cmake --build build/hakoniwa-transport
+```
+
+WSL2／Ubuntu の C++ RTC では `manager.modules.load_path` をビルド出力先に設定し、`HakoniwaTransport.so` と対象の型変換モジュールを `manager.modules.preload` に指定する。ドローン例の型変換は `DronePduSerializers.so` であり、`hakoniwa:drone:{pose,takeoff,move,land}:legacy` を登録する。各単一ポート接続に `dataport.interface_type=hakoniwa`、`dataport.marshaling_type`、`dataport.hakoniwa.robot`、`dataport.hakoniwa.channel`、`dataport.hakoniwa.pdu_size` を設定する。OutPort は push、InPort は pull を使う。
+
+ドローンの離陸・移動・着陸は成功応答と座標変化を PDU で確認する。WebSocket ブリッジはシミュレーション開始前に登録する。`Drone/pos` と `Drone/motor` を送る構成では、Three.js ビューアに `viewer-config-legacy.json` を指定する。`DroneVisualStateArray` を送る構成には `viewer-config-fleets.json` を指定する。HTTP 応答と WebSocket 接続に加え、ビューア設定に対応する位置フレームをデコードして座標を確認する。
+
 モジュール登録とコネクタ生成は RTC のライフサイクルコールバックに組み込まない。実際の接続と転送を確認してから稼働を報告する。
 
 このガイドは [AGENTS.md](../../../AGENTS.md) の必須手順の一部です。箱庭用の転送プラグイン、型変換、シリアライザを作成・変更するときに読みます。

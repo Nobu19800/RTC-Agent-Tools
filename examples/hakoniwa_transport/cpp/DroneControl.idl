@@ -1,0 +1,36 @@
+module DroneControl {
+  struct Stamp { unsigned long sec; unsigned long nsec; };
+  struct CommandState { boolean request; boolean result; long result_code; };
+  struct TimedPose {
+    Stamp tm;
+    double x;
+    double y;
+    double z;
+    double roll;
+    double pitch;
+    double yaw;
+  };
+  struct TimedTakeoff {
+    Stamp tm;
+    CommandState status;
+    double height;
+    double speed;
+    double yaw_deg;
+  };
+  struct TimedMove {
+    Stamp tm;
+    CommandState status;
+    double x;
+    double y;
+    double z;
+    double speed;
+    double yaw_deg;
+  };
+  struct TimedLand {
+    Stamp tm;
+    CommandState status;
+    double height;
+    double speed;
+    double yaw_deg;
+  };
+};

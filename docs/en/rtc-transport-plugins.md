@@ -6,7 +6,8 @@ RTCs use typed DataPorts. Each connection selects a serializer and deserializer 
 
 | Integration | Type conversion | Communication interface |
 | --- | --- | --- |
-| RTC–Hakoniwa | `HakoniwaSerializer.py` converts between RTC values and PDU bytes | `HakoniwaTransport.py` registers `hakoniwa` and reads or writes native PDUs |
+| RTC–Hakoniwa (Python) | `HakoniwaSerializer.py` converts between RTC values and PDU bytes | `HakoniwaTransport.py` registers `hakoniwa` and reads or writes native PDUs |
+| RTC–Hakoniwa (C++) | `DronePduSerializers` converts pose, takeoff, move, and land types to and from legacy PDUs | `HakoniwaTransport` registers `hakoniwa` and transfers PDU bytes through the Foundation C API |
 | RTC–ROS 2 (Python) | Converters registered by `ROS2Transport.py` for supported ROS message types | `ros2`. The reference implementation publishes and subscribes through `rclpy` |
 | RTC–ROS 2 (C++) | ROS 2-compatible converters registered by `ROS2Transport` | `fast-rtps` from `FastRTPSTransport`, or `fast-dds` from a compatible `FastDDSTransport` build |
 
@@ -15,11 +16,18 @@ RTCs use typed DataPorts. Each connection selects a serializer and deserializer 
 | Direction | Data path |
 | --- | --- |
 | RTC to Hakoniwa | RTC OutPort → serializer → `hakoniwa` InPortConsumer → PDU write → asset |
-| Hakoniwa to RTC | Asset → PDU read → `hakoniwa` InPortProvider → deserializer → RTC InPort |
+| Hakoniwa to RTC (Python) | Asset → PDU read → `hakoniwa` InPortProvider → deserializer → RTC InPort |
+| Hakoniwa to RTC (C++) | Asset → PDU read → `hakoniwa` OutPortConsumer → deserializer → RTC InPort |
 
 The example maps `RTC::TimedVelocity3D` fields `vx, vy, vz` to Twist `linear.x, y, z` and `vr, vp, va` to `angular.x, y, z`. The `raw48` format contains six little-endian double-precision values. The `metadata72` format adds a 24-byte header to the same payload. Twist has no acquisition timestamp, so the example sets the received RTC timestamp to zero. This mapping carries velocity. A PDU that uses Twist for pose needs its own mapping. [Serializer implementation](../../examples/hakoniwa_transport/HakoniwaSerializer.py)
 
 Load both plugins from the RTC's `rtc.conf`. Set `dataport.interface_type: hakoniwa` and the matching serializer, for example `dataport.marshaling_type: hakoniwa:geometry_msgs/Twist:raw48`. Match the robot name, channel ID, capacity, and layout to the asset. Prepare the Conductor and PDU region before connecting. When the asset exposes no CORBA port, use the verified single-port connection procedure on the RTC endpoint. [Transport implementation](../../examples/hakoniwa_transport/HakoniwaTransport.py) · [Connection contract and configuration](../agents/en/hakoniwa-serializer.md)
+
+### C++ plugins
+
+Build `examples/hakoniwa_transport/cpp` with CMake using the OpenRTM-aist and Hakoniwa Foundation development environments. Set `HAKONIWA_ROOT` to the Foundation installation. In the RTC configuration, point `manager.modules.load_path` to the build output and set `manager.modules.preload: HakoniwaTransport.so, DronePduSerializers.so`.
+
+Use `push` to write PDUs from an RTC OutPort and `pull` to read PDUs into an RTC InPort. For each connection, set `dataport.interface_type=hakoniwa`, its `dataport.marshaling_type`, and the properties `dataport.hakoniwa.robot`, `dataport.hakoniwa.channel`, and `dataport.hakoniwa.pdu_size`. The drone mappings use `hakoniwa:drone:{pose,takeoff,move,land}:legacy`. The matching IDL types are in `DroneControl.idl`. [C++ implementation](../../examples/hakoniwa_transport/cpp/)
 
 ## RTC–ROS 2 node
 

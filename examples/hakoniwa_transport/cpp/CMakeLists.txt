@@ -15,6 +15,28 @@ if(DRONE_BUILD_RTC)
     ${OPENRTM_INCLUDE_DIRS} "${HAKONIWA_ROOT}/include/hakoniwa" "${PDU_INCLUDE}")
   target_link_libraries(DroneJoystickAdapterCpp PRIVATE
     "${HAKONIWA_ASSETS}" RTC2 omniORB4 omniDynamic4 omnithread Threads::Threads)
+
+  find_program(OMNIIDL_EXECUTABLE omniidl REQUIRED)
+  set(DRONE_IDL_OUTPUTS DroneControl.hh DroneControlSK.cc DroneControlDynSK.cc)
+  add_custom_command(OUTPUT ${DRONE_IDL_OUTPUTS}
+    COMMAND "${OMNIIDL_EXECUTABLE}" -bcxx -Wba "${CMAKE_CURRENT_SOURCE_DIR}/DroneControl.idl"
+    DEPENDS DroneControl.idl VERBATIM)
+  add_library(DroneControlTypes SHARED DroneControlSK.cc DroneControlDynSK.cc)
+  target_include_directories(DroneControlTypes PUBLIC "${CMAKE_CURRENT_BINARY_DIR}")
+  target_link_libraries(DroneControlTypes PRIVATE omniORB4 omniDynamic4 omnithread)
+
+  add_subdirectory(.. hakoniwa-transport)
+  set_target_properties(HakoniwaTransport PROPERTIES LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
+  add_library(DronePduSerializers MODULE DronePduSerializers.cpp)
+  set_target_properties(DronePduSerializers PROPERTIES PREFIX "")
+  add_executable(DroneJoystickPduAdapter DroneJoystickPduAdapter.cpp)
+  foreach(target DronePduSerializers DroneJoystickPduAdapter)
+    target_include_directories(${target} PRIVATE ${OPENRTM_INCLUDE_DIRS})
+    target_link_libraries(${target} PRIVATE RTC2 omniORB4 omniDynamic4 omnithread Threads::Threads)
+  endforeach()
+  target_include_directories(DronePduSerializers PRIVATE "${PDU_INCLUDE}")
+  target_link_libraries(DronePduSerializers PRIVATE DroneControlTypes)
+  target_link_libraries(DroneJoystickPduAdapter PRIVATE DroneControlTypes)
 endif()
 
 include(CTest)

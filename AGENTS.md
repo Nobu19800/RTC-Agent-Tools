@@ -77,7 +77,21 @@ Determine module identity from `components[].data.moduleKind`: `rtc` is an RT-Co
 
 For RTC–Hakoniwa DataPort connections, follow the mandatory [mixed-connection contract and deployment procedure](docs/agents/hakoniwa-serializer.md).
 
+Use the repository's shared `hakoniwa` transport for the target OpenRTM runtime. The Python and C++ implementations are shipped together in `examples/hakoniwa_transport/`. Build the C++ transport against the target OpenRTM-aist and Hakoniwa Foundation. Preload the transport and selected type-specific codecs before creating RTCs. In C++, configure RTC-to-PDU connections as push and PDU-to-RTC connections as pull. Verify the live connectors, PDU responses, and simulator state changes. For systems with a WebSocket viewer, select a viewer configuration that matches the published PDU layout and confirm coordinate decoding.
+
 Run the approved modules as separate components wherever the design specifies them. For an RTC, verify its instance and live ports through the intended NameService. A test harness that calls a component's callbacks or writes PDUs directly may verify an individual layer. Record that scope and separately verify the approved runtime before reporting it operational. For simulator systems with a viewer, follow the [runtime guide](docs/agents/runtime.md) for registration order, restart, and shutdown.
+
+### Stop RTCs with a monitoring manager
+
+A Python OpenRTM manager that only monitors or controls RTCs in other processes has no locally managed RTCs. With the default automatic shutdown enabled, its ORB can close after about 20 seconds while a direct PDU monitor continues running. A later CORBA call can then fail with `BAD_INV_ORDER (ORBHasShutdown)`.
+
+Set `manager.shutdown_auto: NO` in the monitoring manager's dedicated configuration, or pass `-o manager.shutdown_auto:NO` when starting that manager. On a stop request, keep the monitoring ORB and RTC processes available while performing these steps:
+
+1. Deactivate the target RTCs in the appropriate order and confirm `INACTIVE_STATE` through their execution contexts.
+2. Disconnect the system's connectors and confirm that their profiles are removed.
+3. Shut down the monitoring manager with `manager.shutdown()` so that its ORB closes after the CORBA operations. Then stop the remaining system-owned processes and verify their exit and the closure of their listeners.
+
+When verifying this configuration, keep the monitor running beyond the configured automatic-shutdown interval before requesting a stop. Confirm deactivation and connector removal from their results and report any cleanup failure separately from process exit.
 
 The user-provided mixed-system JSON is format reference data, not authorization to implement or activate its sample system. Existing helpers such as `scripts/prepare_final_session.py` and `scripts/generate_runtime_batches.py` still expect the legacy format and example-specific metadata. Do not use them on version 2 input without adapting and verifying them, and do not rewrite an authoritative version 2 design into the old format to bypass that limitation.
 

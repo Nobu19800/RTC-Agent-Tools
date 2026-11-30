@@ -6,7 +6,8 @@ RTC は型付き DataPort を使い、接続ごとに型変換と通信方式を
 
 | 連携 | 型変換 | 通信インターフェース |
 | --- | --- | --- |
-| RTC–箱庭 | `HakoniwaSerializer.py` が RTC 型と PDU のバイト列を相互変換する | `HakoniwaTransport.py` が `hakoniwa` を登録し、ネイティブ PDU を読み書きする |
+| RTC–箱庭（Python） | `HakoniwaSerializer.py` が RTC 型と PDU のバイト列を相互変換する | `HakoniwaTransport.py` が `hakoniwa` を登録し、ネイティブ PDU を読み書きする |
+| RTC–箱庭（C++） | `DronePduSerializers` が位置・姿勢と離陸・移動・着陸の型を legacy PDU に変換する | `HakoniwaTransport` が `hakoniwa` を登録し、Foundation の C API で PDU を読み書きする |
 | RTC–ROS 2（Python） | `ROS2Transport.py` が登録する ROS メッセージ型別の変換を使います | `ros2`（参照実装は `rclpy` で配信・購読します） |
 | RTC–ROS 2（C++） | `ROS2Transport` が登録する ROS 2 互換の型変換を使う | `FastRTPSTransport` の `fast-rtps`、または対応ビルドで `FastDDSTransport` の `fast-dds` |
 
@@ -15,11 +16,18 @@ RTC は型付き DataPort を使い、接続ごとに型変換と通信方式を
 | 方向 | データの流れ |
 | --- | --- |
 | RTC → 箱庭 | RTC OutPort → シリアライザ → `hakoniwa` の InPortConsumer → PDU 書き込み → アセット |
-| 箱庭 → RTC | アセット → PDU 読み出し → `hakoniwa` の InPortProvider → デシリアライザ → RTC InPort |
+| 箱庭 → RTC（Python） | アセット → PDU 読み出し → `hakoniwa` の InPortProvider → デシリアライザ → RTC InPort |
+| 箱庭 → RTC（C++） | アセット → PDU 読み出し → `hakoniwa` の OutPortConsumer → デシリアライザ → RTC InPort |
 
 サンプルの変換器は `RTC::TimedVelocity3D` の `vx, vy, vz` を Twist の `linear.x, y, z` に、`vr, vp, va` を `angular.x, y, z` に割り当てます。`raw48` はリトルエンディアンの倍精度値6個、`metadata72` は同じ本体に24バイトのヘッダーを付けた形式です。Twist には取得時刻がないため、サンプルは受信時の RTC タイムスタンプをゼロにします。この変換は速度用で、位置・姿勢に Twist を使う PDU には別の対応付けが必要になります。 [シリアライザ実装](../examples/hakoniwa_transport/HakoniwaSerializer.py)
 
 対象 RTC の `rtc.conf` で両プラグインをロードします。接続時は `dataport.interface_type: hakoniwa` と、たとえば `dataport.marshaling_type: hakoniwa:geometry_msgs/Twist:raw48` を指定します。ロボット名、チャンネル ID、PDU 容量とレイアウトをアセット側に合わせます。接続前に Conductor と対象 PDU 領域を準備します。アセットが CORBA ポートを持たない場合は、対象 RTC のポートに対して確認済みの単一ポート接続手順を使います。 [通信プラグイン実装](../examples/hakoniwa_transport/HakoniwaTransport.py) · [接続契約と設定](agents/ja/hakoniwa-serializer.md)
+
+### C++ プラグイン
+
+OpenRTM-aist と箱庭 Foundation の開発環境で、`examples/hakoniwa_transport/cpp` を CMake でビルドします。`HAKONIWA_ROOT` には Foundation のインストール先を指定します。RTC の `rtc.conf` の `manager.modules.load_path` にビルド出力先を指定し、`manager.modules.preload: HakoniwaTransport.so, DronePduSerializers.so` で両方をロードします。
+
+RTC の OutPort は `push` で PDU を書き込み、InPort は `pull` で PDU を読み出します。各接続に `dataport.interface_type=hakoniwa`、対応する `dataport.marshaling_type`、`dataport.hakoniwa.robot`、`dataport.hakoniwa.channel`、`dataport.hakoniwa.pdu_size` を指定します。ドローン例の変換名は `hakoniwa:drone:{pose,takeoff,move,land}:legacy` です。変換対象の IDL は `DroneControl.idl` にあります。[C++ 実装](../examples/hakoniwa_transport/cpp/)
 
 ## RTC–ROS 2 ノード
 
