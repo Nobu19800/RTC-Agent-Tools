@@ -14,7 +14,7 @@ RTC-Agent-Tools を配置した作業フォルダのチャットで、エージ�
 
 返されたリンクを開き、何も配置されていないことを確認します。公開版では設計を公開セッションサービスに送るため、機密情報を含めないでください。ローカル連携を使う場合は登録から取得まで同じセッションサーバーを使用します。[ローカル連携手順](local-designer.md)
 
-JSON ファイルで渡す場合は、セッション登録を省略して [公開版 RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/) を直接開きます。
+JSON ファイルで渡す場合は、セッション登録を省略して [公開版 RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/?lang=ja) を直接開きます。
 
 以下は Designer を直接開いたときの空のキャンバスです。登録済みのセッションを開いた場合は **保存** が有効になります。
 

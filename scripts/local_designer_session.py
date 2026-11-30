@@ -3,7 +3,7 @@
 import argparse
 import json
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import parse_qsl, quote, urlencode, urlsplit
 from urllib.request import ProxyHandler, Request, build_opener
 
 
@@ -13,6 +13,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     create = commands.add_parser("create")
     create.add_argument("proposal", type=Path)
+    create.add_argument("--lang", choices=("ja", "en"), help="Language of the returned Designer link")
     download = commands.add_parser("get")
     download.add_argument("session_id")
     download.add_argument("--output", type=Path)
@@ -34,6 +35,12 @@ def main():
         opener = build_opener(ProxyHandler({}))
         with opener.open(request, timeout=10) as response:
             result = json.load(response)
+        if args.command == "create" and args.lang and result.get("designerUrl"):
+            designer_url = urlsplit(result["designerUrl"])
+            query = [(key, value) for key, value in parse_qsl(designer_url.query, keep_blank_values=True)
+                     if key != "lang"]
+            query.append(("lang", args.lang))
+            result["designerUrl"] = designer_url._replace(query=urlencode(query)).geturl()
         content = json.dumps(result, indent=2, ensure_ascii=False)
         if args.command == "get" and args.output:
             args.output.write_text(content + "\n", encoding="utf-8")

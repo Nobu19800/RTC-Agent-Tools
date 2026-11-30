@@ -34,7 +34,7 @@ Check the component list and open the design session link from the reply.
 
 <a href="../images/quickstart/codex-message-2.png"><img src="../images/quickstart/codex-message-2.png" alt="Codex returns a design link and a component list" width="600"></a>
 
-Review the components, port directions and types, and connections. Ask the agent for any changes or edit the design and click **Save**. Keep sensitive information out of sessions registered with the public service. [Public RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/)
+Review the components, port directions and types, and connections. Ask the agent for any changes or edit the design and click **Save**. Keep sensitive information out of sessions registered with the public service. [Public RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/?lang=en)
 
 <a href="../images/quickstart/rtsystemdesigner.png"><img src="../images/quickstart/rtsystemdesigner.png" alt="The proposed joystick and simulator system in RTSystemDesigner" width="600"></a>
 

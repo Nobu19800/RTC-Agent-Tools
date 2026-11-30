@@ -14,7 +14,7 @@ Use a chat working in the RTC-Agent-Tools checkout and ask the agent to follow i
 
 Open the link and check that the canvas is empty. Keep sensitive information out of public sessions. For a local integration, use the same session server to register, edit, and retrieve the design. [Local integration](local-designer.md)
 
-If you plan to hand off a JSON file, open the [public RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/) directly and start from its blank canvas.
+If you plan to hand off a JSON file, open the [public RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/?lang=en) directly and start from its blank canvas.
 
 The screenshot shows the blank canvas when the Designer is opened directly. In a registered session, **Save** is enabled.
 

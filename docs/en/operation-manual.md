@@ -54,6 +54,8 @@ For a new RTC, derive its definition JSON from the approved design. Convert it t
 
 > Generate the RTC skeleton from the approved design.
 
+On first use, the agent prepares CuiRtcBuilder and its dependencies in an external directory. The launcher is `cuirtcbuilder.bat` on Windows and `bash cuirtcbuilder.sh` on Ubuntu or WSL2. [CuiRtcBuilder setup](../agents/en/generation.md#generate-skeleton-code-with-cuirtcbuilder)
+
 Example commands the agent runs.
 
 ~~~powershell

@@ -102,10 +102,10 @@ https://nobu19800.github.io/RTSystemDesigner/
 A designed session is opened with:
 
 ```text
-https://nobu19800.github.io/RTSystemDesigner/?session=<SESSION_ID>
+https://nobu19800.github.io/RTSystemDesigner/?session=<SESSION_ID>&lang=en
 ```
 
-The session server may also return `designerUrl`. If it does, show that exact URL to the user instead of rebuilding it manually.
+The session server may also return `designerUrl`. If it does, use it as the base and set the language as required by AGENTS.md.
 
 ### Local integration testing
 

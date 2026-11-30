@@ -20,7 +20,7 @@
 
 [RTC-Agent-Tools](https://github.com/Nobu19800/RTC-Agent-Tools) を取得し、使用するコミットを記録するのはエージェントの作業です。Windows では PowerShell で `git --version`、`python --version`、`curl.exe --version` を確認します。
 
-ユーザーはエージェントが案内した設計リンクから [公開版 RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/) を開きます。設計の登録と読み戻しには公開セッション API を使います。Designer の利用に必要な準備は、ブラウザと API の HTTPS 接続確認です。[サービス設定](agents/services.md)
+ユーザーはエージェントが案内した設計リンクから [公開版 RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/?lang=ja) を開きます。設計の登録と読み戻しには公開セッション API を使います。Designer の利用に必要な準備は、ブラウザと API の HTTPS 接続確認です。[サービス設定](agents/services.md)
 
 [クイックスタート](quickstart.md) のサンプルを使い、登録、ブラウザでの保存、再取得を確認します。
 

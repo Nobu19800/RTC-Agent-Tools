@@ -4,9 +4,11 @@
 
 ドキュメントを GitHub Pages で公開しています。[日本語版](https://nobu19800.github.io/RTC-Agent-Tools/README.ja.html) · [英語版](https://nobu19800.github.io/RTC-Agent-Tools/)
 
-RTC-Agent-Tools は、Codex などのエージェントと一緒にロボットシステムを設計・構築・実行するためのツール群です。エージェントに作りたいシステムを伝えると、設計案を RTSystemDesigner で確認できます。設計を確定した後は、その内容に沿って構築と起動を依頼できます。[公開版 RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/)
+RTC-Agent-Tools は、Codex などのエージェントと一緒にロボットシステムを設計・構築・実行するためのツール群です。エージェントに作りたいシステムを伝えると、設計案を RTSystemDesigner で確認し、モジュールや接続を手動で変更できます。設計を確定した後は、その内容に沿って構築と起動を依頼できます。[公開版 RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/?lang=ja)
 
 ## できること
+
+RTC-Agent-Tools が提供するカタログには、既存の RTC、ROS 2 ノード、箱庭アセットの検索・設計用情報を掲載しています。掲載コンポーネントのソースコードや実行ファイルは、各出典のリポジトリや配布パッケージから入手してください。[カタログの出典と入手先](docs/catalog-profiles.md#出典と入手先)
 
 Codex や Claude Code に作りたいシステムを伝えると、エージェントがカタログから既存の RTC、ROS 2 ノード、箱庭アセットを選び、設計案を作成します。RTSystemDesigner で設計を確認し、確定したら、足りない RTC の生成やシステムの構築・起動をエージェントに依頼できます。たとえば、ジョイスティックでシミュレーター上のロボットを操作するシステムや、Windows と Raspberry Pi に配置した RTC 間でデータを送るシステムなどが構築できます。
 

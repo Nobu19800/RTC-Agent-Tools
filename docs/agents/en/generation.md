@@ -96,9 +96,9 @@ python .\json_to_rtc_xml.py "build/generated/<RTCName>/<RTCName>.json" "build/ge
 
 Require a successful exit status, confirm that `RTC.xml` exists and parses as XML, and inspect its component name, language, configuration, DataPorts, and ServicePorts against the JSON. The converter supports a subset of the profile format and does not perform XSD validation; successful conversion alone does not establish interface compatibility. Stop this RTC's generation if conversion or verification fails.
 
-### Generate skeleton code with cuirtcbuilder.bat
+### Generate skeleton code with CuiRtcBuilder
 
-Use the repository's `cuirtcbuilder.bat` with these options:
+Use `cuirtcbuilder.bat` on Windows or `bash cuirtcbuilder.sh` on Linux and WSL2 with the same options:
 
 - `-d`: output folder.
 - `-f`: path to `RTC.xml`.
@@ -118,7 +118,37 @@ For an RTC requiring an IDL file:
 
 Replace the example IDL path with the actual file path. Omit `-i` when no IDL is required. If several IDL files are required, inspect the local builder's documented handling of multiple files before invoking it; do not guess a separator or assume repeated `-i` options work.
 
-Inspect the local launcher and prerequisites before execution. The current launcher uses Python and Java, `tool/cuirtcbuilder/lib/*`, and `%RTM_JAVA_ROOT%/utils/OpenRTP/plugins/*`; confirm the required runtime and libraries are available. ServicePort generation uses the local Java source compatibility bridge and therefore requires a JDK with Java source-file launch support (Java 11 or later). Report missing prerequisites or generator failures and preserve the JSON and XML for retry.
+RTC-Agent-Tools distributes no Builder JARs. Both launchers run `CuiRtcBuilderServiceBridge.java` with JDK 11 or later and call the installed OpenRTP generator. Set `CUIRTCBUILDER_LIB_DIR` to an external directory containing the runtime dependency JARs. The setup script gathers them from the upstream checkout and Maven Central. Report missing prerequisites or generator failures and preserve the JSON and XML for retry. [OpenRTP-aist source](https://github.com/OpenRTM/OpenRTP-aist)
+
+On Windows, install OpenRTP using the OpenRTM-aist MSI. Run the following from the RTC-Agent-Tools root in PowerShell. For service generation, check that `RTM_ROOT` points to the OpenRTM-aist installation. For a custom plugin directory, set `OPENRTP_PLUGIN_DIR`.
+
+```powershell
+git clone https://github.com/OpenRTM/OpenRTP-aist.git ../OpenRTP-aist
+python scripts/prepare_cuirtcbuilder.py ../OpenRTP-aist ../cuirtcbuilder-lib
+$env:CUIRTCBUILDER_LIB_DIR = (Resolve-Path ../cuirtcbuilder-lib).Path
+```
+
+For a Windows C++ RTC with service interfaces, the generated CMake rules run `omniidl` in an ASCII-only temporary directory and return its outputs to the original build directory. If the system temporary directory contains non-ASCII characters, set `RTC_AGENT_TOOLS_IDL_TEMP_DIR` to an existing writable ASCII-only path. For an older generated project, apply the rule before configuring CMake.
+
+```powershell
+python scripts/configure_generated_idl.py "build/generated/MyServiceRTC"
+cmake -S "build/generated/MyServiceRTC" -B "build/サービス付き RTC" -G "Visual Studio 17 2022" -A x64 "-DOpenRTM_DIR=$env:RTM_ROOT/cmake"
+cmake --build "build/サービス付き RTC" --config Release
+```
+
+On Ubuntu and WSL2, use the Linux `openrtp2` package. The launcher detects `/usr/lib/<multiarch>/openrtm-<version>/openrtp/plugins` automatically. For a custom installation or when multiple versions are installed, set `OPENRTP_PLUGIN_DIR` to the Linux `plugins` directory. Use `JAVA_HOME` to select the JDK. Keep custom IDL outside the output directory and include the Builder's required creation and update timestamps in RTC.xml. [OpenRTM-aist Linux installation guide](https://openrtm.org/en/doc/installation/install_2_1/install_linux_2_1/install_2_1/)
+
+```bash
+export JAVA_HOME=/path/to/jdk-21
+export RTM_ROOT=/usr  # Replace with the target OpenRTM development prefix.
+git clone https://github.com/OpenRTM/OpenRTP-aist.git ../OpenRTP-aist
+python3 scripts/prepare_cuirtcbuilder.py ../OpenRTP-aist ../cuirtcbuilder-lib
+export CUIRTCBUILDER_LIB_DIR="$(realpath ../cuirtcbuilder-lib)"
+bash cuirtcbuilder.sh -d build/generated/MyRTC -f path/to/RTC.xml
+bash cuirtcbuilder.sh -d build/generated/MyServiceRTC -f path/to/ServiceRTC.xml -i path/to/Echo.idl
+cmake -S build/generated/MyServiceRTC -B build/generated/MyServiceRTC/build -DCMAKE_BUILD_TYPE=Release
+cmake --build build/generated/MyServiceRTC/build
+```
 
 The local launcher accepts IDL file paths after `-i` (multiple paths may follow a single `-i`). Its Python wrapper maps these to the containing directories required by the bundled Java library. For ServicePorts, the compatibility bridge restores the IDL source paths that the bundled profile loader otherwise retains only as display values, then delegates generation to the original RTC Builder libraries. Preserve actual upstream IDL contents and dependencies.
 

@@ -68,3 +68,5 @@ bash examples/local-designer/verify-hakoniwa-ros2.sh "$APPROVED_SESSION" \
 エージェントは上記コマンドに第6引数 `--keep-running` を付けます。[Three.js ビューア](http://127.0.0.1:8000/index.html?viewerConfigPath=/config/viewer-config-fleets.json&wsUri=ws://127.0.0.1:8765&wireVersion=v2) の接続状態、機体の描画、表示座標を確認し、確認後は次のように依頼します。エージェントは起動したテストを Ctrl+C 相当の割り込みで停止します。
 
 > テストを終了して。
+
+セッション作成時に `--lang ja` または `--lang en` を指定すると、返される Designer リンクに表示言語が入ります。

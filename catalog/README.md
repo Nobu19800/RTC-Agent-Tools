@@ -1,5 +1,7 @@
 # カタログ
 
+このディレクトリで配布する JSON は、既存の RTC、ROS 2 ノード、箱庭アセットを検索し、システム設計に利用するためのメタデータです。掲載コンポーネントの実装や実行ファイルは、各出典のリポジトリや配布パッケージから入手してください。[出典と入手先](../docs/catalog-profiles.md#出典と入手先) · [Sources and distribution](../docs/en/catalog-profiles.md#sources-and-distribution)
+
 | ファイル | 対象 | 検索 |
 | --- | --- | --- |
 | `rtc_catalog.json` | OpenRTMのRT-Component | `rtc_search.py` |

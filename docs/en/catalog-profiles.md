@@ -4,12 +4,23 @@
 
 Catalog JSON files list modules for search and selection. XML profiles describe individual modules, their interfaces, and their settings. An RTSystemDesigner session records the chosen instances, their positions, and their connections. [Session format](../agents/en/session-format.md)
 
+## Sources and distribution
+
+RTC-Agent-Tools and RTSystemDesigner provide catalog metadata and XML profiles for search and design. The catalogs do not ship the implementations or executables of the listed RTCs, ROS 2 nodes, or Hakoniwa assets. Obtain each component from its upstream repository or distribution package and follow the provider's license and terms.
+
+| Entries | How to find the source for each entry |
+| --- | --- |
+| General RTCs | Check `repositoryUrl` for the public repository and `rtcXmlUrl` for the collected RTC profile |
+| OpenRTM samples | Check `repositoryUrl`, `directoryUrl`, and `source.revision` for the upstream implementation in each language. The sample profile list also identifies the source of supplemental `RTC.xml` files. [Sample profile list](../../profiles/openrtm-samples/README.md) |
+| ROS 2 nodes | Follow the available links in `source.urls`, `source.implementationUrl`, and `source.upstreamSource.url` for the package repository, implementation, and upstream registration |
+| Hakoniwa assets | Resolve the paths in `catalogReferences` and `evidence.sources` from the Hakoniwa Business Pack root. See the profile list for each asset's references. [Hakoniwa profile list](../../profiles/iso22166-202/drone-three-point/README.md) |
+
 ## Catalog contents
 
 | Catalog | Entries and key fields | Source |
 | --- | --- | --- |
 | [General RTCs](../../catalog/rtc_catalog.json) | `rtcs` lists component name, category, vendor, version, language, DataPorts, ServicePorts, and links to the repository and `RTC.xml` | `RTC.xml` in public GitHub repositories |
-| [Bundled OpenRTM samples](../../catalog/openrtm_samples_catalog.json) | `rtcs` lists samples in multiple languages. When available, `launch` describes how to start the installed sample | Upstream profiles and [supplemental RTC.xml files](../../profiles/openrtm-samples/README.md) |
+| [OpenRTM samples](../../catalog/openrtm_samples_catalog.json) | `rtcs` lists samples in multiple languages. When available, `launch` describes how to start the installed sample | Upstream profiles and [supplemental RTC.xml files](../../profiles/openrtm-samples/README.md) |
 | [Hakoniwa assets](../../catalog/hakoniwa_catalog.json) | `assets` lists asset identities, properties, ports, launch details, and provenance. PDU ports carry robot names, channel IDs, and capacities | XML in `profiles/iso22166-202/drone-three-point/` |
 | [ROS 2 nodes](../../catalog/ros2_catalog.json) | `nodes` lists package and executable names, categories, topics, services, actions, distribution notes, and launch details | XML in `profiles/iso22166-202/ros2/` |
 

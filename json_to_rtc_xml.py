@@ -167,7 +167,8 @@ def generate(profile):
             raise ValueError(f'servicePorts[{i}].name is required')
         node = ET.SubElement(root, tag('rtc', 'ServicePorts'))
         attributes(node, port, ('name',))
-        extension(node, port)
+        # RTC Builder dereferences ServiceportExt.position when loading the profile.
+        extension(node, {'position': 'LEFT', **port})
         docs(node, port)
         for j, raw_iface in enumerate(arr(port.get('interfaces', []), f'servicePorts[{i}].interfaces')):
             iface = obj(raw_iface, f'servicePorts[{i}].interfaces[{j}]')

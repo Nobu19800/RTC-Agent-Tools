@@ -1,10 +1,12 @@
-"""Expose -i IDL file paths while adapting to the bundled Java directory API."""
+"""Launch the CuiRtcBuilder source bridge with external OpenRTP libraries."""
 import argparse
 import os
 import subprocess
 import sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
+
+from configure_generated_idl import configure_generated_idl
 
 
 def main():
@@ -14,7 +16,14 @@ def main():
     parser.add_argument('-i', nargs='+', default=[], help='IDL file path(s); include directories also accepted')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    search_paths = []
+    rtm_root = os.environ.get('RTM_ROOT')
+    rtm_idl = os.environ.get('RTM_IDL_DIR')
+    standard_paths = [Path(rtm_idl)] if rtm_idl else []
+    if rtm_root:
+        standard_paths.append(Path(rtm_root) / 'rtm/idl')
+        if sys.platform.startswith('linux'):
+            standard_paths.extend(Path(rtm_root).glob('include/openrtm-*/rtm/idl'))
+    search_paths = list(dict.fromkeys(str(path.resolve()) for path in standard_paths if path.is_dir()))
     for value in args.i:
         path = Path(value).resolve()
         if not path.exists():
@@ -22,25 +31,44 @@ def main():
         directory = path.parent if path.is_file() else path
         if str(directory) not in search_paths:
             search_paths.append(str(directory))
-    if not os.environ.get('RTM_JAVA_ROOT'):
-        parser.error('RTM_JAVA_ROOT must identify the installed OpenRTM Java/OpenRTP folder')
-    plugins = Path(os.environ['RTM_JAVA_ROOT']) / 'utils/OpenRTP/plugins'
+    plugins_override = os.environ.get('OPENRTP_PLUGIN_DIR')
+    if plugins_override:
+        plugins = Path(plugins_override)
+    elif sys.platform.startswith('linux'):
+        candidates = [
+            path for path in Path('/usr/lib').glob('*/openrtm-*/openrtp/plugins')
+            if path.is_dir()
+        ]
+        if len(candidates) != 1:
+            parser.error('Install the Linux openrtp2 package or set OPENRTP_PLUGIN_DIR '
+                         'to the Linux OpenRTP plugins directory')
+        plugins = candidates[0]
+    else:
+        java_root = os.environ.get('RTM_JAVA_ROOT')
+        if not java_root:
+            parser.error('RTM_JAVA_ROOT must identify the installed OpenRTM Java/OpenRTP folder')
+        plugins = Path(java_root) / 'utils/OpenRTP/plugins'
     if not plugins.is_dir():
         parser.error('OpenRTP plugin directory not found: ' + str(plugins))
-    classpath = os.pathsep.join([str(root / 'tool/cuirtcbuilder/lib/*'), str(plugins / '*')])
-    command = ['java', '-cp', classpath, 'jp.go.aist.rtm.cuirtcbuilder.CuiRtcBuilder',
-               '-d', str(Path(args.d).resolve()), '-f', str(Path(args.f).resolve())]
-    if search_paths:
-        command += ['-i'] + search_paths
+    lib_dir = os.environ.get('CUIRTCBUILDER_LIB_DIR')
+    if not lib_dir or not Path(lib_dir).is_dir():
+        parser.error('Set CUIRTCBUILDER_LIB_DIR to an external directory containing '
+                     'the OpenRTP runtime dependency JARs')
+    java_home = os.environ.get('JAVA_HOME')
+    java = str(Path(java_home) / 'bin' / ('java.exe' if os.name == 'nt' else 'java')) if java_home else 'java'
+    if java_home and not Path(java).is_file():
+        parser.error('Java executable not found under JAVA_HOME: ' + java)
+    classpath = os.pathsep.join([str(Path(lib_dir).resolve() / '*'), str(plugins.resolve() / '*')])
     profile = ET.parse(args.f).getroot()
-    if profile.findall('.//{http://www.openrtp.org/namespaces/rtc}ServiceInterface'):
-        command = ['java', '-cp', classpath, str(root / 'tool/cuirtcbuilder/CuiRtcBuilderServiceBridge.java'),
-                   str(Path(args.d).resolve()), str(Path(args.f).resolve())] + search_paths
-    result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    sys.stdout.buffer.write(result.stdout)
-    # The Java main catches failures and sometimes exits with status zero.
-    return result.returncode or (1 if any(x in result.stdout for x in
-                                          (b'Error:', b'Exception', b'usage: CuiRTCBuilder')) else 0)
+    if (profile.findall('.//{http://www.openrtp.org/namespaces/rtc}ServiceInterface')
+            and not rtm_root):
+        parser.error('RTM_ROOT must identify the OpenRTM development prefix for service IDL generation')
+    command = [java, '-cp', classpath, str(root / 'tool/cuirtcbuilder/CuiRtcBuilderServiceBridge.java'),
+               str(Path(args.d).resolve()), str(Path(args.f).resolve()), *search_paths]
+    result = subprocess.run(command)
+    if result.returncode == 0:
+        configure_generated_idl(Path(args.d))
+    return result.returncode
 
 
 if __name__ == '__main__':

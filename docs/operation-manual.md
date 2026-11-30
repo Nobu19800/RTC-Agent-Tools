@@ -36,7 +36,7 @@ if (-not $designerUrl) {
 $designerUrl
 ```
 
-[公開版 RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/) の設計リンクを開き、モジュール、ポート、接続、実装要件を確認します。変更した場合は保存し、確認後に次のメッセージを送ります。エージェントは承認済みの設計を取得します。
+[公開版 RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/?lang=ja) の設計リンクを開き、モジュール、ポート、接続、実装要件を確認します。変更した場合は保存し、確認後に次のメッセージを送ります。エージェントは承認済みの設計を取得します。
 
 > 設計完了
 
@@ -53,6 +53,8 @@ Designer から書き出した JSON を確定版にする場合は、そのフ�
 新規 RTC の作成が必要な場合は、確定設計から対象 RTC の定義 JSON を取り出し、XML に変換してスケルトンを生成します。以下の `MyRTC` は生成対象名の例です。入力 JSON は [生成ガイド](agents/generation.md) の定義形式に従います。
 
 > 確定した設計から RTC のスケルトンを生成して。
+
+初回は、エージェントが外部の CuiRtcBuilder と依存 JAR を用意します。Windows では `cuirtcbuilder.bat`、Ubuntu／WSL2 では `bash cuirtcbuilder.sh` を使用します。[CuiRtcBuilder の準備手順](agents/ja/generation.md#外部の-cuirtcbuilder-を準備する)
 
 エージェントが実行するコマンドの例です。
 

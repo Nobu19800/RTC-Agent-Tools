@@ -76,11 +76,11 @@ work/current_session_id.txt
 ```
 
 ```text
-<designerUrl returned by the server>
+<designerUrl returned by the server, with lang=ja>
 ```
 
 ```text
-https://nobu19800.github.io/RTSystemDesigner/?session=<SESSION_ID>
+https://nobu19800.github.io/RTSystemDesigner/?session=<SESSION_ID>&lang=ja
 ```
 
 ```text

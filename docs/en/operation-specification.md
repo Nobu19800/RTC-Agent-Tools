@@ -65,7 +65,7 @@ Store deployment and implementation information in `deployment`, `rtcConf`, `con
 
 ## Public session API
 
-The public Designer displays the design. The public session server registers, retrieves, and saves session data. [Public RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/) · [Service endpoints](../agents/en/services.md)
+The public Designer displays the design. The public session server registers, retrieves, and saves session data. [Public RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/?lang=en) · [Service endpoints](../agents/en/services.md)
 
 | Operation | Request | Result |
 | --- | --- | --- |

@@ -13,6 +13,8 @@ import sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from configure_generated_idl import configure_generated_idl
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from json_to_rtc_xml import NS, generate, tag
@@ -40,6 +42,7 @@ def verify_xml(profile, path):
 
 
 def normalize_auxiliary(profile, folder):
+    configure_generated_idl(folder)
     # The builder emits the same configuration declarations in its test scaffold.
     for file in (folder / 'test/src').glob('*Test.cpp'):
         text = file.read_text(encoding='utf-8')
@@ -84,7 +87,8 @@ def main():
             report.append(state)
             continue
         adaptations = []
-        args = [str(ROOT / 'cuirtcbuilder.bat'), '-d', str(folder), '-f', str(canonical_xml)]
+        args = [sys.executable, str(ROOT / 'scripts/run_cuirtcbuilder.py'),
+                '-d', str(folder), '-f', str(canonical_xml)]
         if not cpp.exists():
             staged = copy.deepcopy(profile)
             empty = [c['name'] for c in staged['configuration'] if c['type'] == 'string' and c['defaultValue'] == '']

@@ -20,7 +20,7 @@
 
 The agent clones the repository and records the commit. On Windows, the agent checks `git --version`, `python --version`, and `curl.exe --version`. If Git is missing, install it for the target shell. [RTC-Agent-Tools repository](https://github.com/Nobu19800/RTC-Agent-Tools) · [Git installation](../../AGENTS.md#git-installation)
 
-Open the design link the agent provides in your browser. The agent checks that the session API is reachable over HTTPS. Use the quickstart to check that you can register a design, save it in the browser, and retrieve it. [Public RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/) · [Service endpoints](../agents/en/services.md) · [Quickstart](quickstart.md)
+Open the design link the agent provides in your browser. The agent checks that the session API is reachable over HTTPS. Use the quickstart to check that you can register a design, save it in the browser, and retrieve it. [Public RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/?lang=en) · [Service endpoints](../agents/en/services.md) · [Quickstart](quickstart.md)
 
 ## 2. Prepare the RTC build and runtime tools
 

@@ -1,9 +1,8 @@
-// Compatibility bridge for the bundled RTC Builder profile loader.
+// Compatibility bridge for the OpenRTP RTC Builder profile loader.
 // It restores the IDL file path which ParamUtil currently loads only as a
 // display value, then delegates template generation to the original libraries.
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
-import java.lang.reflect.Method;
 import java.util.*;
 import jp.go.aist.rtm.rtcbuilder.Generator;
 import jp.go.aist.rtm.rtcbuilder.generator.*;
@@ -24,8 +23,8 @@ class CuiRtcBuilderServiceBridge {
         handler.addManager(new jp.go.aist.rtm.rtcbuilder.lua.manager.LuaGenerateManager());
         GeneratorParam params = handler.restorefromXMLFile(args[1], true);
         RtcParam rtc = params.getRtcParam();
-        List<IdlPathParam> search = new ArrayList<>();
-        for (int i = 2; i < args.length; i++) search.add(new IdlPathParam(args[i], false));
+        Set<Path> directories = new LinkedHashSet<>();
+        for (int i = 2; i < args.length; i++) directories.add(Paths.get(args[i]));
         for (ServicePortParam port : rtc.getServicePorts()) {
             for (ServicePortInterfaceParam iface : port.getServicePortInterfaces()) {
                 String reference = iface.getIdlDispFile();
@@ -34,14 +33,27 @@ class CuiRtcBuilderServiceBridge {
                 Path path = Paths.get(reference).toAbsolutePath().normalize();
                 if (!Files.isRegularFile(path)) throw new IllegalArgumentException("IDL not found: " + path);
                 iface.setIdlFile(path.toString());
-                search.add(new IdlPathParam(path.getParent().toString(), false));
+                directories.add(path.getParent());
             }
         }
-        // Reuse the bundled CLI's type extraction, including standard RTM IDLs.
-        Class<?> cli = Class.forName("jp.go.aist.rtm.cuirtcbuilder.CuiRtcBuilder");
-        Method extract = cli.getDeclaredMethod("extractDataTypes", List.class, GeneratorParam.class);
-        extract.setAccessible(true);
-        extract.invoke(null, search, params);
+        List<IdlPathParam> search = new ArrayList<>();
+        List<DataTypeParam> dataTypes = new ArrayList<>();
+        for (Path directory : directories) {
+            search.add(new IdlPathParam(directory.toString(), false));
+            try (var files = Files.list(directory)) {
+                for (Path file : files.filter(Files::isRegularFile)
+                        .filter(path -> path.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".idl"))
+                        .sorted().toArray(Path[]::new)) {
+                    DataTypeParam type = new DataTypeParam();
+                    type.setFullPath(file.toString());
+                    type.setContent(jp.go.aist.rtm.rtcbuilder.util.FileUtil.readFile(file.toString()));
+                    dataTypes.add(type);
+                }
+            }
+        }
+        IDLParamConverter.extractTypeDef(dataTypes, new ArrayList<>(), new StringBuilder());
+        params.getDataTypeParams().clear();
+        params.getDataTypeParams().addAll(dataTypes);
         Generator generator = new Generator();
         generator.addGenerateManager(new jp.go.aist.rtm.rtcbuilder.java.manager.JavaCMakeGenerateManager());
         generator.addGenerateManager(new jp.go.aist.rtm.rtcbuilder.java.manager.JavaGenerateManager());

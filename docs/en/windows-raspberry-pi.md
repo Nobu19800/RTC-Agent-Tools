@@ -23,7 +23,7 @@ flowchart LR
 
 Place RTC-Agent-Tools in your Windows workspace. Boot Raspberry Pi OS and confirm the Pi's IP address, SSH username, and SSH host key fingerprint. Add your public key so the agent can connect through SSH. On first connection, compare the host key fingerprint with the value obtained on the Pi. Keep passwords and private keys out of the chat and design.
 
-Check that Windows and the Pi can communicate over the LAN. This example uses TCP 2809 for each NameService and TCP 2810 for each RTC's CORBA endpoint. Windows also needs SSH access to the Pi. Check both IP addresses before startup.
+Check that Windows and the Pi can communicate over the LAN. This example uses TCP 2809 for each NameService and TCP 2811 for each RTC's CORBA endpoint. Windows also needs SSH access to the Pi. Check both IP addresses before startup.
 
 ## 2. Ask the agent to design the system
 
@@ -41,8 +41,8 @@ The agent starts or reuses one NameService on each machine and registers each RT
 
 | RTC | `corba.nameservers` | `corba.endpoints` |
 | --- | --- | --- |
-| Windows ConsoleIn0 | `172.31.222.246:2809` | `172.31.222.246:2810` |
-| Pi ConsoleOut0 | `172.31.222.98:2809` | `172.31.222.98:2810` |
+| Windows ConsoleIn0 | `172.31.222.246:2809` | `172.31.222.246:2811` |
+| Pi ConsoleOut0 | `172.31.222.98:2809` | `172.31.222.98:2811` |
 
 After checking both registrations, the agent runs these commands on Windows.
 

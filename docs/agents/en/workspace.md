@@ -120,7 +120,7 @@ After the user confirms design completion, the preparation phase is complete whe
 - selected existing RTC repositories were placed under `build/existing/`,
 - generated RTC directories were created under `build/generated/`,
 - each used generated RTC has a validated definition JSON in the `rtc_sample.json` format and a verified `RTC.xml` produced by `json_to_rtc_xml.py`,
-- skeleton code for each used generated RTC was produced by `cuirtcbuilder.bat` and verified, or generation blockers were explicitly reported as incomplete work,
+- skeleton code for each used generated RTC was produced by [CuiRtcBuilder](generation.md) and verified, or generation blockers were explicitly reported as incomplete work,
 - the final session was saved under `build/system/`,
 - the five RTC lifecycle batch files and their usage instructions were generated under `build/system/scripts/`, or generation blockers were explicitly reported as incomplete work,
 - the batch files' prerequisites and verification status were reported, distinguishing generation from actual RTC or hardware execution,

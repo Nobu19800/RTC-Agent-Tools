@@ -70,3 +70,5 @@ The agent adds `--keep-running` as the sixth argument to keep the system running
 > Stop the test.
 
 [Three.js viewer](http://127.0.0.1:8000/index.html?viewerConfigPath=/config/viewer-config-fleets.json&wsUri=ws://127.0.0.1:8765&wireVersion=v2)
+
+Pass `--lang en` or `--lang ja` when creating a session to set the display language in the returned Designer link.

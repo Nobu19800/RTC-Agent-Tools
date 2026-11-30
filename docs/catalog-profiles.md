@@ -4,6 +4,17 @@
 
 カタログ JSON はモジュールを検索・選択するための一覧です。XML プロファイルは個々のモジュールの型、ポート、設定などを記述します。RTSystemDesigner のセッション JSON は、選んだモジュールのインスタンス、配置、接続を記録します。 [セッション形式](agents/ja/session-format.md)
 
+## 出典と入手先
+
+RTC-Agent-Tools と RTSystemDesigner が提供するのは、検索・設計用のカタログ情報と XML プロファイルです。カタログに掲載した RTC、ROS 2 ノード、箱庭アセットの実装や実行ファイルは、カタログには同梱していません。各出典のリポジトリや配布パッケージから入手し、提供元のライセンスと利用条件に従ってください。
+
+| 掲載対象 | 項目ごとの出典の確認方法 |
+| --- | --- |
+| 一般 RTC | `repositoryUrl` で公開リポジトリを、`rtcXmlUrl` で収集した RTC プロファイルを確認する |
+| OpenRTM 付属サンプル | `repositoryUrl`、`directoryUrl`、`source.revision` で言語ごとの上流実装を確認する。補完した `RTC.xml` の出典もプロファイル一覧で確認できる。[サンプルプロファイル一覧](../profiles/openrtm-samples/README.md) |
+| ROS 2 ノード | `source.urls`、`source.implementationUrl`、`source.upstreamSource.url` のうち記録されているリンクで、パッケージのリポジトリ、実装、上流の登録情報を確認する |
+| 箱庭アセット | `catalogReferences` と `evidence.sources` のパスを Hakoniwa Business Pack のルートからたどる。アセットごとの参照先はプロファイル一覧で確認できる。[箱庭プロファイル一覧](../profiles/iso22166-202/drone-three-point/README.md) |
+
 ## カタログの内容
 
 | カタログ | 収録対象と主な項目 | 作成元 |

@@ -6,6 +6,8 @@ Click a module on the canvas to open its settings. Available fields depend on **
 
 ## Common settings
 
+Select a module placed from a catalog and open **General → Source Links** to visit its repository, profile, or implementation in a new tab. The section appears when source links are available.
+
 | Tab | What to set |
 | --- | --- |
 | General | Module Name identifies the implementation, Instance Name identifies the instance, and Module Kind selects RTC, Hakoniwa Asset, or ROS 2 Node. State is read-only. |

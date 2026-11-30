@@ -228,13 +228,13 @@ Use `既存` for an available implementation that will be reused and `新規` fo
 Prefer:
 
 ```text
-<designerUrl returned by the server>
+<designerUrl returned by the server, with lang=en>
 ```
 
 Otherwise construct:
 
 ```text
-https://nobu19800.github.io/RTSystemDesigner/?session=<SESSION_ID>
+https://nobu19800.github.io/RTSystemDesigner/?session=<SESSION_ID>&lang=en
 ```
 
 At this point, stop.
@@ -298,7 +298,7 @@ Agent:
 4. Determine modules actually instantiated in the final design by `moduleKind`, preserving their provenance and mixed-connection contracts.
 5. Clone existing RTC repositories into `build/existing/`.
 6. Create generated RTC workspaces under `build/generated/`.
-7. Export each used generated RTC's definition JSON in the `rtc_sample.json` format, convert it to `RTC.xml` with `json_to_rtc_xml.py`, and generate skeleton code with `cuirtcbuilder.bat`.
+7. Export each used generated RTC's definition JSON in the `rtc_sample.json` format, convert it to `RTC.xml` with `json_to_rtc_xml.py`, and generate skeleton code with [CuiRtcBuilder](generation.md).
 8. Use final Implementation fields and connections to continue implementation and build preparation. Prepare selected Hakoniwa assets through their own documented deployment, and implement/load the custom interface and required serializers for mixed edges; do not generate RTC skeletons for assets.
 9. Generate the five lifecycle batch files and runtime usage instructions from the final design, and report their verification status.
 

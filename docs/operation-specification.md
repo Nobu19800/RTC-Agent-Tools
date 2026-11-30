@@ -65,7 +65,7 @@ RTC-Agent-Tools は、カタログ検索、設計データの受け渡し、プ�
 
 ## 公開セッション API
 
-設計画面は [公開版 RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/) が提供し、セッションの登録・取得・保存は公開セッションサーバーが扱う。[サービス設定](agents/services.md)
+設計画面は [公開版 RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/?lang=ja) が提供し、セッションの登録・取得・保存は公開セッションサーバーが扱う。[サービス設定](agents/services.md)
 
 | 操作 | リクエスト | 結果 |
 | --- | --- | --- |

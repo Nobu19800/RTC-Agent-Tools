@@ -8,6 +8,8 @@
 
 The shared rules in this file apply in both languages. Use the selected guide as the working entry point. When it links to a detailed original for a command, data format, or exceptional case, consult the relevant section as needed and keep user-facing output in the requested response language. Update both localized guides when changing a procedure.
 
+When presenting an RTSystemDesigner link, add or replace the `lang` query parameter with `ja` for Japanese or `en` for English. Use the language requested for the response, independently of the selected agent guide. Use the server-returned `designerUrl` as the base when available, preserving the host, path, session ID, other parameters, and fragment. Apply this to both public and local Designer links.
+
 ## Purpose
 
 This repository provides tools for an AI coding agent such as Codex to design and implement systems composed of RT-Components and Hakoniwa assets from a natural-language system description.
@@ -104,6 +106,14 @@ Whenever presenting system design information to the user, including a proposal,
 
 The detailed guides retain their phase numbers and completion criteria. Follow numeric phase order; read the session-format guide for phase 4 and the verification guide for implementation/runtime completion. When maintaining these instructions, update the relevant guide and keep this routing table accurate rather than duplicating detailed rules here.
 
+Use `cuirtcbuilder.bat` on Windows and `bash cuirtcbuilder.sh` on Ubuntu or WSL2. Both launch `CuiRtcBuilderServiceBridge.java` with JDK 11 or newer, the installed OpenRTP plugins, and external runtime JARs from `CUIRTCBUILDER_LIB_DIR`. Keep all Builder JARs outside this repository. Prepare the external directory with `scripts/prepare_cuirtcbuilder.py` when needed. For service interfaces, set `RTM_ROOT` to the target OpenRTM development prefix. Verify generated IDL and a native build before reporting success. See the [generation guide](docs/agents/generation.md).
+
+Reuse an existing external dependency directory when it works. For initial setup, run `scripts/prepare_cuirtcbuilder.py <OpenRTP-aist-checkout> <external-library-directory>`. It gathers the OpenRTP runtime libraries and fetches the pinned IDL compiler, JAXB API and implementation, and Activation JARs from Maven Central. The bridge runs both ordinary and service-enabled generation without the upstream CuiRtcBuilder CLI JAR. On Windows, use the MSI-installed plugins under `RTM_JAVA_ROOT` and select a compatible JDK with `JAVA_HOME` when the default Java is too old. On Ubuntu or WSL2, use the installed Linux `openrtp2` plugins. For a custom plugin location, set `OPENRTP_PLUGIN_DIR` to the matching platform's plugin directory.
+
+For custom service interfaces, confirm the IDL referenced by `RTC.xml` resolves on the host running the generator and supply custom IDL files or search directories with `-i`. Confirm that the service registration code and the IDL compiler outputs are present, and report generation, compilation, and any service invocation check separately.
+
+For Windows C++ RTCs with service interfaces, use the generated IDL CMake rules. They run `omniidl` in an ASCII-only temporary directory and copy its outputs back to the original build tree. If an existing generated project predates this rule, run `python scripts/configure_generated_idl.py <generated-RTC-directory>` once before configuring CMake. If the Windows temporary directory contains non-ASCII characters, set `RTC_AGENT_TOOLS_IDL_TEMP_DIR` to an existing writable ASCII-only path. Verify the IDL wrapper and stubs, DLL, and executable in the original build tree.
+
 ## ROS 2 integration
 
 Use [the ROS 2 workflow](docs/agents/ros2.md) for catalog selection, node deployment, and ROS interfaces. Register the v2 session in RTSystemDesigner, then retrieve the approved version before preparing runtime settings.
@@ -149,6 +159,8 @@ After setting up the official APT source, check the candidate for `openrtm2` wit
 ## One NameService per machine
 
 Run or reuse one CORBA NameService on each participating machine that runs RTCs. Register each RTC with the NameService on its own machine. For cross-machine connections, resolve each RTC using its own machine's NameService and verify that its advertised RTC IOR is reachable. Configure management tools to query each machine as needed. Use port **2809** by default on each machine.
+
+Reserve TCP **2810** for the OpenRTM master manager. For a standalone RTC with a fixed `corba.endpoints` setting, choose an available port other than the NameService and master manager ports. Use distinct fixed ports for RTC processes listening on the same address.
 
 ### Windows and WSL2 on the same machine
 
