@@ -155,6 +155,8 @@ For example, if the catalog only states that a port is `RTC::TimedDoubleSeq`, do
 
 Before uploading:
 
+Check the v2 JSON mechanically against the [session format](session-format.md), including required fields, value types and ranges, unique identifiers, and reference integrity. Also compare the actual values with the selected modules and intended design, including names, placement, ports, and connections. A value can have the expected type and still belong to the wrong field.
+
 1. Parse the JSON locally.
 2. Confirm the root is an object.
 3. Confirm `name` is a string.
@@ -208,13 +210,15 @@ work/current_session_id.txt
 
 The file should contain only the current session ID.
 
+Read the same session ID back from the API on the server used for registration. Compare the returned design contents with the validated local JSON, including names, placement, ports, and connection endpoints. Resolve any discrepancy before presenting the link.
+
 Do not commit temporary session files or secrets unless the user explicitly requests it.
 
 ---
 
 ## Phase 7: Show the design link and stop implementation
 
-After successful upload, tell the user that the proposed system design is ready for review and show the RTSystemDesigner link.
+Before presenting the design, open the exact URL the user will receive in RTSystemDesigner. Verify that every component renders with its intended name and placement and that connections are drawn between the intended ports. If rendering cannot be checked, state which checks were completed and which aspects of the display remain unverified. Present the link and apply phases 5–7 again for any revised design.
 
 Show a Markdown table with one row per instantiated component. Use the same table when presenting a revised design or a design loaded from RTSystemDesigner. Read the rows from the actual design's `components` array and verify the implementation status from the design or its provenance.
 
@@ -313,7 +317,8 @@ The design phase is complete only when all of the following are true:
 - missing RTCs were explicitly marked as generated,
 - proposed ports and connections were represented in JSON,
 - every mixed edge specifies the custom Hakoniwa interface and serializer contract, with unresolved implementation clearly identified,
-- the JSON was validated,
-- the session was uploaded successfully,
+- the v2 JSON passed mechanical validation and matched the intended design before registration,
+- the registered session was read back from the API and its design contents matched the validated JSON,
+- the exact Designer URL was checked for correct rendering, or the completed checks and unverified display items were reported,
 - the user received the RTSystemDesigner link,
 - the agent is waiting for explicit design completion.
