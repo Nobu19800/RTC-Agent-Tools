@@ -2,7 +2,7 @@
 
 [日本語](../quickstart.md)
 
-Send five messages to Codex or Claude Code to build and run a joystick-controlled mobile robot in a physics simulator. The screenshots show a Raspberry Pi Mouse example on Windows. The screenshots contain Japanese UI and conversation text. Use the English prompts below. Component selection can vary with the environment and the approved design.
+Send five messages to Codex or Claude Code to build and run a joystick-controlled mobile robot in a physics simulator. The screenshots are from a Windows run and contain Japanese UI and conversation text. Use the English prompts below.
 
 ## Prepare an agent and a working folder
 
@@ -28,7 +28,7 @@ Check that the agent cloned the repository directly under the working folder. If
 
 ## 2. Request the system and review the proposal
 
-> Follow AGENTS.md and build a mobile robot simulation controlled by a GUI joystick.
+> Follow AGENTS.md and build a system that lets me control a mobile robot in a physics simulator with a GUI joystick.
 
 Check the component list and open the design session link from the reply.
 
