@@ -196,6 +196,8 @@ For ROS2Transport, verify the connector on the actual RTC port before activation
 
 When a connection requires data conversion, prefer a type-specific serializer or deserializer at the transport boundary. Keep existing modules, port types, and interfaces intact. Implement only the directions the connection uses. Record the field mapping, units, limits, serializer registration, and compatibility with the selected transport in the design, then verify the conversion on the actual data path. Use a separate adapter when the transport cannot support the mapping or when the behavior needs state, sequencing, or coordination outside serialization.
 
+Apply this rule to RTC–ROS 2 topic and RTC–Hakoniwa DataPort connections with different endpoint types, including edges drawn manually in RTSystemDesigner. After design approval, reuse a compatible codec if available. Otherwise, generate a custom serializer for traffic leaving the RTC or a custom deserializer for traffic entering it whenever the transport supports the mapping. Confirm the mapping and the codec on the actual data path before reporting that the connection works.
+
 Use this precedence when deciding what information to trust:
 
 1. Final saved RTSystemDesigner session retrieved after user confirmation, or the RTSystemDesigner JSON export confirmed by the user.

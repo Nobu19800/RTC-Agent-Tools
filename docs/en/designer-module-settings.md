@@ -6,6 +6,8 @@ Click a module on the canvas to open its settings. Available fields depend on **
 
 ## Common settings
 
+You can connect an RTC DataPort to a ROS 2 node or Hakoniwa asset from output to input even when the types differ. If the connection needs a custom conversion, record the field mapping and units under **Implementation → Requirements** and provide the serializer and deserializer during implementation.
+
 Select a module placed from a catalog and open **General → Source Links** to visit its repository, profile, or implementation in a new tab. The section appears when source links are available.
 
 | Tab | What to set |
