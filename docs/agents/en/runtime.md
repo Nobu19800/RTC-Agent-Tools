@@ -170,6 +170,8 @@ WSL2 defaults to `ORBnativeCharCodeSet=UTF-8` and sets `PYTHONUNBUFFERED=1` for 
 
 ### Find WSL2 addresses and bind Python deployment paths
 
+For `${WSL_NAMESERVICE}` in `rtcConf.corbaNameServers`, pass `--bind "WSL_NAMESERVICE=<WSL-client-endpoint>"` with the same endpoint as `--wsl-ns`. The generator checks the resolved value and writes deployment settings while preserving the approved JSON.
+
 Run these commands in Windows PowerShell, replacing Ubuntu with the target distribution:
 
 ```powershell

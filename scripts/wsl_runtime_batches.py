@@ -112,7 +112,8 @@ def render(args):
                 r"python(?:\d+(?:\.\d+)*)?", Path(executable).name):
             env.setdefault("PYTHONUNBUFFERED", "1")
         config = data.get("rtcConf", {})
-        if config.get("corbaNameServers") not in (None, "", "localhost", wsl_ns):
+        configured_ns = config.get("corbaNameServers")
+        if configured_ns is not None and resolve(configured_ns) not in ("", "localhost", wsl_ns):
             raise ValueError(f"{node}: NameService conflicts with the selected WSL endpoint")
         endpoint = config.get("corbaEndpoints") or f"{wsl_ip}:0"
         require(r"[A-Za-z0-9_.-]+:[0-9]+", endpoint, "RTC IOR endpoint")

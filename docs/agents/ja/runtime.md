@@ -83,6 +83,8 @@ WSL2 の既定値は `ORBnativeCharCodeSet=UTF-8` とし、Python RTC には `PY
 
 ### WSL2 の接続先と Python の配備変数
 
+`rtcConf.corbaNameServers` に `${WSL_NAMESERVICE}` がある場合は、`--wsl-ns` と同じ接続先を `--bind "WSL_NAMESERVICE=<WSLから見た接続先>"` で渡す。生成器が値を照合し、確定 JSON は保存したまま生成設定に反映する。
+
 Windows の PowerShell で次を実行する。Ubuntu は実際に使うディストリビューション名に置き換える。
 
 ```powershell

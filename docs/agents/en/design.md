@@ -187,7 +187,7 @@ If validation fails, fix the JSON before uploading.
 
 ## Phase 6: Upload the proposal to the temporary session server
 
-If the design contains confidential information, use the local Designer integration or a local JSON export. For a local file, present that file in phase 7 and report the rendering checks performed.
+Register with the public Designer session service by default. If the user asks for local Designer or the design contains confidential information, use an available local Designer session. Use a file-only handoff only when explicitly requested or when registration or readback verification cannot be completed through an allowed service. In the latter case, report the specific blocker and link to the validated local JSON.
 
 For a local test, use [the local session client](../../local-designer.md) to upload the proposal and use its returned `designerUrl` in phase 7.
 
@@ -229,6 +229,8 @@ Do not commit temporary session files or secrets unless the user explicitly requ
 ---
 
 ## Phase 7: Show the design link and stop implementation
+
+After successful readback, present the server-returned `designerUrl` with `lang` set to the response language before requesting design approval. If the server omits the URL, construct it from the verified session ID and the Designer corresponding to the registration server.
 
 Before presenting the design, open the exact URL the user will receive in RTSystemDesigner. Verify that every component renders with its intended name and placement and that connections are drawn between the intended ports. If rendering cannot be checked, state which checks were completed and which aspects of the display remain unverified. Present the link and apply phases 5–7 again for any revised design.
 
