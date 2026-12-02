@@ -1,7 +1,9 @@
 # リポジトリのツールとサービス
 
-- 一般 RTC カタログは設計タスクごとに一度だけ下記のコマンドで鮮度を確認する。検索は `python rtc_search.py catalog/rtc_catalog.json <語> --json` で行う。既定ではローカルのみ（`--offline`）。絞り込んだ候補に不足する情報がある場合に限り、同じ検索語で `--fetch-xml` を指定して候補の XML 詳細を取得する。付属サンプルも検索し、コンポーネント名・言語・型・出所を照合する。
-- 箱庭は `hakoniwa_search.py` と XML 由来カタログの確認を併用する。ROS 2 は `python scripts/ros2_system.py search` を使う。
+検索と鮮度確認の対象は [設計ガイドのフェーズ2](design.md#catalog-search-scope) で判断する。
+
+- RTC が対象の場合は、設計タスクごとに一度だけ下記のコマンドで一般 RTC カタログの鮮度を確認する。検索は `python rtc_search.py catalog/rtc_catalog.json <語> --json` で行う。既定ではローカルのみ（`--offline`）。絞り込んだ候補に不足する情報がある場合に限り、同じ検索語で `--fetch-xml` を指定して候補の XML 詳細を取得する。付属サンプルも検索し、コンポーネント名・言語・型・出所を照合する。
+- 箱庭が対象の場合は `hakoniwa_search.py` と XML 由来カタログの確認を併用する。ROS 2 が対象の場合は `python scripts/ros2_system.py search` を使う。
 
 [一般 RTC カタログ](https://raw.githubusercontent.com/Nobu19800/RTC-Agent-Tools/refs/heads/main/catalog/rtc_catalog.json) · [カタログ形式](../../../catalog/README.md)
 

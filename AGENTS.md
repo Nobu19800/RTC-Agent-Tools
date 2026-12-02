@@ -24,7 +24,7 @@ When the user wants to author the design in RTSystemDesigner, or asks to load a 
 
 Use the shortest procedure by default when the task fits its stated scope; it takes precedence over the general rows for the same operations. Follow the detailed procedure when the user requests it or when the shortest procedure does not cover the configuration or a blocker, consulting only the sections needed. All workflow gates and authorization rules still apply. Commands and workspace paths are relative to the repository root unless explicitly stated otherwise.
 
-Search only the catalogs relevant to the request. When the user names the technology (for example RTC only), skip the other catalogs and say which ones were skipped.
+When the request specifies one or more module technologies, search and check freshness only for the corresponding catalogs. Record which catalogs were skipped and why. If the technology is open, consider RTC, Hakoniwa, and ROS 2.
 
 | Work | Required guides |
 | --- | --- |

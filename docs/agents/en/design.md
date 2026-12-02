@@ -33,16 +33,17 @@ Use this list only as a search and design aid.
 
 ---
 
+<a id="catalog-search-scope"></a>
+
 ## Phase 2: Refresh/check and search the relevant catalogs
 
-Check the RTC catalog once per task with the conditional refresh in [Services](services.md).
-Also search `catalog/openrtm_samples_catalog.json` with `rtc_search.py`. Prefer its entry when an installed OpenRTM sample matches the selected name and implementation language.
+When the request specifies one or more module technologies, search and check freshness only for the corresponding catalogs. Record which catalogs were skipped and why. If the technology is open, consider RTC, Hakoniwa, and ROS 2.
 
-Also check `catalog/hakoniwa_catalog.json` against its source XML using `python scripts/build_hakoniwa_catalog.py --check`. If the source is available and changed, regenerate it and repeat the check. If the source is unavailable, retain the recorded source/hash, report freshness as unverified and continue provisional design from the saved catalog; do not claim a fresh source verification or invent a remote catalog URL.
+- For RTCs, check the general catalog once per task with the conditional refresh in [Services](services.md). Search it and `catalog/openrtm_samples_catalog.json` using `rtc_search.py`. Prefer the sample entry when the installed sample matches the component name and implementation language.
+- For Hakoniwa, check the asset catalog against its XML using `python scripts/build_hakoniwa_catalog.py --check` and search with `hakoniwa_search.py`. If the XML changed, regenerate and repeat the check. If the source is unavailable, retain the recorded source/hash and report that freshness is unverified. Use `--all` if a focused search finds no match.
+- For ROS 2, follow the [ROS 2 catalog workflow](ros2.md) and use `python scripts/ros2_system.py search`.
 
-For each required capability, search all three catalogs with focused terms using `rtc_search.py`, `hakoniwa_search.py`, and `python scripts/ros2_system.py search`. If a focused asset search returns nothing, inspect `--all` before concluding that the small asset catalog has no suitable candidate. Search results inform one shared composition; do not create separate RTC and Hakoniwa systems by default.
-
-When the user names the module technology (for example RTC only, or a ROS 2 system), search, refresh and check only the catalogs for that technology and record which catalogs were skipped and why. If the request leaves the technology open, search all three.
+Use focused searches for each required capability and combine the selected modules in one design.
 
 Use multiple focused searches when useful. For example:
 
@@ -84,7 +85,7 @@ For asset-to-asset PDUs, check exact message type, robot, channel, capacity, lay
 
 For ServicePorts, check service interface name, interface type, and Consumer/Provider direction.
 
-Only after searching all three catalogs, define missing RTCs where suitable. Record missing asset capabilities or serializers explicitly as planned/unresolved work. A missing serializer is not a reason to replace the asset with a fictitious existing RTC.
+After searching the catalogs in scope, define any missing RTCs. Record missing asset capabilities or serializers explicitly as planned or unresolved work. Require catalog or source evidence before identifying a replacement RTC as existing.
 
 Never invent an existing repository or claim that a generated RTC already exists.
 
@@ -282,7 +283,7 @@ User:
 Agent:
 
 1. Download the current RTC catalog.
-2. Check the XML-derived Hakoniwa catalog and search all three catalogs with `rtc_search.py`, `hakoniwa_search.py`, and `python scripts/ros2_system.py search`.
+2. Follow phase 2 to check and search the catalogs in scope, and record any skipped catalogs.
 3. Select suitable reusable RTCs and/or Hakoniwa assets.
 4. Define missing RTCs and planned custom-interface/serializer mappings for mixed connections.
 5. Generate `work/session-proposal.json`.
@@ -316,8 +317,8 @@ Agent:
 
 The design phase is complete only when all of the following are true:
 
-- the RTC catalog and the XML-derived asset catalog were checked for freshness, or the unverified checks were reported,
-- all three catalogs were searched and suitable module selections were made,
+- freshness was checked for the catalogs in scope wherever a check was available, and unverified freshness was reported,
+- the catalogs in scope were searched, suitable modules were selected, and any skipped catalogs and reasons were recorded,
 - missing RTCs were explicitly marked as generated,
 - proposed ports and connections were represented in JSON,
 - every mixed edge specifies the custom Hakoniwa interface and serializer contract, with unresolved implementation clearly identified,
