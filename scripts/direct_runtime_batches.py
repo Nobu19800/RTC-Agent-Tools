@@ -335,5 +335,7 @@ use typed Manipulation IDL data; dry_run=true and enabled=false are preserved.
     if native:
         readme = ('Run start_rtcs, connect_ports, activate_rtcs, and stop_rtcs from PowerShell.\n'
                   'For an input-blocking ConsoleIn use stop_rtcs directly; it owns the stop deadline.\n'
-                  'Check logs/ and retain runtime-state/ process and IOR records.\n')
+                  'After partial startup use stop_rtcs in this same directory; keep runtime-state until cleanup is verified.\n'
+                  'Use a new output directory when regenerating or changing ConsoleIn input modes.\n'
+                  'Check logs/ for the outcome and timing.\n')
     write('README-runtime.txt',readme)

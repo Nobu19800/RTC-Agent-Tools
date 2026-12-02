@@ -73,7 +73,7 @@ WSL2 で入力を送らずに両方とも停止できた。Java 版は自身で�
 
 ### Windows で C++ 版 ConsoleIn にファイルから入力する
 
-入力値を1行ずつ ASCII で書き、ネイティブバッチ生成時に `--stdin-file "sender=work/input.txt"` を渡す。`sender` は ConsoleIn のコンポーネント ID。たとえば PowerShell で `'42' | Set-Content -Encoding ascii work/input.txt` とする。ConsoleOut を先に活性化する順序は生成済みバッチに従う。
+1回の検証につき値を1つだけ ASCII で書き、ネイティブバッチ生成時に `--stdin-file "sender=work/input.txt"` を渡す。`sender` は ConsoleIn のコンポーネント ID。たとえば PowerShell で `'42' | Set-Content -Encoding ascii work/input.txt` とする。ConsoleOut を先に活性化する順序は生成済みバッチに従う。
 
 受信値だけを確認するには、生成先の scripts フォルダから次を実行する。
 
@@ -81,4 +81,4 @@ WSL2 で入力を送らずに両方とも停止できた。Java 版は自身で�
 Select-String -Path ../logs/receiver-stdout.log -Pattern '^\s*Received:'
 ```
 
-`receiver` は ConsoleOut の ID。Windows の C++ サンプルでは、ファイル末尾で次の読み取りが失敗すると ConsoleIn が `Error` に遷移する。ファイル入力用の活性化バッチはこの状態を報告する。受信値と `rtls -l` の状態を確認し、`.\stop_rtcs.bat` で停止する。ファイルを使う検証と、入力待ちのまま停止する検証はそれぞれ実施する。
+`receiver` は ConsoleOut の ID。Windows の C++ サンプルでは、ファイル末尾で次の読み取りが失敗すると ConsoleIn が `Error` に遷移する。ファイル入力用の活性化バッチはこの状態を報告する。受信値と `rtls -l` の状態を確認し、`.\stop_rtcs.bat` で停止する。複数値を入れると EOF 前後のタイミングで最後の値を受信できない場合がある。値ごとにファイル入力の確認を分ける。ファイルを使う検証と、入力待ちのまま停止する検証はそれぞれ実施する。

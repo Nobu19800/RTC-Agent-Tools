@@ -7,6 +7,7 @@ import time
 
 HERE = Path(__file__).resolve().parent
 SETTINGS = HERE / "runtime-settings.json"
+UNREGISTER_WAIT_SECONDS = 8
 
 
 def invoke(command, timeout=7):
@@ -17,13 +18,21 @@ def invoke(command, timeout=7):
 
 
 def binding(config, node, mode, *args):
-    return invoke([sys.executable, str(HERE / "check_naming.py"), config["nameserver"], mode,
-                   config["context"], node["instance"] + ".rtc", *map(str, args)])
+    command = [sys.executable, str(HERE / "check_naming.py"), config["nameserver"], mode,
+               config["context"], node["instance"] + ".rtc", *map(str, args)]
+    result = invoke(command)
+    if mode == "--binding-ior" and (result.returncode == 124 or "CORBA.TIMEOUT(" in result.stderr):
+        result = invoke(command, timeout=12)
+    return result
 
 
 def process(node, mode, *args):
-    return invoke(["powershell.exe", "-NoProfile", "-File", str(HERE / "Start-OwnedRtc.ps1"),
-                   "-Mode", mode, "-Node", node["id"], *map(str, args)], timeout=22 if mode == "Cleanup" else 15)
+    command = ["powershell.exe", "-NoProfile", "-File", str(HERE / "Start-OwnedRtc.ps1"),
+               "-Mode", mode, "-Node", node["id"], *map(str, args)]
+    result = invoke(command, timeout=22 if mode == "Cleanup" else 15)
+    if result.returncode == 124 and mode in ("Check", "OwnsPort"):
+        result = invoke(command, timeout=25)
+    return result
 
 
 def require(result, action):
@@ -34,7 +43,7 @@ def require(result, action):
 
 def rtc_ior(config, node):
     result = binding(config, node, "--binding-ior")
-    return None if result.returncode == 1 else require(result, "resolve binding")
+    return None if result.returncode == 1 and not result.stderr else require(result, "resolve binding")
 
 
 def record(config, node):
@@ -61,35 +70,43 @@ def stop(config, node):
     pid_record = saved.with_name(node["id"] + "-pid.json")
     ior = rtc_ior(config, node)
     if not saved.is_file():
-        if ior is None and not pid_record.exists():
+        if ior is None:
+            if pid_record.exists():
+                # A partial start may have a process but no CORBA registration yet.
+                require(process(node, "Cleanup", "-KeepRecord"), "clean up unregistered owned process")
+                if rtc_ior(config, node) is not None:
+                    raise ValueError("registration appeared during recovery; IOR ownership was not established")
+                pid_record.unlink(missing_ok=True)
             return
-        raise ValueError("no saved IOR; review ownership manually")
+        record(config, node)
+        print(f'{node["id"]}: recovered IOR from the recorded process and its listening port')
     expected = saved.read_text(encoding="ascii").strip()
     if ior is not None:
         if ior != expected:
             raise ValueError("RTC binding IOR no longer matches")
-        require(process(node, "Check"), "check process ownership")
-        tools = config["rtshell"]
-        state = invoke([tools["rtls"], "-l", node["path"]], timeout=3)
-        if state.stdout.split()[:1] == ["Active"]:
-            invoke([tools["rtdeact"], "-e", str(node["ecIndex"]), node["path"]], timeout=3)
-        current = rtc_ior(config, node)
-        if current is not None and current != expected:
-            raise ValueError("binding changed during deactivation")
-        if current is not None:
-            invoke([tools["rtexit"], node["path"]], timeout=3)
-        deadline = time.monotonic() + 2
-        while (ior := rtc_ior(config, node)) == expected and time.monotonic() < deadline:
-            time.sleep(0.25)
-        if ior is not None and (ior != expected or not node.get("inputBlocking")):
-            raise ValueError("registration remains; inspect without forcing termination")
-    # Cleanup checks PID, executable and start time again and terminates via its process handle.
+        ownership = process(node, "Check")
+        if ownership.returncode != 3:
+            require(ownership, "check process ownership")
+            tools = config["rtshell"]
+            state = invoke([tools["rtls"], "-l", node["path"]], timeout=3)
+            if state.stdout.split()[:1] == ["Active"]:
+                invoke([tools["rtdeact"], "-e", str(node["ecIndex"]), node["path"]], timeout=3)
+            current = rtc_ior(config, node)
+            if current is not None and current != expected:
+                raise ValueError("binding changed during deactivation")
+            if current is not None:
+                invoke([tools["rtexit"], node["path"]], timeout=3)
+            deadline = time.monotonic() + UNREGISTER_WAIT_SECONDS
+            while (ior := rtc_ior(config, node)) == expected and time.monotonic() < deadline:
+                time.sleep(0.25)
+        if ior is not None and ior != expected:
+            raise ValueError("binding changed during shutdown")
     if ior is not None:
-        print(f'{node["id"]}: normal CORBA stop did not unregister; using owned-process fallback')
-    require(process(node, "Cleanup"), "clean up owned process")
-    if ior is not None:
-        require(binding(config, node, "--unbind-ior", saved), "remove matching stale binding")
+        print(f'{node["id"]}: normal CORBA stop did not unregister; checking owned-process cleanup')
+    require(process(node, "Cleanup", "-KeepRecord"), "clean up owned process")
+    require(binding(config, node, "--unbind-ior", saved), "remove matching stale binding")
     saved.unlink()
+    pid_record.unlink(missing_ok=True)
 
 
 def main():

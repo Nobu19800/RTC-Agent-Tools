@@ -60,7 +60,7 @@ Both ConsoleIn processes stopped while waiting for input. Neither sent a new val
 
 ### Verify Windows C++ ConsoleIn with file input
 
-Write one ASCII number per line and pass `--stdin-file "sender=work/input.txt"` to the Windows batch generator. Replace `sender` with the ConsoleIn component ID. For example, use PowerShell to write `'42' | Set-Content -Encoding ascii work/input.txt`. Use the generated activation order so ConsoleOut activates first.
+Write exactly one ASCII number per verification run and pass `--stdin-file "sender=work/input.txt"` to the Windows batch generator. Replace `sender` with the ConsoleIn component ID. For example, use PowerShell to write `'42' | Set-Content -Encoding ascii work/input.txt`. Use the generated activation order so ConsoleOut activates first.
 
 From the generated scripts directory, extract received values only:
 
@@ -68,4 +68,4 @@ From the generated scripts directory, extract received values only:
 Select-String -Path ../logs/receiver-stdout.log -Pattern '^\s*Received:'
 ```
 
-Replace `receiver` with the ConsoleOut ID. The Windows C++ sample enters `Error` when the next read reaches EOF. The file-input activation batch reports this state. Check the received value and ConsoleIn state with `rtls -l`, then run `.\stop_rtcs.bat`. File input and shutdown while waiting for interactive input are separate checks.
+Replace `receiver` with the ConsoleOut ID. The Windows C++ sample enters `Error` when the next read reaches EOF. The file-input activation batch reports this state. Check the received value and ConsoleIn state with `rtls -l`, then run `.\stop_rtcs.bat`. When a file contains multiple values, the receiver can miss the final one around EOF. Verify each value in a separate run. File input and shutdown while waiting for interactive input are separate checks.

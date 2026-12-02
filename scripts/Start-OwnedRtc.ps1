@@ -2,7 +2,8 @@ param(
     [Parameter(Mandatory=$true)][ValidateSet('Start','Check','Cleanup','OwnsPort')][string]$Mode,
     [Parameter(Mandatory=$true)][string]$Node,
     [string]$Settings = '',
-    [int]$Port = 0
+    [int]$Port = 0,
+    [switch]$KeepRecord
 )
 # Process management only: no rtshell, CORBA, port or RTC state operations here.
 $ErrorActionPreference = 'Stop'
@@ -34,7 +35,7 @@ try {
         exit 0
     }
     if ($Mode -eq 'Check') {
-        if (-not $process) { throw 'No live process owned by these batches.' }
+        if (-not $process) { [Console]::Error.WriteLine('No live process owned by these batches.'); exit 3 }
         exit 0
     }
     if ($Mode -eq 'Cleanup') {
@@ -42,7 +43,7 @@ try {
             $process.Kill()
             if (-not $process.WaitForExit(15000)) { throw 'Owned manager did not terminate.' }
         }
-        if (Test-Path -LiteralPath $recordPath) { Remove-Item -LiteralPath $recordPath }
+        if (!$KeepRecord -and (Test-Path -LiteralPath $recordPath)) { Remove-Item -LiteralPath $recordPath }
         exit 0
     }
     if ($process) { throw 'Owned process already runs; inspect registration instead of starting a duplicate.' }

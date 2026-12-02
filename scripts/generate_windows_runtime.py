@@ -167,7 +167,7 @@ def render(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--session", required=True, type=Path)
-    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--output", required=True, type=Path, help="New directory for batches and ownership records")
     parser.add_argument("--host", required=True, help="Approved local Windows host label")
     parser.add_argument("--nameserver", default="localhost:2809")
     parser.add_argument("--bind", action="append", default=[])

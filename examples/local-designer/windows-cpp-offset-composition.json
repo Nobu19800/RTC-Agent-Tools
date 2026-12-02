@@ -1,0 +1,37 @@
+{
+  "id": "windows-cpp-offset-example",
+  "name": "ConsoleIn → AddOffset → ConsoleOut",
+  "description": "Pass an integer through a configurable offset.",
+  "host": "localhost",
+  "modules": [
+    {"id": "sender", "language": "C++", "sample": "ConsoleIn"},
+    {
+      "id": "offset", "language": "C++",
+      "new": {
+        "name": "AddOffset",
+        "category": "example",
+        "deployment": {
+          "executable": "${WORKSPACE_ROOT}/build/generated/AddOffset/build/src/Release/AddOffsetComp.exe",
+          "workingDirectory": "${WORKSPACE_ROOT}/build/generated/AddOffset",
+          "arguments": "",
+          "environment": ""
+        },
+        "actions": {"OnInitialize": true, "OnExecute": true},
+        "implementation": {
+          "summary": "Add a configurable integer offset",
+          "requirements": "Add offset to every received TimedLong sample and preserve its timestamp. Default offset is 1."
+        },
+        "configuration": [{"name": "offset", "type": "int", "value": "1", "widget": "text"}],
+        "ports": [
+          {"id": "in", "name": "in", "portType": "data", "direction": "in", "dataType": "RTC::TimedLong"},
+          {"id": "out", "name": "out", "portType": "data", "direction": "out", "dataType": "RTC::TimedLong"}
+        ]
+      }
+    },
+    {"id": "receiver", "language": "C++", "sample": "ConsoleOut"}
+  ],
+  "connect": [
+    ["sender:out", "offset:in"],
+    ["offset:out", "receiver:in"]
+  ]
+}
