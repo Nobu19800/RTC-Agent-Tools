@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 from pathlib import Path
+import re
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
@@ -15,6 +16,30 @@ EXTERNAL_JARS = {
     "com/sun/activation/jakarta.activation/1.2.2": "jakarta.activation-1.2.2.jar",
     "com/sun/xml/bind/jaxb-impl/2.3.8": "jaxb-impl-2.3.8.jar",
 }
+
+
+def cached_libraries(directory, source):
+    """Verify the default cache against its manifest and the checkout, if present."""
+    try:
+        lines = (directory / "MANIFEST.txt").read_text(encoding="utf-8").splitlines()
+        revision = lines[0].removeprefix("OpenRTP-aist revision: ")
+        if not lines[0].startswith("OpenRTP-aist revision: ") or not re.fullmatch(
+            r"(?:[0-9a-f]{40}|[0-9a-f]{64})", revision
+        ):
+            return False
+        if source.is_dir() and subprocess.check_output(
+            ["git", "-C", str(source), "rev-parse", "HEAD"], text=True,
+            stderr=subprocess.DEVNULL, timeout=10,
+        ).strip() != revision:
+            return False
+        pinned = [f"Maven Central: {coordinate}/{jar}" for coordinate, jar in EXTERNAL_JARS.items()]
+        hashes = lines[1 + len(pinned):]
+        installed = {jar.name for jar in directory.glob("*.jar")}
+        return (lines[1:1 + len(pinned)] == pinned and set(EXTERNAL_JARS.values()) <= installed
+                and {line.partition("  ")[2] for line in hashes} == installed
+                and all(_matches(directory, line) for line in hashes))
+    except (IndexError, OSError, ValueError, subprocess.SubprocessError):
+        return False
 
 
 def main():

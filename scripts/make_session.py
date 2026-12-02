@@ -1,0 +1,95 @@
+"""Assemble a v2 RTC-only WSL2 proposal from a small JSON composition."""
+import argparse
+import json
+from pathlib import Path
+
+from validate_session_v2 import validate
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def assemble(spec, samples):
+    session = {key: spec[key] for key in ("id", "name", "description")}
+    session.update(version=2, components=[], edges=[])
+    for index, module in enumerate(spec["modules"]):
+        identifier = module["id"]
+        if ("sample" in module) == ("new" in module):
+            raise ValueError(f"{identifier}: choose exactly one of sample or new")
+        if "sample" in module:
+            sample = module["sample"]
+            candidates = [entry for entry in samples if entry.get("componentName") == sample
+                          and str(entry.get("language", "")).lower() == "python"]
+            if len(candidates) != 1:
+                raise ValueError(f"{identifier}: expected one Python sample for {sample}")
+            entry = candidates[0]
+            if entry.get("servicePorts"):
+                raise ValueError(f"{identifier}: service ports require the detailed workflow")
+            launch = entry.get("launch") or {}
+            if launch.get("kind") != "installed" or not launch.get("deployment"):
+                raise ValueError(f"{identifier}: no installed sample deployment")
+            data = {key: entry[key] for key in ("repositoryUrl", "source", "rtcXmlUrl") if key in entry}
+            data.update(name=sample, implementationStatus="existing", deployment=dict(launch["deployment"]))
+            data["ports"] = [{
+                "id": port["name"], "name": port["name"], "portType": "data",
+                "direction": {"DataInPort": "in", "DataOutPort": "out"}[port["portType"]],
+                "dataType": port["dataType"],
+            } for port in entry.get("dataPorts", [])]
+            data["configuration"] = []
+        else:
+            data = dict(module["new"])
+            data["implementationStatus"] = "generated"
+            data["configuration"] = data.get("configuration", [])
+            if not data.get("deployment", {}).get("executable"):
+                raise ValueError(f"{identifier}: set new RTC deployment executable and arguments")
+            if any(port.get("portType") != "data" for port in data["ports"]):
+                raise ValueError(f"{identifier}: only DataPorts are supported")
+        data.update(moduleKind="rtc", language="Python", state="INACTIVE",
+                    instanceName=module.get("instanceName", data["name"] + "0"))
+        data["deployment"]["host"] = spec["host"]
+        data.setdefault("rtcConf", {"corbaNameServers": "${WSL_NAMESERVICE}", "managerShutdownAuto": "YES"})
+        metadata = data.setdefault("implementation", {})
+        for key in ("summary", "requirements", "constraints", "notes"):
+            metadata.setdefault(key, "")
+        if data["implementationStatus"] == "generated" and not metadata["requirements"].strip():
+            raise ValueError(f"{identifier}: specify implementation.requirements for the new RTC")
+        session["components"].append({"id": identifier, "type": "rtc",
+                                      "position": module.get("position", {"x": 60 + index * 360, "y": 120}),
+                                      "data": data})
+    for index, link in enumerate(spec["connect"]):
+        endpoints = [endpoint.split(":", 1) for endpoint in link]
+        if len(endpoints) != 2 or any(len(endpoint) != 2 for endpoint in endpoints):
+            raise ValueError("Each connection requires source ID:portID and target ID:portID")
+        (source, source_port), (target, target_port) = endpoints
+        session["edges"].append({"id": f"edge-{index + 1}", "source": source, "sourceHandle": source_port,
+                                 "target": target, "targetHandle": target_port, "data": {"connectionType": "data"}})
+    validate(session)
+    ports = {(node["id"], port["id"]): port["dataType"]
+             for node in session["components"] for port in node["data"]["ports"]}
+    for edge in session["edges"]:
+        if ports[edge["source"], edge["sourceHandle"]] != ports[edge["target"], edge["targetHandle"]]:
+            raise ValueError(f"{edge['id']}: this workflow requires identical DataPort types")
+    return session
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("spec", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--catalog", type=Path, default=ROOT / "catalog/openrtm_samples_catalog.json")
+    args = parser.parse_args()
+    try:
+        spec = json.loads(args.spec.read_text(encoding="utf-8-sig"))
+        catalog = json.loads(args.catalog.read_text(encoding="utf-8-sig"))
+        session = assemble(spec, catalog["rtcs"])
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        with args.output.open("x", encoding="utf-8") as stream:
+            json.dump(session, stream, ensure_ascii=False, indent=2)
+            stream.write("\n")
+    except (OSError, KeyError, TypeError, ValueError) as error:
+        parser.exit(1, f"Cannot assemble session: {error}\n")
+    print(f"Validated proposal with {len(session['components'])} RTCs and {len(session['edges'])} connections: {args.output}")
+
+
+if __name__ == "__main__":
+    main()

@@ -5,6 +5,10 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 action=${1:?operation required}
 id=${2:?RTC ID required}
 [[ $id =~ ^[a-zA-Z0-9_-]+$ ]]
+if [[ $action == start ]]; then
+    mkdir -p logs
+    exec >>"logs/$id-launch.out" 2>>"logs/$id-launch.err"
+fi
 source "./config/$id.sh"
 
 state_root=$HOME/.cache/rtc-agent-tools/"$context"
@@ -25,6 +29,12 @@ owned() {
     [[ -f $state ]] || return 1
     read -r pid started < "$state"
     [[ $pid =~ ^[0-9]+$ && $started == "$(identity "$pid")" ]]
+}
+
+stop_timing() {
+    local ended
+    ended=$(date +%s%3N)
+    printf '%s\t%s\t%dms\n' "$id" "$1" "$((ended - stop_started))" >> logs/stop-timing.tsv
 }
 
 case $action in
@@ -91,6 +101,8 @@ case $action in
         timeout 2 bash -c 'printf "%s\n" "$1" > "$2"' bash "${3:?input required}" "$input"
         ;;
     term)
+        stop_started=$(date +%s%3N)
+        trap 'stop_timing process_term' EXIT
         if [[ -f $state ]]; then
             if owned; then
                 [[ $(readlink -f "/proc/$pid/exe") == "$(readlink -f "$(command -v "${command[0]}")")" ]]
@@ -108,6 +120,8 @@ case $action in
         fi
         ;;
     wait-exit|terminate-after-unregister)
+        stop_started=$(date +%s%3N)
+        trap 'stop_timing process_wait' EXIT
         for ((attempt=0; attempt<20; attempt++)); do
             if ! owned; then
                 rm -f -- "$state" "$input"
@@ -117,6 +131,7 @@ case $action in
         done
         if [[ $action == terminate-after-unregister ]] && owned &&
             [[ $(readlink -f "/proc/$pid/exe") == "$(readlink -f "$(command -v "${command[0]}")")" ]]; then
+            stop_timing before_term
             kill -TERM "$pid"
             for ((attempt=0; attempt<20; attempt++)); do
                 if ! owned; then

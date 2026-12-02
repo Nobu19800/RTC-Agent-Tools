@@ -55,10 +55,14 @@ def main():
         root = reference._narrow(CosNaming.NamingContext)
         if root is None:
             return 2
-        if not entries:
+        if not entries or entries == ["--probe-root"]:
             _, iterator = root.list(1)
             if iterator is not None:
                 iterator.destroy()
+            if entries:
+                print(orb.object_to_string(root))
+            else:
+                print("NameService reachable.")
             return 0
         mode, *values = entries if entries[0].startswith("--") else ["--lookup", *entries]
         context, instance, *checks = values
@@ -72,9 +76,12 @@ def main():
 
         if mode in ("--record-ior", "--same-ior", "--unbind-ior"):
             file = Path(checks[0])
+            started = time.monotonic()
             try:
                 ior = orb.object_to_string(resolve(instance))
             except CosNaming.NamingContext.NotFound:
+                if mode == "--unbind-ior":
+                    log_timing(checks[1:], instance, "registration_cleanup", started)
                 return 1 if mode == "--record-ior" else 0
             if mode == "--record-ior":
                 expected_host, expected_port = checks[1:]
@@ -88,16 +95,20 @@ def main():
                 return 2
             if mode == "--unbind-ior":
                 root.unbind(path(instance))
+                log_timing(checks[1:], instance, "registration_cleanup", started)
                 print(f"Removed matching stale registration: {instance}")
             return 0
 
         if mode == "--wait-absent":
+            started = time.monotonic()
             for _ in range(20):
                 try:
                     resolve(instance)
                 except CosNaming.NamingContext.NotFound:
+                    log_timing(checks, instance, "registration_wait", started)
                     return 0
                 time.sleep(0.5)
+            log_timing(checks, instance, "registration_timeout", started)
             return 2
         try:
             reference = resolve(instance)
@@ -176,6 +187,15 @@ def main():
         return 2
     finally:
         orb.destroy()
+
+
+def log_timing(options, instance, phase, started):
+    if options:
+        path = Path(options[0])
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as stream:
+            label = options[1] if len(options) > 1 else instance
+            print(f"{label}\t{phase}\t{time.monotonic()-started:.3f}s", file=stream)
 
 
 if __name__ == "__main__":

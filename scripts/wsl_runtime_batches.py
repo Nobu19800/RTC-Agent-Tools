@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import shlex
+import subprocess
 import sys
 
 from scripts.direct_runtime_batches import COMMON
@@ -44,7 +45,21 @@ def render(args):
     host = require(PORT, args.host, "deployment host")
     windows_ns = require(r"[A-Za-z0-9_.-]+:[0-9]+", args.windows_ns, "Windows client NameService")
     wsl_ns = require(r"[A-Za-z0-9_.-]+:[0-9]+", args.wsl_ns, "WSL client NameService")
-    wsl_ip = require(r"[0-9.]+", args.wsl_ip, "WSL IOR address")
+    wsl_ip = args.wsl_ip
+    if wsl_ip == "auto":
+        server_ip = str(ipaddress.IPv4Address(wsl_ns.rsplit(":", 1)[0]))
+        try:
+            routes = json.loads(subprocess.check_output(
+                ["wsl.exe", "-d", distro, "-e", "ip", "-j", "-4", "route", "get", server_ip],
+                timeout=10,
+            ))
+        except subprocess.SubprocessError as error:
+            raise ValueError(f"Cannot resolve the WSL source IP: {error}") from error
+        sources = {route.get("prefsrc") for route in routes if route.get("prefsrc")}
+        if len(sources) != 1:
+            raise ValueError("The WSL route has no unique source address; specify --wsl-ip explicitly")
+        wsl_ip = sources.pop()
+    wsl_ip = require(r"[0-9.]+", wsl_ip, "WSL IOR address")
     ipaddress.IPv4Address(wsl_ip)
     bindings = dict(binding(value) for value in args.bind)
     extra_env = {}
@@ -267,7 +282,7 @@ def render(args):
         ior_commands[node] = (
             [verify_pid, f'{probe} --record-ior {options} "{addresses[node]}" {port} || goto failed'],
             [f"{same} || goto failed", f'{wsl} term {node} || goto failed',
-             f"{probe} --unbind-ior {options} || goto failed",
+             f'{probe} --unbind-ior {options} "%~dp0logs/stop-timing.tsv" "{node}" || goto failed',
              f'if exist {ior_file} del {ior_file}'],
         )
     attached = []
@@ -356,9 +371,20 @@ def render(args):
             *stop_transition,
             f'call "%RTEXIT%" "{path}" || goto failed',
             f':exited_{node}',
-            lookup[node].replace(' "%RTC_CONTEXT%"', ' --wait-absent "%RTC_CONTEXT%"', 1) + " || goto failed",
+            lookup[node].replace(' "%RTC_CONTEXT%"', ' --wait-absent "%RTC_CONTEXT%"', 1)
+            + f' "%~dp0logs/stop-timing.tsv" "{node}" || goto failed',
             f'{wsl} terminate-after-unregister "{node}" || goto failed',
         ]
+    stages["start_rtcs"].append(f"echo Registered and verified: {len(components)}/{len(components)} RTCs")
+    stages["connect_ports"].append(f"echo Verified connections: {len(links)}/{len(links)}")
+    activation_requests = sum(
+        node in term_ports and components[node]["language"].lower() == "lua" for node in order
+    )
+    active_count = len(components) - activation_requests
+    summary = f"Active confirmed: {active_count}/{len(components)}, connections: {len(links)}/{len(links)}"
+    if activation_requests:
+        summary += f", activation accepted without state readback: {activation_requests}"
+    stages["activate_rtcs"].append("echo " + summary)
     for name, commands in stages.items():
         files[f"{name}.bat"] = "\n".join([
             "@echo off", 'if /i "%~1"=="--plan" (type "%~f0" & exit /b 0)',
@@ -376,6 +402,7 @@ def render(args):
         r"  .\start_rtcs.bat", r"  .\connect_ports.bat", r"  .\activate_rtcs.bat",
         r"  .\deactivate_rtcs.bat", r"  .\stop_rtcs.bat",
         "Use --plan with any batch to inspect it. Logs are in logs/.",
+        "Per-RTC registration and process wait timings: logs/stop-timing.tsv.",
         "The Windows shared NameService must already be available; rtshell, Python and WSL2 are required.",
         "ConsoleIn with a configured FIFO stop mode: run stop_rtcs.bat directly while input is blocked.",
         "FIFO-enabled components: " + (", ".join(sorted(known_input)) or "none"),

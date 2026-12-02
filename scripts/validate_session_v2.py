@@ -2,9 +2,12 @@
 import argparse
 import json
 import math
+import os
 from pathlib import Path
-from urllib.parse import quote
-from urllib.request import urlopen
+import subprocess
+from urllib.parse import parse_qsl, quote, urlencode, urlsplit
+from urllib.request import Request, urlopen
+from uuid import uuid4
 
 
 def require(condition, path, message):
@@ -86,7 +89,38 @@ def validate(session):
 
 
 def design_payload(document):
-    return {key: value for key, value in document.items() if key not in ("createdAt", "updatedAt")}
+    result = {key: value for key, value in document.items() if key not in ("createdAt", "updatedAt")}
+    for collection in ("components", "edges"):
+        result[collection] = [
+            {key: value for key, value in item.items() if key not in ("measured", "selected")}
+            for item in result[collection]
+        ]
+    return result
+
+
+def request_json(url, proposal=None):
+    if os.name == "nt":
+        env = {**os.environ, "RTCA_SESSION_URL": url, "RTCA_SESSION_FILE": str(proposal or "")}
+        command = (
+            "$ErrorActionPreference='Stop'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; "
+            "$p=@{Uri=$env:RTCA_SESSION_URL; TimeoutSec=15; UseBasicParsing=$true; UserAgent='RTC-Agent-Tools/2'}; "
+            "if ($env:RTCA_SESSION_FILE) { $p.Method='Post'; $p.ContentType='application/json'; "
+            "$p.InFile=$env:RTCA_SESSION_FILE }; "
+            "$result=Invoke-WebRequest @p; $bytes=$result.RawContentStream.ToArray(); "
+            "[Console]::OpenStandardOutput().Write($bytes,0,$bytes.Length)"
+        )
+        result = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", command],
+                                env=env, capture_output=True, timeout=25)
+        if result.returncode:
+            raise ValueError(result.stderr.decode("utf-8", errors="replace").strip() or "Designer HTTP request failed")
+        return json.loads(result.stdout)
+    body = proposal.read_bytes() if proposal else None
+    headers = {"User-Agent": "RTC-Agent-Tools/2"}
+    if body is not None:
+        headers["Content-Type"] = "application/json"
+    request = Request(url, data=body, headers=headers)
+    with urlopen(request, timeout=15) as response:
+        return json.load(response)
 
 
 def difference(left, right, path="$"):
@@ -115,24 +149,57 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--readback", type=Path)
     group.add_argument("--api-base", help="Session API collection URL, ending in /api/sessions")
+    group.add_argument("--register", metavar="API_BASE", help="Register then verify API readback")
+    parser.add_argument("--lang", choices=("ja", "en"), help="Language of a returned Designer URL")
+    parser.add_argument("--unique-id", type=Path, metavar="COPY", help="Register a new suffixed ID using this saved copy")
     args = parser.parse_args()
+    if args.unique_id and not args.register:
+        parser.error("--unique-id requires --register")
+    registered = None
+    proposal = args.session
     try:
         session = json.loads(args.session.read_text(encoding="utf-8-sig"))
         validate(session)
-        if args.readback or args.api_base:
+        if args.unique_id:
+            session["id"] += "-" + uuid4().hex[:12]
+            proposal = args.unique_id
+            with proposal.open("x", encoding="utf-8") as stream:
+                json.dump(session, stream, ensure_ascii=False, indent=2)
+                stream.write("\n")
+        if args.register:
+            registered = request_json(args.register, proposal.resolve())
+            require(isinstance(registered, dict) and registered.get("sessionId") == session["id"],
+                    "$.sessionId", "registration returned a different or missing ID")
+        if args.readback or args.api_base or args.register:
             if args.readback:
                 readback = json.loads(args.readback.read_text(encoding="utf-8-sig"))
             else:
-                with urlopen(args.api_base.rstrip("/") + "/" + quote(session["id"], safe=""), timeout=10) as response:
-                    readback = json.load(response)
+                api_base = args.api_base or args.register
+                readback = request_json(api_base.rstrip("/") + "/" + quote(session["id"], safe=""))
             validate(readback)
             mismatch = difference(design_payload(session), design_payload(readback))
             if mismatch:
                 raise ValueError(mismatch)
-            print("Valid v2 design; readback matches.")
+            if registered is None:
+                print("Valid v2 design; readback matches.")
+            else:
+                result = {"sessionId": session["id"], "readbackMatches": True}
+                if args.unique_id:
+                    result["proposal"] = str(proposal)
+                if registered.get("designerUrl"):
+                    url = urlsplit(registered["designerUrl"])
+                    if args.lang:
+                        query = [(k, v) for k, v in parse_qsl(url.query, keep_blank_values=True) if k != "lang"]
+                        query.append(("lang", args.lang))
+                        url = url._replace(query=urlencode(query))
+                    result["designerUrl"] = url.geturl()
+                print(json.dumps(result, ensure_ascii=False))
         else:
             print("Valid v2 design.")
-    except (OSError, ValueError, OverflowError) as error:
+    except (OSError, ValueError, OverflowError, subprocess.SubprocessError) as error:
+        if registered is not None:
+            parser.exit(1, f"Registration succeeded for {session['id']!r}; readback verification failed: "
+                           f"{error}. Retry with {proposal} --api-base, without registering again.\n")
         parser.exit(1, f"Session validation failed: {error}\n")
 
 

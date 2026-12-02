@@ -1,0 +1,37 @@
+{
+  "id": "python-offset-example",
+  "name": "ConsoleIn → AddOffset → ConsoleOut",
+  "description": "Pass an integer through a configurable offset.",
+  "host": "WSL2-Ubuntu",
+  "modules": [
+    {"id": "sender", "sample": "ConsoleIn"},
+    {
+      "id": "offset",
+      "new": {
+        "name": "AddOffset",
+        "category": "example",
+        "deployment": {
+          "executable": "${PYTHON_EXECUTABLE}",
+          "workingDirectory": "${WORKSPACE_ROOT}/build/generated/AddOffset",
+          "arguments": "AddOffset.py",
+          "environment": ""
+        },
+        "actions": {"OnInitialize": true, "OnExecute": true},
+        "implementation": {
+          "summary": "Add a configurable integer offset",
+          "requirements": "Add offset to every received TimedLong sample and preserve its timestamp. Default offset is 1."
+        },
+        "configuration": [{"name": "offset", "type": "int", "value": "1", "widget": "text"}],
+        "ports": [
+          {"id": "in", "name": "in", "portType": "data", "direction": "in", "dataType": "RTC::TimedLong"},
+          {"id": "out", "name": "out", "portType": "data", "direction": "out", "dataType": "RTC::TimedLong"}
+        ]
+      }
+    },
+    {"id": "receiver", "sample": "ConsoleOut"}
+  ],
+  "connect": [
+    ["sender:out", "offset:in"],
+    ["offset:out", "receiver:in"]
+  ]
+}

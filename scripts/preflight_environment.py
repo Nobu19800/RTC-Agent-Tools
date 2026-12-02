@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -51,9 +52,37 @@ def rtc_system_preflight(distribution):
     recommendations["--bind"] = {"PYTHON_EXECUTABLE": linux["interpreter"],
                                  "WORKSPACE_ROOT": command([*prefix, "pwd"]).decode().strip(),
                                  **detail["sampleDirectories"]}
+    reachability_errors = []
+    endpoint = recommendations.get("--wsl-ns")
+    if not endpoint:
+        reachability_errors.append("No unambiguous Windows NameService address for WSL was found")
+    else:
+        recommendations["--windows-ns"] = endpoint
+        probe = "scripts/templates/wsl-runtime/check_naming.py"
+        identities = []
+        for label, args in (
+            ("Windows", [sys.executable, probe, recommendations["--windows-ns"], "--probe-root"]),
+            ("WSL2", [*prefix, "python3", probe, endpoint, "--probe-root"]),
+        ):
+            result = subprocess.run(args, cwd=root, timeout=12, capture_output=True)
+            ior = result.stdout.strip()
+            if result.returncode or not ior.startswith(b"IOR:"):
+                reason = result.stderr.decode(errors="replace").splitlines()
+                reachability_errors.append(f"{label} NameService: " + (reason[-1] if reason else "CORBA probe failed"))
+            else:
+                identities.append(ior)
+        if len(identities) == 2 and identities[0] != identities[1]:
+            reachability_errors.append("Windows and WSL2 reached different NameService root references")
+    if "--wsl-ip" not in recommendations:
+        reachability_errors.append("No unambiguous WSL publication address was found")
+    installed = re.search(r"(?m)^openrtm2:\n\s+Installed: (\S+)", "\n".join(detail["aptPolicy"]))
+    summary = {"distribution": distribution, "ubuntu": detail["osVersion"], "python": linux["python"],
+               "openrtm": installed.group(1) if installed else None,
+               "recommended": recommendations, "nameServiceReachable": not reachability_errors,
+               "errors": reachability_errors}
     return {"distribution": distribution, "windows": report, "wsl": linux,
             "defaultRoutes": routes, "wslAddresses": addresses, "recommended": recommendations,
-            "reachabilityVerified": False}
+            "reachabilityVerified": not reachability_errors, "summary": summary}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -64,12 +93,20 @@ def main():
                    help='Inspect just the OpenRTM packages and tools in this WSL distribution')
     p.add_argument('--wsl2-rtc-system',action='store_true',help='Collect Windows and WSL2 RTC setup in one report')
     p.add_argument('--distro',default='Ubuntu',help='Target for --wsl2-rtc-system')
+    detail = p.add_mutually_exclusive_group()
+    detail.add_argument('--summary','--brief',action='store_true',help='Show compact output (default for WSL2 RTC systems)')
+    detail.add_argument('--detail',action='store_true',help='Include full WSL2 inventory')
     a=p.parse_args(); checks=[]
     def check(name,operation):
         try: checks.append(dict(name=name,passed=True,detail=operation()))
         except Exception as e: checks.append(dict(name=name,passed=False,detail=str(e)))
     if a.wsl2_rtc_system:
         check("Windows and WSL2 RTC inventory", lambda: rtc_system_preflight(a.distro))
+        current = checks[-1]
+        if current["passed"]:
+            current["passed"] = current["detail"]["reachabilityVerified"]
+            if not a.detail:
+                current["detail"] = current["detail"]["summary"]
     if a.wsl_openrtm:
         def wsl_openrtm():
             if "microsoft" not in platform.release().lower():
@@ -90,6 +127,7 @@ def main():
             builder = Path(os.environ.get("CUIRTCBUILDER_LIB_DIR") or Path.home() / "rtc-agent-deps/cuirtcbuilder-lib")
             return {
                 "distribution": os.environ.get("WSL_DISTRO_NAME", ""),
+                "osVersion": platform.freedesktop_os_release().get("PRETTY_NAME", ""),
                 "aptPolicy": apt.stdout.splitlines(),
                 "tools": {name: shutil.which(name) for name in ("rtm2-config", "rtm-config", "rtls", "rtcon", "omniNames")},
                 "openrtmPython": importlib.util.find_spec("OpenRTM_aist") is not None,

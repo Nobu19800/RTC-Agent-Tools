@@ -8,6 +8,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from configure_generated_idl import configure_generated_idl
+from prepare_cuirtcbuilder import cached_libraries
 
 
 def require_supported_java(parser):
@@ -66,6 +67,11 @@ def main():
     if not plugins.is_dir():
         parser.error('OpenRTP plugin directory not found: ' + str(plugins))
     lib_dir = os.environ.get('CUIRTCBUILDER_LIB_DIR')
+    if not lib_dir and sys.platform.startswith('linux'):
+        cache = Path.home() / 'rtc-agent-deps'
+        default = cache / 'cuirtcbuilder-lib'
+        if cached_libraries(default, cache / 'OpenRTP-aist'):
+            lib_dir = str(default)
     if not lib_dir or not Path(lib_dir).is_dir():
         parser.error('Set CUIRTCBUILDER_LIB_DIR to an external directory containing '
                      'the OpenRTP runtime dependency JARs')

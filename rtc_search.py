@@ -442,6 +442,9 @@ def main() -> int:
     )
     xml_mode = parser.add_mutually_exclusive_group()
     parser.add_argument("--brief", action="store_true", help="Output compact JSON with names, languages, ports and repositories")
+    parser.add_argument("--language", help="Filter by implementation language")
+    parser.add_argument("--exact", action="store_true", help="Match the complete component name")
+    parser.add_argument("--fields", help="Comma-separated output fields, for example launch or componentName,launch")
     xml_mode.add_argument("--offline", action="store_true",
                           help="Use only local catalog data (default)")
     xml_mode.add_argument("--fetch-xml", action="store_true",
@@ -478,10 +481,20 @@ def main() -> int:
         if not isinstance(entry, dict):
             continue
         item = parse_entry(entry)
-        if args.all or matches(item, args.query):
+        if args.language and item["language"].casefold() != args.language.casefold():
+            continue
+        matched = item["componentName"].casefold() == args.query.strip().casefold() if args.exact else matches(item, args.query)
+        if args.all or matched:
             results.append(parse_entry(entry, fetch_remote=True) if args.fetch_xml else item)
 
-    if args.brief:
+    if args.fields:
+        fields = tuple(field.strip() for field in args.fields.split(","))
+        allowed = parse_entry({}).keys()
+        if not set(fields) <= allowed:
+            parser.error("Unknown --fields value: " + ", ".join(sorted(set(fields) - allowed)))
+        print(json.dumps([{key: item[key] for key in fields} for item in results],
+                         ensure_ascii=False, separators=(",", ":")))
+    elif args.brief:
         fields = ("componentName", "language", "dataPorts", "servicePorts", "repositoryUrl")
         results = [{key: item[key] for key in fields} for item in results]
         print(json.dumps(results, ensure_ascii=False, separators=(",", ":")))

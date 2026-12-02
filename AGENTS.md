@@ -22,13 +22,14 @@ When the user wants to author the design in RTSystemDesigner, or asks to load a 
 
 ## Read the applicable instructions before acting
 
+**Shortest path first.** For an acyclic WSL2 RTC-only system with matching CORBA DataPorts and Python for new RTCs, start with the [shortest end-to-end guide](docs/agents/wsl2-rtc-shortest.md). Stop reading the routing table when that guide covers the task.
+
 Use the shortest procedure by default when the task fits its stated scope; it takes precedence over the general rows for the same operations. Follow the detailed procedure when the user requests it or when the shortest procedure does not cover the configuration or a blocker, consulting only the sections needed. All workflow gates and authorization rules still apply. Commands and workspace paths are relative to the repository root unless explicitly stated otherwise.
 
 When the request specifies one or more module technologies, search and check freshness only for the corresponding catalogs. Record which catalogs were skipped and why. If the technology is open, use the search order in [design phase 2](docs/agents/design.md#catalog-search-scope) and expand only for an unmet requirement.
 
 | Work | Required guides |
 | --- | --- |
-| Design through execution of an acyclic WSL2 RTC-only system with matching CORBA DataPorts, with Python for new RTCs | [Shortest end-to-end procedure](docs/agents/wsl2-rtc-shortest.md) |
 | New system design, catalog search, proposal/session creation | [Services](docs/agents/services.md), [Design workflow](docs/agents/design.md), [Session format](docs/agents/session-format.md), [Catalog formats](catalog/README.md); also [Hakoniwa transport/serializer](docs/agents/hakoniwa-serializer.md) for mixed connections |
 | Connect DataPorts whose types differ (custom serializer/deserializer, dedicated `PortService.connect`) | [Design workflow](docs/agents/design.md), [Session format](docs/agents/session-format.md), [Runtime batches](docs/agents/runtime.md) when deploying |
 | Design or deploy RTCs that create DataPorts from peer ports, such as ExcelControlpy or OOo Calc | [Dynamic RTC ports](docs/agents/dynamic-rtc-ports.md), [Session format](docs/agents/session-format.md), [Runtime batches](docs/agents/runtime.md) when deploying |
@@ -54,6 +55,7 @@ When the request specifies one or more module technologies, search and check fre
 
 1. For an agent-designed system, complete design phases 1–7. By default, register the proposal with the public RTSystemDesigner session service. Read the saved session back, confirm it matches the validated proposal, and present the server-returned `designerUrl` with `lang` set to the response language before requesting design approval.
    - If the user requests local Designer or the design contains confidential information, use an available local Designer session. Verify readback and present its Designer link.
+   - For a new registration and readback in one command, run `python scripts/validate_session_v2.py <session.json> --register <session-collection-URL> --lang <ja-or-en>`.
    - Present the validated local JSON alone only if the user explicitly requests a file-only handoff or registration or readback verification cannot be completed through an allowed Designer service. In the latter case, explain the specific blocker and link to the validated local JSON.
    - Use version 2 JSON only (`version: 2`, `components`, `edges`; never the legacy `nodes` / `rtcTemplates`). Run `python scripts/validate_session_v2.py <session.json>` before registration and repeat with `--api-base <session-collection-URL>` or `--readback <downloaded.json>` to compare. Follow [design phases 5–7](docs/agents/design.md#phase-7-show-the-design-link-and-stop-implementation). For simple designs with matching readback, a browser check is optional unless layout verification is requested or there is a reason to suspect a rendering problem. When checking in the browser, prefer the DOM or accessibility tree and use Fit View if needed. Capture only if requested or necessary to diagnose a specific display issue. Report any unverified display details. Apply the design approval rule in Purpose before downloading component sources, implementing, or building.
 2. Whenever presenting design information, show a component table with every instance's instance name, module name, module kind, and implementation status. For Japanese responses use `既存`, `新規`, and `未確認`. For English responses use `existing`, `new`, and `unverified`.
