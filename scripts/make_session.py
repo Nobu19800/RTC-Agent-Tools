@@ -15,11 +15,13 @@ def assemble(spec, samples, default_language="Python", platform="wsl2"):
     for index, module in enumerate(spec["modules"]):
         identifier = module["id"]
         language = module.get("language", default_language)
-        if language not in ("Python", "C++"):
-            raise ValueError(f"{identifier}: language must be Python or C++")
+        if language not in ("Python", "C++", "Lua"):
+            raise ValueError(f"{identifier}: language must be Python, C++, or Lua")
         if ("sample" in module) == ("new" in module):
             raise ValueError(f"{identifier}: choose exactly one of sample or new")
         if "sample" in module:
+            if language == "Lua":
+                raise ValueError(f"{identifier}: Lua is supported for new RTCs only")
             sample = module["sample"]
             candidates = [entry for entry in samples if entry.get("componentName") == sample
                           and str(entry.get("language", "")).lower() == language.lower()]
@@ -49,6 +51,11 @@ def assemble(spec, samples, default_language="Python", platform="wsl2"):
                 raise ValueError(f"{identifier}: set new RTC deployment executable and arguments")
             if any(port.get("portType") != "data" for port in data["ports"]):
                 raise ValueError(f"{identifier}: only DataPorts are supported")
+        if data["implementationStatus"] == "generated":
+            builder = data.get("rtcBuilder") or {}
+            data["rtcBuilder"] = {
+                **builder, "basic": {**(builder.get("basic") or {}), "Language": language},
+            }
         data.update(moduleKind="rtc", language=language, state="INACTIVE",
                     instanceName=module.get("instanceName", data["name"] + "0"))
         data["deployment"]["host"] = spec["host"]
@@ -82,7 +89,7 @@ def main():
     parser.add_argument("spec", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--catalog", type=Path, default=ROOT / "catalog/openrtm_samples_catalog.json")
-    parser.add_argument("--language", choices=("Python", "C++"), default="Python")
+    parser.add_argument("--language", choices=("Python", "C++", "Lua"), default="Python")
     parser.add_argument("--platform", choices=("windows", "wsl2"), default="wsl2")
     args = parser.parse_args()
     try:
