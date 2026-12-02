@@ -130,6 +130,14 @@ def main():
             return 1
         if mode == "--lookup":
             return 0
+        if mode == "--owned-ior-endpoint":
+            address, port = checks
+            endpoints = set(ior_endpoints(orb.object_to_string(reference)))
+            if (address, int(port)) not in endpoints or any(number == 0 for _, number in endpoints):
+                print("Registered IOR differs from the fixed RTC endpoint", file=sys.stderr)
+                return 2
+            print(port)
+            return 0
         rtc = reference._narrow(RTC.RTObject)
         if rtc is None:
             return 2
@@ -145,7 +153,7 @@ def main():
                         print(port)
                         return 0
             return 2
-        if mode in ("--connected", "--connect", "--connected-standard", "--connect-standard"):
+        if mode in ("--connected", "--connect", "--disconnect", "--connected-standard", "--connect-standard"):
             strict = mode.endswith("-standard")
             source_port, target_instance, target_port, source_type, target_type, *settings = checks
             properties = dict(line.split("\t", 1) for line in Path(settings[0]).read_text(
@@ -189,9 +197,18 @@ def main():
                     continue
                 actual = {prop.name: str(prop.value.value()) for prop in conn.properties}
                 if all(actual.get(key) == value for key, value in properties.items()):
+                    if mode == "--disconnect":
+                        result = source.disconnect(conn.connector_id)
+                        if result != RTC.RTC_OK or any(
+                            remaining.connector_id == conn.connector_id for remaining in source.get_connector_profiles()
+                        ):
+                            print(f"Could not disconnect {conn.connector_id}: {result}", file=sys.stderr)
+                            return 2
                     return 0
                 print("Existing connector has different properties", file=sys.stderr)
                 return 2
+            if mode == "--disconnect":
+                return 0
             if mode in ("--connected", "--connected-standard"):
                 return 1
             profile = RTC.ConnectorProfile(

@@ -81,6 +81,7 @@ def render(args):
     instances = set()
     files = {}
     addresses = {}
+    lua_ports = {}
     term_ports = {}
 
     def resolve(value):
@@ -135,6 +136,9 @@ def render(args):
         if endpoint.rsplit(":", 1)[1] in ("2809", "2810"):
             raise ValueError(f"{node}: RTC endpoint uses a reserved port")
         addresses[node] = endpoint.rsplit(":", 1)[0]
+        endpoint_port = int(endpoint.rsplit(":", 1)[1])
+        if str(data.get("language", "")).lower() == "lua" and 0 < endpoint_port < 65536:
+            lua_ports[node] = endpoint_port
         if node in term_stop:
             port = int(endpoint.rsplit(":", 1)[1])
             if not 0 < port < 65536 or port in (2809, 2810) or port in term_ports.values():
@@ -270,6 +274,13 @@ def render(args):
         'if not defined RTC_PORT goto failed',
         f'{wsl} check {n} %RTC_PORT% || goto failed',
     ] for n in components}
+    for node, port in lua_ports.items():
+        instance = components[node]["instanceName"]
+        owned[node] = [
+            f'python "%~dp0check_naming.py" "%RTC_NS_ROOT:~1%" --owned-ior-endpoint "%RTC_CONTEXT%" '
+            f'"{instance}.rtc" "{addresses[node]}" {port} >"%RTC_QUERY%" || goto failed',
+            f'{wsl} check {node} {port} || goto failed',
+        ]
     ior_commands = {}
     for node, port in term_ports.items():
         instance = components[node]["instanceName"]
@@ -285,7 +296,9 @@ def render(args):
              f'{probe} --unbind-ior {options} "%~dp0logs/stop-timing.tsv" "{node}" || goto failed',
              f'if exist {ior_file} del {ior_file}'],
         )
+    edge_designs = {item["id"]: item for item in design["edges"]}
     attached = []
+    stop_disconnect = []
     for edge, a, b, source_type, target_type, custom in links:
         source, target = (path.rsplit("/", 1)[1].split(":") for path in (a, b))
         assertion = (f'python "%~dp0check_naming.py" "%RTC_NS_ROOT:~1%" --connected "%RTC_CONTEXT%" '
@@ -295,6 +308,15 @@ def render(args):
             assertion += f' "%~dp0config\\{edge}.connector.tsv"'
             connect = assertion.replace(" --connected ", " --connect ", 1)
         attached.append((assertion, edge, connect))
+        edge_design = edge_designs[edge]
+        source_id, target_id = edge_design["source"], edge_design["target"]
+        if custom and any(str(components[node].get("language", "")).lower() == "lua"
+                          for node in (source_id, target_id)):
+            for node in (source_id, target_id):
+                stop_disconnect += [lookup[node], "if errorlevel 2 goto failed",
+                                    f"if errorlevel 1 goto disconnected_{edge}", *owned[node]]
+            disconnect = assertion.replace(" --connected ", " --disconnect ", 1)
+            stop_disconnect += [f"{disconnect} || goto failed", f":disconnected_{edge}"]
     stages = {name: [] for name in ("start_rtcs", "connect_ports", "activate_rtcs", "deactivate_rtcs", "stop_rtcs")}
     for node in order:
         path = endpoint_for(node)
@@ -337,6 +359,7 @@ def render(args):
             *wait_active,
             f':active_{node}',
         ]
+    stages["stop_rtcs"] += stop_disconnect
     for node in order:
         path = endpoint_for(node)
         deactivate = [

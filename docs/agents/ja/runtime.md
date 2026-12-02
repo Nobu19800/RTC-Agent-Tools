@@ -162,6 +162,36 @@ build/system/scripts/
 
 WSL2 の既定値は `ORBnativeCharCodeSet=UTF-8` とし、Python RTC には `PYTHONUNBUFFERED=1` も設定する。明示された配備環境の値を優先する。PowerShell からは生成先で `.\start_rtcs.bat` のように実行する。FIFO を使う場合は [ConsoleIn の入力と停止](openrtm-samples.md#consolein-fifo-shutdown) に従う。
 
+<a id="wsl2-lua-rtc-deployment"></a>
+
+### WSL2 で Lua RTC を配備する
+
+1. `make_session.py --platform wsl2` で設計する。たとえば Python の既存 RTC と組み合わせる場合は、構成 JSON の新規 RTC に `"language": "Lua"` を設定する。承認後、[RTM-Lua 導入手順](install-runtime.md#rtm-lua-installation) に従って WSL2 の Lua と `require("openrtm")` を確認する。[Lua 実装例](../../../examples/lua-rtc-checks/TimedLongLimiter.lua) を参考に、確定設計に沿って Lua ソースを作成する。CuiRtcBuilder の生成手順の対象は Python・C++ である。
+2. [両環境からの CORBA 疎通](#wsl2-corba-nameservice-check) を確認する。Lua RTC のシェルは対象インタープリターと `LUA_PATH`／`LUA_CPATH` を合わせ、明示エンドポイントを使う配布物は `Manager.lua` の `getPort` を導入手順どおり確認する。
+3. Lua RTC に Windows から到達できる WSL の IP と未使用の固定ポートを割り当てる。TCP 2809、2810、名前サービスの実ポート、他の RTC のポートは避ける。生成用の配備コピーに `rtcConf.corbaEndpoints` を `172.22.7.26:31042` のように設定する。数値は環境に合わせる。起動後、生成フォルダで `python .\check_naming.py $windowsNs --binding-ior $context AddOffset0.rtc --ports` を実行する。実際のコンテキストとインスタンス名を使い、IOR のポートを WSL の `ss -ltnp 'sport = :31042'` と起動記録の PID に照合する。WSL 内で生成フォルダから `bash ./wsl_rtc_process.sh check offset 31042` を実行しても、記録したプロセスの待受を確認できる。ポート 0 や所有者の不一致があれば接続へ進む前に解消する。
+4. Python／Lua の混在リンクを `rtcon` が拒否した場合は、実ポートの Out→In の方向、IDL 型の一致、`corba_cdr`・`push`・`flush` の対応を確認する。承認済みの接続について、配備コピーの対象エッジの `data.properties` に `{"dataport.interface_type":"corba_cdr","dataport.dataflow_type":"push","dataport.subscription_type":"flush"}` を指定して別フォルダへ再生成する。このプロパティがあると生成器は対象リンクの接続と読み戻しに `PortService.connect` 用の補助コマンドを使う。既に起動している場合は元の生成フォルダで停止し、停止確認後に新しいバッチへ切り替える。個別確認では [接続・読み戻し例](#windows-lua-rtc-deployment) の `--connect-standard` と `--connected-standard` を、実際の TCP 接続先とポート名に合わせて使う。接続後は受信側を先に活性化し、実際の受信値を確認する。
+
+固定ポートを持つ Lua RTC は、生成バッチでも登録 IOR と記録済みプロセスの待受を照合する。停止バッチは、接続プロパティを明示した Lua 混在リンクを両端が稼働している間に切断し、その後で RTC を終了する。
+
+<a id="wsl2-corba-nameservice-check"></a>
+
+### Windows と WSL2 の両方から名前サービスを確認する
+
+既定の `--wsl2-rtc-system` は Windows と WSL2 からルートコンテキストの CORBA 呼び出しを実行し、同じ IOR が返るか確認する。TCP 2809 に接続できても、IOR の公開先に到達できなければ登録できない。実際の配備先を確認するには、両環境で omniORBpy と OpenRTM の Python バインディングを含む Python を使い、以下の接続先とディストリビューションを置き換える。PowerShell はリポジトリ直下で実行し、WSL の作業ディレクトリも同じチェックアウトに合わせる。
+
+```powershell
+$windowsNs = '172.22.0.1:2809'
+$wslNs = $windowsNs
+$probe = 'scripts/templates/wsl-runtime/check_naming.py'
+$windowsIor = python $probe $windowsNs --probe-root
+if ($LASTEXITCODE -ne 0 -or $windowsIor -notmatch '^IOR:') { throw 'Windows CORBA probe failed.' }
+$wslIor = wsl -d Ubuntu -e python3 $probe $wslNs --probe-root
+if ($LASTEXITCODE -ne 0 -or $wslIor -notmatch '^IOR:') { throw 'WSL2 CORBA probe failed.' }
+if ($windowsIor -cne $wslIor) { throw 'NameService root IORs differ.' }
+```
+
+登録に失敗したら、名前サービスの待受ポートと IOR の公開アドレスを分けて確認する。Windows の `Get-NetTCPConnection -State Listen -LocalPort 2809` で所有者を確認し、実際の公開先が両環境から到達可能か調べる。既存サービスを利用できない場合、承認された検証では別の空きポート（例 `12839`）と専用のデータディレクトリで Windows の `omniNames` を起動できる。両環境から到達できる Windows IP を選び、`omniNames -start 12839 -always -datadir <専用ディレクトリ> -ORBendPoint giop:tcp:<WindowsIP>:12839 -ORBendPointPublish giop:tcp:<WindowsIP>:12839` のように明示する。2つの CORBA 確認が一致してから専用バッチを生成する。`--windows-ns`、`--wsl-ns` と配備側 `WSL_NAMESERVICE` を新しい接続先に揃える。元の設計に固定の接続先がある場合は専用配備コピーで値を合わせる。検証終了後は検証用 RTC を停止して登録解除を確認し、自分で起動した専用サービスを終了する。
+
 ### WSL2 の接続先と Python の配備変数
 
 `rtcConf.corbaNameServers` に `${WSL_NAMESERVICE}` がある場合は、`--wsl-ns` と同じ接続先を `--bind "WSL_NAMESERVICE=<WSLから見た接続先>"` で渡す。生成器が値を照合し、確定 JSON は保存したまま生成設定に反映する。

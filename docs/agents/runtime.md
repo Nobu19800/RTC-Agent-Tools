@@ -1,6 +1,8 @@
 # RTC lifecycle batch generation and operation
 
 <a id="windows-lua-rtc-deployment"></a>
+<a id="wsl2-lua-rtc-deployment"></a>
+<a id="wsl2-corba-nameservice-check"></a>
 
 [日本語](ja/runtime.md) · [English](en/runtime.md)
 

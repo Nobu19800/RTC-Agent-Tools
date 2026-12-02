@@ -248,6 +248,36 @@ When verifying this configuration, keep the monitor running beyond the configure
 
 WSL2 defaults to `ORBnativeCharCodeSet=UTF-8` and sets `PYTHONUNBUFFERED=1` for Python RTCs. Explicit deployment environment values take precedence. In PowerShell, run the generated batches from their directory as `.\start_rtcs.bat` and likewise for the other operations. See [ConsoleIn input and shutdown](openrtm-samples.md#consolein-fifo-shutdown) for FIFO-based RTCs.
 
+<a id="wsl2-lua-rtc-deployment"></a>
+
+### Deploy Lua RTCs in WSL2
+
+1. Assemble the design with `make_session.py --platform wsl2`. For example, to mix existing Python samples with new Lua, set `"language": "Lua"` on the new module in the composition. After approval, follow the [RTM-Lua setup](install-runtime.md#rtm-lua-installation) and check the selected interpreter and `require("openrtm")` inside WSL2. Implement the approved RTC manually using the [Lua example](../../../examples/lua-rtc-checks/TimedLongLimiter.lua). CuiRtcBuilder generation covers Python and C++.
+2. Run the [CORBA probes from both environments](#wsl2-corba-nameservice-check). Match `LUA_PATH` and `LUA_CPATH` to the deployment interpreter and check the documented `Manager.lua` fix for explicit endpoints.
+3. Assign each Lua RTC a Windows-reachable WSL IP and an unused fixed IIOP port. Exclude ports 2809, 2810, the actual NameService port, and ports assigned to other RTCs. Set `rtcConf.corbaEndpoints` in a deployment copy, for example `172.22.7.26:31042`. After launch, run `python .\check_naming.py $windowsNs --binding-ior $context AddOffset0.rtc --ports` from the generated directory. Substitute the deployed context and instance. Confirm the advertised port against `ss -ltnp 'sport = :31042'` in WSL and the recorded PID. From the generated directory in WSL, `bash ./wsl_rtc_process.sh check offset 31042` also checks the recorded process and its listener. Resolve a zero port or an ownership mismatch before connecting.
+4. If `rtcon` rejects a Python/Lua edge, check the live output-to-input direction, matching IDL types, and support for `corba_cdr`, `push`, and `flush`. For the approved edge, set `data.properties` in the deployment copy to `{"dataport.interface_type":"corba_cdr","dataport.dataflow_type":"push","dataport.subscription_type":"flush"}` and regenerate into a separate directory. These properties make the generator use its scoped `PortService.connect` and readback helper for that edge. If already running, stop using the original batches and verify shutdown before switching. For a manual check, use the [connector example](#windows-lua-rtc-deployment) with `--connect-standard` and `--connected-standard`, substituting the deployed endpoint and ports. Activate the receiver first and verify a received value.
+
+For fixed-port Lua RTCs, the generated batches compare the registered IOR with the listener owned by the recorded process. The stop batch disconnects Lua mixed-language edges with explicit connector properties while both peers are still running, before exiting the RTCs.
+
+<a id="wsl2-corba-nameservice-check"></a>
+
+### Verify NameService from Windows and WSL2 over CORBA
+
+The default `--wsl2-rtc-system` preflight queries the root naming context from Windows and WSL2 and compares the returned IORs. A TCP connection to port 2809 can succeed while RTC registration fails because the published endpoint is unreachable. Use Python with omniORBpy and OpenRTM bindings in both environments, adjust the endpoints and distribution, and run the commands from Windows PowerShell at the repository root with WSL using the same checkout.
+
+```powershell
+$windowsNs = '172.22.0.1:2809'
+$wslNs = $windowsNs
+$probe = 'scripts/templates/wsl-runtime/check_naming.py'
+$windowsIor = python $probe $windowsNs --probe-root
+if ($LASTEXITCODE -ne 0 -or $windowsIor -notmatch '^IOR:') { throw 'Windows CORBA probe failed.' }
+$wslIor = wsl -d Ubuntu -e python3 $probe $wslNs --probe-root
+if ($LASTEXITCODE -ne 0 -or $wslIor -notmatch '^IOR:') { throw 'WSL2 CORBA probe failed.' }
+if ($windowsIor -cne $wslIor) { throw 'NameService root IORs differ.' }
+```
+
+If registration fails, inspect the listener and the endpoint published in the IOR separately. Use `Get-NetTCPConnection -State Listen -LocalPort 2809` on Windows to identify the listener owner and check whether both clients can reach the published address. When the existing service cannot be used, an authorized isolated test can start Windows `omniNames` on another free port, such as `12839`, with a dedicated data directory. Choose a Windows IP reachable by both clients, and use options such as `omniNames -start 12839 -always -datadir <dedicated-directory> -ORBendPoint giop:tcp:<WindowsIP>:12839 -ORBendPointPublish giop:tcp:<WindowsIP>:12839`. Generate dedicated batches after both CORBA probes agree. Set `--windows-ns`, `--wsl-ns`, and the deployment `WSL_NAMESERVICE` accordingly. If the design contains a literal endpoint, use a separate deployment copy with the selected endpoint. Stop the test RTCs and confirm unregistration before shutting down the dedicated NameService you started.
+
 ### Find WSL2 addresses and bind Python deployment paths
 
 For `${WSL_NAMESERVICE}` in `rtcConf.corbaNameServers`, pass `--bind "WSL_NAMESERVICE=<WSL-client-endpoint>"` with the same endpoint as `--wsl-ns`. The generator checks the resolved value and writes deployment settings while preserving the approved JSON.
