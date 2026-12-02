@@ -1,5 +1,7 @@
 # Generated RTC profiles and skeletons
 
+For new Lua RTCs, implement the approved design using the [Lua example](../../../examples/lua-rtc-checks/TimedLongLimiter.lua). CuiRtcBuilder generation in this workflow covers C++ and Python. See [Windows Lua deployment](runtime.md#windows-lua-rtc-deployment) for launch settings.
+
 Part of the mandatory repository instructions linked from [AGENTS.md](../../../AGENTS.md).
 Read before exporting profiles, converting RTC.xml, or generating/updating skeletons. Read [implementation.md](implementation.md) before editing implementation files; preserve existing implementation changes.
 All command examples and workspace paths are relative to the repository root unless explicitly stated otherwise.

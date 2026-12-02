@@ -54,6 +54,11 @@ def record(config, node):
             raise ValueError("RTC registration differs from existing ownership record")
         return
     ior, *ports = require(binding(config, node, "--binding-ior", "--ports"), "resolve binding").splitlines()
+    if node.get("rtcPort"):
+        expected = str(node["rtcPort"])
+        if expected not in ports or "0" in ports:
+            raise ValueError(f"Expected registered IIOP port {expected}, found {ports}")
+        ports = [expected]
     for port in ports:
         result = process(node, "OwnsPort", "-Port", port)
         if not result.returncode:

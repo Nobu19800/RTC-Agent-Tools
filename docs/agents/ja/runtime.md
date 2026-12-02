@@ -50,7 +50,24 @@ Windows の指定では、RTC プロセスを Windows の実行ファイルま�
 
 ### Windows ネイティブで Lua RTC を配備する
 
-設計承認後に [RTM-Lua の導入手順](install-runtime.md#rtm-lua-installation) に従い、配備先の Lua で `lua -v` と `lua -e 'assert(require("openrtm"))'` を確認する。Windows のライフサイクル手順に従い、設計で指定した Lua インタープリター、スクリプト、作業ディレクトリを使う。固定エンドポイントや以下の接続補助が必要な構成では、対象の `rtc.conf` と接続手順を個別に用意する。
+設計では `data.language` を `Lua` にし、実行ファイルと検索パスは名前付き参照にする。新規 RTC の Lua ソースは [TimedLongLimiter の例](../../../examples/lua-rtc-checks/TimedLongLimiter.lua) を参考に、承認後に実装する。CuiRtcBuilder の `generate_session_rtcs.py` は Python・C++ 向けである。Lua スクリプトを起動する作業ディレクトリとスクリプト名は設計で指定する。
+
+`deployment` の例を示す。Lua のモジュール検索パスは Windows のバックスラッシュに統一する。スラッシュが混在すると、RTM-Lua が IDL のディレクトリを誤認して `CosNaming.idl: No such file` になることがある。
+
+```json
+{
+  "host": "localhost",
+  "executable": "${RTM_LUA_DIR}\\bin\\lua.exe",
+  "workingDirectory": "${WORKSPACE_ROOT}\\build\\generated\\AddOffset",
+  "arguments": "AddOffset.lua",
+  "environment": "LUA_PATH=${RTM_LUA_DIR}\\lua\\?.lua;.\\?.lua;;\nLUA_CPATH=${RTM_LUA_DIR}\\clibs\\?.dll;;"
+}
+```
+
+- 展開後、[RTM-Lua 導入手順](install-runtime.md#rtm-lua-installation) に従い `Manager.lua` を確認する。
+- `python scripts/preflight_environment.py --windows-rtc-system --rtm-lua-dir "$luaDir"` で Lua・RTM-Lua・名前サービス・rtshell を確認する。インストール済み C++ サンプルは `--sample-exe`、新規 C++ RTC のビルドも必要な場合は `--build-cpp` を追加する。
+- Windows バッチ生成に `--bind "RTM_LUA_DIR=$luaDir" --rtc-port offset=31042` を追加する。`offset` は設計のコンポーネント ID。空いているポートを Lua RTC ごとに指定する。生成時に `LUA_PATH` と `LUA_CPATH` の区切りを正規化し、ログ出力を逐次反映する `-e "io.stdout:setvbuf('no')"` を Lua の起動引数へ加える。個別起動ではこの引数をスクリプト名より前に置く。
+
 
 **登録 IOR のポートを照合する。** RTM-Lua 0.5.0 で `corba.endpoints: 127.0.0.1:0` を指定した結果、実際には別ポートで待ち受けても IOR にポート 0 が載る場合がある。番号を動的に割り当てる設定で症状が出たら、空いている固定ポートを RTC ごとに選び、実際に読み込む `rtc.conf` に例として `corba.endpoints: 127.0.0.1:31042` を指定する。起動前に最初のコマンドが既存リスナーを返さないことを確認する。起動後は実際の名前コンテキスト・インスタンス名と、起動記録にある PID を使い、名前サービスの IOR とそのプロセスの待受を照合する。ポート 0 や不一致があれば接続・活性化に進む前に配備設定を修正する。
 
@@ -75,6 +92,8 @@ if ($advertised -notcontains [string]$port -or $advertised -contains '0' -or !$l
 
 **C++ と Lua の混在接続で `rtcon` が失敗した場合。** 失敗したリンクに対応する両端の実ポートを `rtcat -l <RTCパス>:<ポート名>` で確認する。OutPort → InPort の方向、同じ IDL 型、両端で利用できる `corba_cdr`・`push`・`flush` を確認してから、承認済みの1本だけに `PortService.connect` を使う。互換性が確認できないときは原因を調べる。以下は Lua の `AddOffset0.out` から C++ の `ConsoleOut0.in` への例である。`$ns` と `$context` は上の確認と同じ値を使う。
 
+生成した `connect_ports.bat` は C++／Lua 間で `rtcon` が失敗した場合に、この代替接続を実行し、結果を読み戻す。以下は個別配備や診断で同じ接続を明示する例である。
+
 ```powershell
 $properties = Join-Path (Get-Location) 'offset-to-receiver.connector.tsv'
 $tab = [char]9
@@ -85,9 +104,9 @@ $tab = [char]9
 ) | Set-Content -LiteralPath $properties -Encoding ascii
 $edge = @($context, 'AddOffset0.rtc', 'out', 'ConsoleOut0.rtc', 'in',
           'RTC::TimedLong', 'RTC::TimedLong', $properties)
-python .\check_naming.py $ns --connect @edge
+python .\check_naming.py $ns --connect-standard @edge
 if ($LASTEXITCODE -ne 0) { throw 'PortService.connect failed.' }
-python .\check_naming.py $ns --connected @edge
+python .\check_naming.py $ns --connected-standard @edge
 if ($LASTEXITCODE -ne 0) { throw 'Connector readback failed.' }
 ```
 

@@ -145,7 +145,8 @@ def main():
                         print(port)
                         return 0
             return 2
-        if mode in ("--connected", "--connect"):
+        if mode in ("--connected", "--connect", "--connected-standard", "--connect-standard"):
+            strict = mode.endswith("-standard")
             source_port, target_instance, target_port, source_type, target_type, *settings = checks
             properties = dict(line.split("\t", 1) for line in Path(settings[0]).read_text(
                 encoding="utf-8").splitlines()) if settings else {}
@@ -172,6 +173,13 @@ def main():
                 ):
                     print(f"Live port differs from design: {port.get_port_profile().name}", file=sys.stderr)
                     return 2
+                if strict:
+                    for key in ("dataport.interface_type", "dataport.dataflow_type", "dataport.subscription_type"):
+                        offered = {value.strip().lower() for value in str(props.get(key, "")).split(",")}
+                        wildcard = key == "dataport.subscription_type" and "any" in offered
+                        if properties.get(key) not in offered and not wildcard:
+                            print(f"{role} does not advertise {key}={properties.get(key)}", file=sys.stderr)
+                            return 2
                 advertised = str(props.get("dataport.marshaling_types", "")).replace(" ", "").split(",")
                 if serializer != "cdr" and serializer not in advertised:
                     print(f"{role} does not advertise serializer {serializer}", file=sys.stderr)
@@ -184,7 +192,7 @@ def main():
                     return 0
                 print("Existing connector has different properties", file=sys.stderr)
                 return 2
-            if mode == "--connected":
+            if mode in ("--connected", "--connected-standard"):
                 return 1
             profile = RTC.ConnectorProfile(
                 Path(settings[0]).stem.removesuffix(".connector"), "", [source, target],

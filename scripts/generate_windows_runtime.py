@@ -78,6 +78,14 @@ def render(args):
         if not separator or not source.is_file() or identifier in stdin_files:
             raise ValueError("--stdin-file requires one existing input file per ID (ID=PATH)")
         stdin_files[identifier] = str(source)
+    fixed_ports = {}
+    for value in args.rtc_port:
+        identifier, separator, number = value.partition("=")
+        if not separator or not number.isascii() or not number.isdecimal() or not 1 <= int(number) <= 65535:
+            raise ValueError("--rtc-port expects ID=PORT (1-65535)")
+        if identifier in fixed_ports or int(number) in fixed_ports.values() or int(number) == int(port):
+            raise ValueError("RTC port assignments must be unique and differ from the NameService port")
+        fixed_ports[identifier] = int(number)
     nodes = {}
     configurations = {}
     ports = {}
@@ -112,6 +120,18 @@ def render(args):
             raise ValueError(f"{identifier}: manager overrides require the detailed procedure")
         env = dict(line.split("=", 1) for line in (deployment.get("environment") or "").splitlines() if line)
         environment = {key: resolve(value) for key, value in env.items()}
+        basic = (item.get("rtcBuilder") or {}).get("basic") or {}
+        language = str(basic.get("Language") or item.get("language") or "").strip().lower()
+        if language == "lua":
+            if identifier not in fixed_ports:
+                raise ValueError(f"{identifier}: Windows RTM-Lua requires --rtc-port {identifier}=PORT")
+            environment = {key.upper() if key.upper() in ("LUA_PATH", "LUA_CPATH") else key: value
+                           for key, value in environment.items()}
+            for key in ("LUA_PATH", "LUA_CPATH"):
+                if not environment.get(key):
+                    raise ValueError(f"{identifier}: set {key} in the approved deployment environment")
+                environment[key] = environment[key].replace("/", chr(92))
+            arguments = ["-e", "io.stdout:setvbuf('no')", *arguments]
         path = output / "runtime-config" / identifier
         rtc_conf = path / "rtc.conf"
         properties = path / "component.conf"
@@ -121,17 +141,20 @@ def render(args):
                                                for prop in preferences)
         configurations[rtc_conf] = "\n".join([
             f"corba.nameservers: {ns}", "manager.shutdown_auto: NO", "manager.shutdown_on_nortcs: NO",
-            "naming.formats: " + context + "/%n.rtc", "corba.endpoints: 127.0.0.1:0",
+            "naming.formats: " + context + "/%n.rtc", f"corba.endpoints: 127.0.0.1:{fixed_ports.get(identifier, 0)}",
             f"{category}.{instance}.config_file: {properties.as_posix()}", "",
         ])
+        if language == "lua":
+            configurations[rtc_conf] += "manager.corba_servant: NO\n"
         if identifier in stdin_files and (name != "ConsoleIn" or identifier in args.interactive):
             raise ValueError("--stdin-file is for a dedicated, non-interactive ConsoleIn")
-        nodes[identifier] = dict(id=identifier, name=name, instance=instance, workingDirectory=str(wd),
+        nodes[identifier] = dict(id=identifier, language=language, name=name, instance=instance,
+            workingDirectory=str(wd), rtcPort=fixed_ports.get(identifier),
             command=[str(executable), *arguments, "-f", str(rtc_conf)], environment=environment,
             componentConf=str(properties), ecIndex=0, inputBlocking=name == "ConsoleIn",
             interactive=identifier in args.interactive, stdinFile=stdin_files.get(identifier))
         ports[identifier] = {port["id"]: port for port in item["ports"]}
-    if (set(args.interactive) | stdin_files.keys()) - nodes.keys() or not nodes:
+    if (set(args.interactive) | stdin_files.keys() | fixed_ports.keys()) - nodes.keys() or not nodes:
         raise ValueError("Expected RTCs and known input component IDs")
     predecessors = {key: [] for key in nodes}
     edges = []
@@ -172,6 +195,8 @@ def main(argv=None):
     parser.add_argument("--nameserver", default="localhost:2809")
     parser.add_argument("--bind", action="append", default=[])
     parser.add_argument("--dll-dir", action="append", default=[])
+    parser.add_argument("--rtc-port", action="append", default=[], metavar="ID=PORT",
+                        help="Set a dedicated loopback IIOP port; required for Lua RTCs")
     parser.add_argument("--stdin-file", action="append", default=[], metavar="ID=PATH")
     parser.add_argument("--interactive", action="append", default=[], metavar="ID",
                         help="Open a visible input console for this RTC")

@@ -96,7 +96,23 @@ For an explicit Windows target, run the RTC processes as Windows executables or 
 
 ### Deploy Lua RTCs on Windows native
 
-After design approval, follow [RTM-Lua installation](install-runtime.md#rtm-lua-installation) and check the selected Windows interpreter with `lua -v` and `lua -e 'assert(require("openrtm"))'`. Follow the Windows lifecycle procedure with the interpreter, Lua script, and working directory from the approved design. Prepare the effective `rtc.conf` and any scoped connector command explicitly when fixed endpoints or the fallback below are needed.
+Set `data.language` to `Lua`. Use named references for the executable and module paths in the approved design. Implement new Lua RTCs after approval using the [TimedLongLimiter example](../../../examples/lua-rtc-checks/TimedLongLimiter.lua). `generate_session_rtcs.py` generates Python and C++ skeletons.
+
+Use Windows backslashes throughout Lua module paths. Mixed separators can make RTM-Lua resolve the IDL directory incorrectly and report `CosNaming.idl: No such file`. Example deployment object:
+
+```json
+{
+  "host": "localhost",
+  "executable": "${RTM_LUA_DIR}\\bin\\lua.exe",
+  "workingDirectory": "${WORKSPACE_ROOT}\\build\\generated\\AddOffset",
+  "arguments": "AddOffset.lua",
+  "environment": "LUA_PATH=${RTM_LUA_DIR}\\lua\\?.lua;.\\?.lua;;\nLUA_CPATH=${RTM_LUA_DIR}\\clibs\\?.dll;;"
+}
+```
+
+- After extraction, apply the [RTM-Lua setup and Manager.lua check](install-runtime.md#rtm-lua-installation).
+- Run `python scripts/preflight_environment.py --windows-rtc-system --rtm-lua-dir "$luaDir"` to check Lua, RTM-Lua, NameService and rtshell. Add `--sample-exe` for installed C++ samples and `--build-cpp` when building new C++ RTCs.
+- Pass `--bind "RTM_LUA_DIR=$luaDir" --rtc-port offset=31042` to Windows batch generation. Replace `offset` with the component ID and assign a different unused port to every Lua RTC. The generator normalizes `LUA_PATH` and `LUA_CPATH` and prepends `-e "io.stdout:setvbuf('no')"` for immediate log output. For manual launches, put that option before the Lua script.
 
 **Verify the registered IOR port.** RTM-Lua 0.5.0 can advertise port 0 when configured with `corba.endpoints: 127.0.0.1:0`, even though the RTC listens on another port. If this occurs, assign an unused fixed port to each affected RTC and put it in the effective configuration, for example `corba.endpoints: 127.0.0.1:31042`. Run the first check before startup and confirm it returns no listener. After startup, use the deployed naming context, instance, and recorded process ID to compare the IOR and the actual listener owned by that PID. Resolve a zero port or a mismatch before connecting or activating the RTC.
 
@@ -121,6 +137,8 @@ if ($advertised -notcontains [string]$port -or $advertised -contains '0' -or !$l
 
 **If `rtcon` rejects a mixed C++/Lua connection.** Inspect both live port profiles with `rtcat -l <rtc-path>:<port-name>`. Confirm the output-to-input direction, identical IDL types, and support on both ends for `corba_cdr`, `push`, and `flush`. Use `PortService.connect` only for that approved edge after confirming compatibility. The example connects Lua `AddOffset0.out` to C++ `ConsoleOut0.in` using the same `$ns` and `$context` as the IOR check.
 
+Generated `connect_ports.bat` invokes and verifies the checked fallback when `rtcon` fails on a C++/Lua edge. Use the commands below for manual deployment or diagnostics.
+
 ```powershell
 $properties = Join-Path (Get-Location) 'offset-to-receiver.connector.tsv'
 $tab = [char]9
@@ -131,9 +149,9 @@ $tab = [char]9
 ) | Set-Content -LiteralPath $properties -Encoding ascii
 $edge = @($context, 'AddOffset0.rtc', 'out', 'ConsoleOut0.rtc', 'in',
           'RTC::TimedLong', 'RTC::TimedLong', $properties)
-python .\check_naming.py $ns --connect @edge
+python .\check_naming.py $ns --connect-standard @edge
 if ($LASTEXITCODE -ne 0) { throw 'PortService.connect failed.' }
-python .\check_naming.py $ns --connected @edge
+python .\check_naming.py $ns --connected-standard @edge
 if ($LASTEXITCODE -ne 0) { throw 'Connector readback failed.' }
 ```
 

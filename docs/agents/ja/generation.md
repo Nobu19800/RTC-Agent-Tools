@@ -1,5 +1,7 @@
 # 新規 RTC のプロファイルとスケルトン生成
 
+Lua の新規 RTC は CuiRtcBuilder の生成対象外である。[Lua の実装例](../../../examples/lua-rtc-checks/TimedLongLimiter.lua) を参考に、確定設計に沿って Lua ソースを作成する。Windows の起動設定は [Lua 配備手順](runtime.md#windows-lua-rtc-deployment) に従う。
+
 ## フェーズ11
 
 1. 確定設計に配置された新規 RTC を抽出する。型付きポート、サービス IDL、設定とコアの責務を整理し、設計と配備の値を照合する。

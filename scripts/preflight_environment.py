@@ -110,18 +110,19 @@ def windows_jdk_candidates():
     return dict(sorted(result.items(), key=lambda item: (-item[1], item[0])))
 
 
+def inspect_windows_command(command, env=None):
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, errors="replace", timeout=15, env=env)
+        return {"passed": result.returncode == 0, "output": (result.stdout + result.stderr).strip()}
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return {"passed": False, "output": str(error)}
+
+
 def windows_rtc_preflight(sample_paths, builder_lib, nameserver):
     if os.name != "nt":
         raise ValueError("Run the Windows native preflight with Windows Python")
     from generate_windows_runtime import TOOLS
     from prepare_cuirtcbuilder import EXTERNAL_JARS, cached_libraries
-
-    def inspect(command, env=None):
-        try:
-            result = subprocess.run(command, capture_output=True, text=True, errors="replace", timeout=15, env=env)
-            return {"passed": result.returncode == 0, "output": (result.stdout + result.stderr).strip()}
-        except (OSError, subprocess.TimeoutExpired) as error:
-            return {"passed": False, "output": str(error)}
 
     sdk = Path(os.environ.get("RTM_ROOT", ""))
     java_home = os.environ.get("JAVA_HOME")
@@ -129,7 +130,7 @@ def windows_rtc_preflight(sample_paths, builder_lib, nameserver):
     tools = {name: shutil.which(name) for name in (*TOOLS, "omniNames", "cmake", "cl")}
     sdk_ok = bool(os.environ.get("RTM_ROOT")) and sdk.is_dir() and any(sdk.rglob("OpenRTMConfig.cmake"))
     vswhere = Path(os.environ.get("ProgramFiles(x86)", "")) / "Microsoft Visual Studio/Installer/vswhere.exe"
-    visual_studio = inspect([str(vswhere), "-latest", "-products", "*", "-requires",
+    visual_studio = inspect_windows_command([str(vswhere), "-latest", "-products", "*", "-requires",
                              "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
                              "-property", "installationPath"]) if vswhere.is_file() else None
     root = Path(__file__).resolve().parents[1]
@@ -149,20 +150,44 @@ def windows_rtc_preflight(sample_paths, builder_lib, nameserver):
     if using_default_cache and library and manifest_verified is None:
         manifest_verified = False
     missing_jars = sorted(set(EXTERNAL_JARS.values()) - jar_names)
-    builder = inspect([sys.executable, str(root / "scripts/run_cuirtcbuilder.py"), "-d", ".", "-f",
+    builder = inspect_windows_command([sys.executable, str(root / "scripts/run_cuirtcbuilder.py"), "-d", ".", "-f",
                        str(root / "scripts"), "--check-dependencies"], builder_environment)
     checks = {"tools": tools, "visualStudio": visual_studio, "rtmRoot": str(sdk), "sdk": sdk_ok, "java": java,
               "supportedJdkHomes": candidates, "recommendedJavaHome": next(iter(candidates), None),
-              "javaVersion": inspect([java, "-version"]) if java else None, "builder": builder,
+              "javaVersion": inspect_windows_command([java, "-version"]) if java else None, "builder": builder,
               "builderLibrary": {"directory": str(library) if library else None,
                                  "defaultCache": str(default_library), "defaultCacheExists": default_library.is_dir(),
                                  "missingPinnedJars": missing_jars, "manifestVerified": manifest_verified},
               "samples": {str(path): path.is_file() for path in sample_paths},
-              "nameService": inspect([tools["rtls"], f"/{nameserver}/"]) if tools["rtls"] else None}
+              "nameService": inspect_windows_command([tools["rtls"], f"/{nameserver}/"]) if tools["rtls"] else None}
     checks["passed"] = (sdk_ok and all(tools.values()) and builder["passed"] and not missing_jars
                         and manifest_verified is not False
                         and all(checks["samples"].values()) and checks["nameService"]["passed"])
     return checks
+
+
+def windows_lua_preflight(directory, sample_paths, nameserver):
+    if os.name != "nt":
+        raise ValueError("Run Lua preflight with Windows Python")
+    from generate_windows_runtime import TOOLS
+
+    directory = directory.resolve()
+    lua = directory / "bin/lua.exe"
+    manager = directory / "lua/openrtm/Manager.lua"
+    legacy_get_port = manager.is_file() and bool(re.search(
+        r"uriobj\s*\.\s*getPort\s*\(\s*\)", manager.read_text(encoding="utf-8", errors="replace")))
+    env = {**os.environ, "LUA_PATH": str(directory / "lua/?.lua") + ";;",
+           "LUA_CPATH": str(directory / "clibs/?.dll") + ";;"}
+    env = {key: value.replace("/", chr(92)) if key in ("LUA_PATH", "LUA_CPATH") else value
+           for key, value in env.items()}
+    runtime = inspect_windows_command([str(lua), "-e", 'assert(require("openrtm")); print(_VERSION)'], env)
+    tools = {name: shutil.which(name) for name in (*TOOLS, "omniNames")}
+    naming = inspect_windows_command([tools["rtls"], f"/{nameserver}/"]) if tools["rtls"] else {"passed": False}
+    samples = {str(path): path.is_file() for path in sample_paths}
+    return {"lua": str(lua), "runtime": runtime, "manager": str(manager),
+            "managerPatchRequired": legacy_get_port, "samples": samples, "tools": tools,
+            "nameService": naming, "passed": runtime["passed"] and manager.is_file() and not legacy_get_port
+            and all(tools.values()) and all(samples.values()) and naming["passed"]}
 
 
 def main():
@@ -178,6 +203,8 @@ def main():
     detail.add_argument('--summary','--brief',action='store_true',help='Show compact output (default for WSL2 RTC systems)')
     detail.add_argument('--detail',action='store_true',help='Include full WSL2 inventory')
     p.add_argument("--windows-rtc-system", action="store_true")
+    p.add_argument("--rtm-lua-dir", type=Path, help="Check an extracted Windows RTM-Lua distribution")
+    p.add_argument("--build-cpp", action="store_true", help="Also check C++ build tools in a Lua deployment")
     p.add_argument("--windows-nameserver", default="localhost:2809")
     p.add_argument("--sample-exe", type=Path, action="append", default=[])
     a=p.parse_args(); checks=[]
@@ -185,7 +212,11 @@ def main():
     def check(name,operation):
         try: checks.append(dict(name=name,passed=True,detail=operation()))
         except Exception as e: checks.append(dict(name=name,passed=False,detail=str(e)))
-    if a.windows_rtc_system:
+    if a.rtm_lua_dir:
+        check("Windows native Lua RTC", lambda: windows_lua_preflight(a.rtm_lua_dir, a.sample_exe, a.windows_nameserver))
+        if checks[-1]["passed"]:
+            checks[-1]["passed"] = checks[-1]["detail"]["passed"]
+    if a.windows_rtc_system and (not a.rtm_lua_dir or a.build_cpp):
         check("Windows native RTC", lambda: windows_rtc_preflight(a.sample_exe, a.builder_lib, a.windows_nameserver))
         if checks[-1]["passed"]:
             checks[-1]["passed"] = checks[-1]["detail"]["passed"]

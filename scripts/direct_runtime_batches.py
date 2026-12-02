@@ -198,6 +198,29 @@ def write_direct_batches(root, folder, manifest):
     def endpoints(edge):
         return by_id[edge['source']]['path']+':'+edge['sourcePort'], by_id[edge['target']]['path']+':'+edge['targetPort']
 
+    standard_properties = {
+        'dataport.interface_type': 'corba_cdr',
+        'dataport.dataflow_type': 'push',
+        'dataport.subscription_type': 'flush',
+    }
+
+    def mixed_connector(edge):
+        if not native or edge['kind'] != 'data':
+            return None
+        source, target = by_id[edge['source']], by_id[edge['target']]
+        if {source.get('language'), target.get('language')} != {'c++', 'lua'}:
+            return None
+        settings = edge['id'] + '.connector.tsv'
+        (folder / settings).write_text(
+            ''.join(f'{key}\t{value}\n' for key, value in standard_properties.items()), encoding='ascii')
+        arguments = [manifest['context'], source['instance'] + '.rtc', edge['sourcePort'],
+                     target['instance'] + '.rtc', edge['targetPort'], edge['dataType'], edge['dataType']]
+        command = quote(manifest['python']) + ' "%~dp0check_naming.py" "%RTC_NS_ROOT:~1%" '
+        suffix = ' '.join(map(quote, arguments)) + f' "%~dp0{settings}"'
+        return (command + '--connected-standard ' + suffix, command + '--connect-standard ' + suffix)
+
+    connectors = {edge['id']: mixed_connector(edge) for edge in manifest['edges']}
+
     # The actual rtcon commands remain visible in connect_ports.bat.
     plan=[]
     lines=header('connect', plan)
@@ -213,10 +236,25 @@ def write_direct_batches(root, folder, manifest):
                 for port,polarity in [(a,'Required'),(b,'Provided')]:
                     lines += [common+'service '+' '.join(quote(v) for v in [port,interface['name'],interface['interfaceType'],polarity]),fail]
         command='"%RTCON%" -d -i '+quote(edge['id'])+' -n '+quote(edge['id'])+' '+quote(a)+' '+quote(b)
-        lines += [common+'connected '+quote(a)+' '+quote(b),
-                  'if not errorlevel 1 goto connected_'+str(index),command+' >>"%RTC_LOG%" 2>&1',fail,
-                  common+'connected '+quote(a)+' '+quote(b),fail,':connected_'+str(index)]
-        plan.append(command)
+        scoped = connectors[edge['id']]
+        if scoped:
+            checked, fallback = scoped
+            properties = ''.join(' -p ' + quote(f'{key}={value}') for key, value in standard_properties.items())
+            command = command.removesuffix(' '+quote(a)+' '+quote(b)) + properties + ' '+quote(a)+' '+quote(b)
+            lines += [checked+' >>"%RTC_LOG%" 2>&1', 'if errorlevel 2 goto failed',
+                      'if not errorlevel 1 goto connected_'+str(index),
+                      command+' >>"%RTC_LOG%" 2>&1',
+                      'if not errorlevel 1 goto verify_connection_'+str(index),
+                      f'echo {edge["id"]}: rtcon failed; trying checked PortService.connect >>"%RTC_LOG%"',
+                      fallback+' >>"%RTC_LOG%" 2>&1', fail,
+                      ':verify_connection_'+str(index), checked+' >>"%RTC_LOG%" 2>&1', fail,
+                      ':connected_'+str(index)]
+            plan.extend([command, fallback])
+        else:
+            lines += [common+'connected '+quote(a)+' '+quote(b),
+                      'if not errorlevel 1 goto connected_'+str(index),command+' >>"%RTC_LOG%" 2>&1',fail,
+                      common+'connected '+quote(a)+' '+quote(b),fail,':connected_'+str(index)]
+            plan.append(command)
     write('connect_ports.bat',lines+footer(plan))
 
     for operation,filename,order,desired,tool in [
@@ -234,7 +272,9 @@ def write_direct_batches(root, folder, manifest):
             check_all(lines)
             for edge in manifest['edges']:
                 a,b=endpoints(edge)
-                lines += [common+'connected '+quote(a)+' '+quote(b),fail]
+                scoped = connectors[edge['id']]
+                check_connection = scoped[0]+' >>"%RTC_LOG%" 2>&1' if scoped else common+'connected '+quote(a)+' '+quote(b)
+                lines += [check_connection,fail]
         for index,key in enumerate(order):
             node=by_id[key]
             path=quote(node['path'])

@@ -1,0 +1,33 @@
+Wed Dec  2 19:51:58 2026 INFO Manager 0.4.2
+Wed Dec  2 19:51:58 2026 INFO Manager Copyright (C) 2018
+Wed Dec  2 19:51:58 2026 INFO Manager   Nobuhiko Miyamoto
+Wed Dec  2 19:51:58 2026 INFO Manager   Tokyo Metropolitan University
+Wed Dec  2 19:51:58 2026 INFO Manager Manager starting.
+Wed Dec  2 19:51:58 2026 INFO Manager Starting local logging.
+Wed Dec  2 19:51:59 2026 INFO manager.namingmanager NameServer connection succeeded: corba/localhost:12831
+Wed Dec  2 19:51:59 2026 INFO Manager Component instance conf file: C:/Users/n-miyamoto/OneDrive/デスクトップ/RTSD/RTC-Agent-Tools/work/windows-lua-native-mixed/output/runtime-config/offset/component.conf loaded.
+Wed Dec  2 19:51:59 2026 INFO rtobject.periodic_ec setRate(1000000) done
+Wed Dec  2 19:51:59 2026 INFO rtobject.periodic_ec setRate(1000) done
+Wed Dec  2 19:51:59 2026 INFO rtobject Initial active configuration set is default-set.
+Wed Dec  2 19:55:12 2026 INFO Manager 0.4.2
+Wed Dec  2 19:55:12 2026 INFO Manager Copyright (C) 2018
+Wed Dec  2 19:55:12 2026 INFO Manager   Nobuhiko Miyamoto
+Wed Dec  2 19:55:12 2026 INFO Manager   Tokyo Metropolitan University
+Wed Dec  2 19:55:12 2026 INFO Manager Manager starting.
+Wed Dec  2 19:55:12 2026 INFO Manager Starting local logging.
+Wed Dec  2 19:55:13 2026 INFO manager.namingmanager NameServer connection succeeded: corba/localhost:12835
+Wed Dec  2 19:55:13 2026 INFO Manager Component instance conf file: C:/Users/n-miyamoto/OneDrive/デスクトップ/RTSD/RTC-Agent-Tools/work/windows-lua-native-mixed/fixed/runtime-config/offset/component.conf loaded.
+Wed Dec  2 19:55:13 2026 INFO rtobject.periodic_ec setRate(1000000) done
+Wed Dec  2 19:55:13 2026 INFO rtobject.periodic_ec setRate(1000) done
+Wed Dec  2 19:55:13 2026 INFO rtobject Initial active configuration set is default-set.
+Wed Dec  2 19:57:52 2026 INFO Manager 0.4.2
+Wed Dec  2 19:57:52 2026 INFO Manager Copyright (C) 2018
+Wed Dec  2 19:57:52 2026 INFO Manager   Nobuhiko Miyamoto
+Wed Dec  2 19:57:52 2026 INFO Manager   Tokyo Metropolitan University
+Wed Dec  2 19:57:52 2026 INFO Manager Manager starting.
+Wed Dec  2 19:57:52 2026 INFO Manager Starting local logging.
+Wed Dec  2 19:57:53 2026 INFO manager.namingmanager NameServer connection succeeded: corba/localhost:12837
+Wed Dec  2 19:57:53 2026 INFO Manager Component instance conf file: C:/Users/n-miyamoto/OneDrive/デスクトップ/RTSD/RTC-Agent-Tools/work/windows-lua-native-mixed/fallback/runtime-config/offset/component.conf loaded.
+Wed Dec  2 19:57:53 2026 INFO rtobject.periodic_ec setRate(1000000) done
+Wed Dec  2 19:57:53 2026 INFO rtobject.periodic_ec setRate(1000) done
+Wed Dec  2 19:57:53 2026 INFO rtobject Initial active configuration set is default-set.
