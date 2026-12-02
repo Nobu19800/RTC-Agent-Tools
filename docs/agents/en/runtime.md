@@ -8,11 +8,15 @@ All command examples and workspace paths are relative to the repository root unl
 
 ## Shortest procedure for two existing RTCs in WSL2
 
-Use this procedure by default for a confirmed v2 design with two existing RTCs, matching DataPorts, and a running shared Windows NameService. If the user asks for the detailed procedure, follow [Phase 13](#phase-13-generate-rtc-lifecycle-batch-files) and the [verification guide](verification.md), including applicable setup and recovery checks. Consult the relevant detailed sections if a configuration or blocker falls outside this checklist. Design approval and execution and GUI authorization gates apply in either case.
+Use this procedure by default for a confirmed v2 design with two existing RTCs, matching DataPorts or an approved custom serializer, and a running shared Windows NameService. If the user asks for the detailed procedure, follow [Phase 13](#phase-13-generate-rtc-lifecycle-batch-files) and the [verification guide](verification.md), including applicable setup and recovery checks. Consult the relevant detailed sections if a configuration or blocker falls outside this checklist. Design approval and execution and GUI authorization gates apply in either case.
 
 1. Select the distribution with `wsl -l -v`. Confirm the deployment binaries, Windows rtshell/Python, and CORBA reachability to the shared NameService from both environments. Confirm that Windows can reach the address the WSL RTCs will advertise.
 2. Use the [v2 generation command](#v2-wsl-batch-generation) with the confirmed session and the verified deployment bindings. Run `start_rtcs.bat`, `connect_ports.bat`, and `activate_rtcs.bat` in order. Check the receiver's real data against the sender.
 3. When stopping is authorized, run `deactivate_rtcs.bat` and `stop_rtcs.bat`. Check that both RTC registrations and owned processes are gone and the shared NameService remains available. Apply the [verification scope](verification.md#verification-scope) when deciding which checks to repeat.
+
+For a compact inventory, run `python3 scripts/preflight_environment.py --wsl-openrtm` inside the target WSL distribution. Use PowerShell to pass a script file to `wsl -d <distro> -e bash <WSL-path>` so Git Bash's argument conversion and nested shell quoting do not rewrite paths. For a CORBA output port on Windows with Python 3.12, use `python scripts/rtprint_compat.py <rtshell-path>:<port>`. This temporarily attaches an observation connector.
+
+After graceful exit and confirmed unregistration, the stop batch may send TERM to the recorded WSL process when PID, start time, and executable match. If the process remains, report it.
 
 ## One NameService per machine
 
@@ -26,7 +30,7 @@ From PowerShell, put multiline or quote-sensitive Bash commands in a script and 
 
 For two existing RTCs in WSL2, select the distribution with `wsl -l -v`. Check the runtime and rtshell versions, `apt-cache policy openrtm2`, and `DISPLAY` if a GUI is needed. Identify listeners with `Get-NetTCPConnection -LocalPort 2809 -State Listen` on Windows and `ss -ltnp 'sport = :2809'` in WSL. Apply the reachability rules below, then use the five lifecycle batches for the confirmed design. Verify actual data transfer and follow [the verification scope](verification.md#verification-scope) for repeat runs. If rtshell 4.2.10 rejects an approved connection between different IDL types, a dedicated `PortService.connect` helper can be used after checking the live endpoints and serializer.
 
-OpenRTM or ODE built from source can be installed under a dedicated prefix such as `~/rtc-agent-deps/<name>/<revision>` in the target distribution. Record the source URL, commit, target OS and architecture, build settings, dependencies, and verification result with the installation. Reuse a verified build when those details match the deployment requirements.
+OpenRTM or ODE built from source can be installed under a dedicated prefix such as `~/rtc-agent-deps/<name>/<revision>` in the target distribution. For new source builds, write a `MANIFEST.txt` at that prefix with the source URL, commit, target OS and architecture, build settings, dependencies, and verification result. When reusing, read the manifest and confirm the expected binaries or libraries are present. If the manifest is missing, verify the provenance once and record it.
 
 For isolated Python serializer checks that use omniORB CDR, initialize the ORB first and set the same endianness as the intended connection.
 
@@ -58,7 +62,7 @@ For an RTC-only WSL2 deployment with the shared Windows NameService, generate th
 python scripts/generate_runtime_batches.py --session build/system/final-session.json --output build/system/scripts --distro Ubuntu --host WSL2-Ubuntu --windows-ns 127.0.0.1:2809 --wsl-ns <WindowsIP>:2809 --wsl-ip <WSL_IP> --bind "OPENRTM_CPP_EXAMPLES_DIR=<WSL-examples-directory>"
 ```
 
-Use the confirmed Deployment Host label, verified endpoints, and one `--bind NAME=VALUE` per required reference. On Windows, make rtshell and its Python CORBA bindings available on PATH. The generator supports acyclic RTC graphs with same-type DataPort connections. Use the dedicated runtime procedures for service or custom transport connections and mixed systems. Run the five batches in lifecycle order, or pass `--plan` to inspect one without executing it. The process logs are under the output directory's `logs/`.
+Use the confirmed Deployment Host label, verified endpoints, and one `--bind NAME=VALUE` per required reference. On Windows, make rtshell and its Python CORBA bindings available on PATH. The generator supports acyclic RTC graphs with direct CORBA DataPort connections. For different IDL types, record the approved shared codec in the edge data properties, for example `"properties": {"dataport.marshaling_type": "my_codec"}`. Supply known plugins with `--preload COMPONENT:MODULE` and additional environment with `--env COMPONENT:NAME=VALUE`. A reviewed `-f FILE` in deployment arguments supplies a base configuration. The generated overlay sets naming and shutdown properties and preserves the base preload list when adding plugins. Use the dedicated procedures for service and mixed systems. Run the five batches in lifecycle order, or pass `--plan` to inspect one without executing it. The process logs are under the output directory's `logs/`.
 
 Place the batch files under:
 

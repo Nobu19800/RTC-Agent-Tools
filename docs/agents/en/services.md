@@ -15,11 +15,11 @@ Use the repository's `rtc_search.py` to search RTC metadata.
 Typical usage:
 
 ```bash
-python rtc_search.py catalog/rtc_catalog.json camera --json
-python rtc_search.py catalog/rtc_catalog.json "object detection" --json
-python rtc_search.py catalog/rtc_catalog.json robot --json
-python rtc_search.py catalog/rtc_catalog.json --all --json
-python rtc_search.py catalog/openrtm_samples_catalog.json "ConsoleIn Python" --json
+python rtc_search.py catalog/rtc_catalog.json camera --brief
+python rtc_search.py catalog/rtc_catalog.json "object detection" --brief
+python rtc_search.py catalog/rtc_catalog.json robot --brief
+python rtc_search.py catalog/rtc_catalog.json --all --brief
+python rtc_search.py catalog/openrtm_samples_catalog.json "ConsoleIn Python" --brief
 ```
 
 `rtc_search.py` supports searching component metadata, descriptions, DataPorts, ServicePorts, RTC.xml URLs, repository URLs, and related fields.

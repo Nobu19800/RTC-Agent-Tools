@@ -11,3 +11,6 @@
 <a id="phase-7-show-the-design-link-and-stop-implementation"></a>
 <a id="expected-user-interaction-example"></a>
 <a id="completion-criteria-for-the-design-phase"></a>
+<a id="catalog-search-scope"></a>
+
+[カタログ検索範囲](ja/design.md#catalog-search-scope) · [Catalog search scope](en/design.md#catalog-search-scope)

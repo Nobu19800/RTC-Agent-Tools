@@ -37,13 +37,20 @@ Use this list only as a search and design aid.
 
 ## Phase 2: Refresh/check and search the relevant catalogs
 
-When the request specifies one or more module technologies, search and check freshness only for the corresponding catalogs. Record which catalogs were skipped and why. If the technology is open, consider RTC, Hakoniwa, and ROS 2.
+When the request specifies one or more module technologies, search and check freshness only for the corresponding catalogs. Record which catalogs were skipped and why. If the technology is open, start with the best fit for the required capability. Expand when a requirement remains unmet, and record the reason.
 
 - For RTCs, check the general catalog once per task with the conditional refresh in [Services](services.md). Search it and `catalog/openrtm_samples_catalog.json` using `rtc_search.py`. Prefer the sample entry when the installed sample matches the component name and implementation language.
 - For Hakoniwa, check the asset catalog against its XML using `python scripts/build_hakoniwa_catalog.py --check` and search with `hakoniwa_search.py`. If the XML changed, regenerate and repeat the check. If the source is unavailable, retain the recorded source/hash and report that freshness is unverified. Use `--all` if a focused search finds no match.
 - For ROS 2, follow the [ROS 2 catalog workflow](ros2.md) and use `python scripts/ros2_system.py search`.
 
-Use focused searches for each required capability and combine the selected modules in one design.
+| Request clues | Search first |
+| --- | --- |
+| GUI joystick, graphical RTC, or an OpenRTM sample | RTC and OpenRTM samples |
+| Physics simulator without a named stack | RTC for an existing simulator RTC, or Hakoniwa when the request mentions assets or PDU |
+| ROS topics, messages, or packages | ROS 2 |
+| No useful clue | Start with the capability that constrains the design most. Expand if the first catalog cannot cover it. |
+
+GUI alone does not identify middleware. An explicit technology choice overrides these hints. Use focused searches and combine the selected modules in one design.
 
 Use multiple focused searches when useful. For example:
 
@@ -223,7 +230,7 @@ Do not commit temporary session files or secrets unless the user explicitly requ
 
 Before presenting the design, open the exact URL the user will receive in RTSystemDesigner. Verify that every component renders with its intended name and placement and that connections are drawn between the intended ports. If rendering cannot be checked, state which checks were completed and which aspects of the display remain unverified. Present the link and apply phases 5–7 again for any revised design.
 
-Prefer a text check of the rendered page (for example the accessibility tree or page text) for component names, ports and connections. Take a screenshot only when the text check cannot confirm placement or connection drawing.
+After matching API readback, one screenshot is sufficient when it shows the full layout, module names and connections. Use another check only for details the screenshot does not show, or report those details as unverified.
 
 Show a Markdown table with one row per instantiated component. Use the same table when presenting a revised design or a design loaded from RTSystemDesigner. Read the rows from the actual design's `components` array and verify the implementation status from the design or its provenance.
 
