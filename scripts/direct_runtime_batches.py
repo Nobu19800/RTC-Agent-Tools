@@ -111,18 +111,24 @@ def write_direct_batches(root, folder, manifest):
         if any(c in value for c in '\r\n%!"'):
             raise ValueError('Unsupported batch metacharacters in generated value: ' + value)
         return '"' + value + '"'
+    native = manifest.get('runtimeMode') == 'windows-native-v2'
     for node in manifest['nodes']:
         node['argumentLine'] = subprocess.list2cmdline(node['command'][1:])
         node['path'] = '/' + manifest['nameserver'] + '/' + manifest['context'] + '/' + node['instance'] + '.rtc'
-        config = Path(node['componentConf'])
-        text = config.read_text(encoding='utf-8')
-        text += 'runtime_owner: ' + manifest['sessionId'] + '_' + node['id'] + '\n'
-        config.write_text(text, encoding='utf-8')
+        if not native:
+            config = Path(node['componentConf'])
+            text = config.read_text(encoding='utf-8')
+            text += 'runtime_owner: ' + manifest['sessionId'] + '_' + node['id'] + '\n'
+            config.write_text(text, encoding='utf-8')
     by_id = {n['id']: n for n in manifest['nodes']}
     ns_directory = str(Path(manifest['namingDataDirectory']))
-    ns_command = [manifest['omniNames'], '-start', '2809', '-always', '-datadir', ns_directory]
+    ns_command = [manifest['omniNames'], '-start', manifest['nameserver'].rsplit(':', 1)[-1], '-always', '-datadir', ns_directory]
     manifest['infrastructure'] = [dict(id='nameserver', command=ns_command,
         argumentLine=subprocess.list2cmdline(ns_command[1:]), workingDirectory=ns_directory, environment={})]
+    if native:
+        for source in ('scripts/windows_rtc_stop.py', 'scripts/templates/wsl-runtime/check_naming.py'):
+            shutil.copy2(root / source, folder / Path(source).name)
+    stop_helper = '"' + manifest['python'] + '" "%~dp0windows_rtc_stop.py" '
     common = 'call "%~dp0runtime_common.bat" '
     process = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Start-OwnedRtc.ps1" '
     fail = 'if errorlevel 1 goto failed'
@@ -137,11 +143,22 @@ def write_direct_batches(root, folder, manifest):
            'if not defined RTC_WAIT_ATTEMPTS set "RTC_WAIT_ATTEMPTS=15"',
            r'set "RTC_LOG_DIR=%~dp0..\logs"', r'set "RTC_STATE_DIR=%~dp0..\runtime-state"',
            'set "PATH='+';'.join(manifest['dllDirectories'])+';%PATH%"']
+    if native:
+        env.insert(1, 'chcp 65001 >nul')
+        env[env.index(next(line for line in env if 'RTC_FINAL_SESSION=' in line))] = (
+            'set "RTC_FINAL_SESSION=' + manifest['finalSession'] + '"')
     for name, executable in manifest['rtshell'].items():
         env += ['if not defined '+name.upper()+' set "'+name.upper()+'='+executable+'"']
     env += ['exit /b 0']
     write('runtime_env.bat', env)
-    write('runtime_common.bat', COMMON)
+    native_common = COMMON
+    if native:
+        begin = native_common.index('\n:owned\n')
+        end = native_common.index('\n:state\n', begin)
+        native_common = (native_common[:begin] + '\n:owned\n' +
+                         stop_helper + 'record "%~5" >>"%RTC_LOG%" 2>&1\nexit /b %errorlevel%\n' +
+                         native_common[end:])
+    write('runtime_common.bat', native_common)
     shutil.copy2(root/'scripts/Start-OwnedRtc.ps1', folder/'Start-OwnedRtc.ps1')
 
     def header(operation, plan):
@@ -153,12 +170,24 @@ def write_direct_batches(root, folder, manifest):
                  'set "RTC_QUERY=%RTC_LOG_DIR%\\'+operation+'-%RANDOM%.txt"',
                  'echo [%DATE% %TIME%] '+operation+' >>"%RTC_LOG%"',
                  common+'check_design',fail]
+        if native:
+            lines.insert(4, 'set "RTC_STARTED=%TIME%"')
         for name in manifest['rtshell']:
             lines += ['if not exist "%'+name.upper()+'%" goto failed']
         lines += ['"%RTLS%" "%RTC_NS_ROOT%/" >>"%RTC_LOG%" 2>&1', fail]
         return lines
     def footer(plan):
-        return ['echo Completed. Logs: "%RTC_LOG%"', 'exit /b 0', ':failed',
+        timing = []
+        if native:
+            timing = ['set "RTC_ENDED=%TIME%"',
+                *[f'for /f "tokens=1-4 delims=:., " %%a in ("%RTC_{key}: =0%") do '
+                  f'set /a "RTC_{key}_CS=(((1%%a-100)*60+1%%b-100)*60+1%%c-100)*100+1%%d-100"'
+                  for key in ('STARTED', 'ENDED')],
+                'set /a "RTC_DURATION=(RTC_ENDED_CS-RTC_STARTED_CS+8640000) %% 8640000"',
+                'set /a "RTC_SECONDS=RTC_DURATION/100,RTC_FRACTION=100+RTC_DURATION %% 100"']
+        result = ('echo Completed in %RTC_SECONDS%.%RTC_FRACTION:~-2%s. Logs: "%RTC_LOG%"' if native
+                  else 'echo Completed. Logs: "%RTC_LOG%"')
+        return [*timing, result, 'exit /b 0', ':failed',
                 'echo ERROR: operation failed. Check "%RTC_LOG%" and "%RTC_QUERY%". 1>&2',
                 'exit /b 1', ':plan', *['echo '+line for line in plan], 'exit /b 0']
     def owned(node):
@@ -196,6 +225,11 @@ def write_direct_batches(root, folder, manifest):
         ('stop','stop_rtcs.bat',manifest['deactivationOrder'],'Inactive','RTDEACT')]:
         plan=[]
         lines=header(operation, plan)
+        if operation == 'stop' and native:
+            plan = [stop_helper + 'stop']
+            lines += [stop_helper + 'stop >>"%RTC_LOG%" 2>&1', fail]
+            write(filename, lines + footer(plan))
+            continue
         if operation=='activate':
             check_all(lines)
             for edge in manifest['edges']:
@@ -211,8 +245,15 @@ def write_direct_batches(root, folder, manifest):
                       'if "%RTC_STATE%"=="'+desired+'" goto state_done_'+str(index),
                       'if not "%RTC_STATE%"=="'+('Inactive' if desired=='Active' else 'Active')+'" goto failed']
             command='"%'+tool+'%" -e '+str(node['ecIndex'])+' '+path
-            lines += [command+' >>"%RTC_LOG%" 2>&1',fail,
-                      common+'wait_state '+path+' '+desired,fail,':state_done_'+str(index)]
+            lines += [command+' >>"%RTC_LOG%" 2>&1', fail, common+'wait_state '+path+' '+desired]
+            if operation == 'activate' and native and node.get('stdinFile'):
+                lines += ['if not errorlevel 1 goto state_done_'+str(index),
+                          common+'state '+path, fail,
+                          'if not "%RTC_STATE%"=="Error" goto failed',
+                          f'echo {key}: Error state after file input. Check ConsoleOut for the received value.']
+            else:
+                lines += [fail]
+            lines += [':state_done_'+str(index)]
             plan.append(command)
             if operation=='stop':
                 command='"%RTEXIT%" '+path
@@ -233,11 +274,12 @@ def write_direct_batches(root, folder, manifest):
     # Startup uses a process-only PS utility; the .bat owns sequencing and readiness.
     plan=[]
     lines=header('start',plan)
-    # Override the nameserver check in this file with an explicit, hidden local launch.
-    lines=lines[:-2]+['"%RTLS%" "%RTC_NS_ROOT%/" >>"%RTC_LOG%" 2>&1',
-        'if not errorlevel 1 goto nameserver_ready',
-        process+'-Mode Start -Node "nameserver"',fail,
-        common+'wait_ns',fail, ':nameserver_ready']
+    if not native:
+        # The historical workflow starts its configured NameService when missing.
+        lines = lines[:-2] + ['"%RTLS%" "%RTC_NS_ROOT%/" >>"%RTC_LOG%" 2>&1',
+            'if not errorlevel 1 goto nameserver_ready',
+            process+'-Mode Start -Node "nameserver"',fail,
+            common+'wait_ns',fail, ':nameserver_ready']
     for index,node in enumerate(manifest['nodes']):
         path=quote(node['path'])
         lines += [common+'state '+path,'if errorlevel 1 goto launch_'+str(index),
@@ -290,4 +332,8 @@ generation is offline only. See ../startup-verification.json for any subsequent
 real startup checks; generation itself does not operate RTCs. Generated RTCs
 use typed Manipulation IDL data; dry_run=true and enabled=false are preserved.
 '''
+    if native:
+        readme = ('Run start_rtcs, connect_ports, activate_rtcs, and stop_rtcs from PowerShell.\n'
+                  'For an input-blocking ConsoleIn use stop_rtcs directly; it owns the stop deadline.\n'
+                  'Check logs/ and retain runtime-state/ process and IOR records.\n')
     write('README-runtime.txt',readme)

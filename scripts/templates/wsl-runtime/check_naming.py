@@ -78,6 +78,16 @@ def main():
         def resolve(instance_name):
             return root.resolve(path(instance_name))
 
+        if mode == "--binding-ior":
+            try:
+                ior = orb.object_to_string(resolve(instance))
+                print(ior)
+                if checks == ["--ports"]:
+                    for port in sorted({port for _, port in ior_endpoints(ior)}):
+                        print(port)
+            except CosNaming.NamingContext.NotFound:
+                return 1
+            return 0
         if mode in ("--record-ior", "--same-ior", "--unbind-ior"):
             file = Path(checks[0])
             started = time.monotonic()

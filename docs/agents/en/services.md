@@ -98,3 +98,5 @@ When the user asks to use the local test environment, use the loopback session A
 ---
 
 For a new public session, append at least 12 hex digits from a UUID to a short descriptive ID. If registration returns HTTP 409, assign a fresh suffix in the JSON, revalidate, and retry creation without changing the existing session.
+
+When correcting a deployment target or replacing another proposal, register and read back the replacement. Present the new Designer link and report the superseded session ID. Delete only after a separate user instruction and confirmation that deletion is permitted.

@@ -10,7 +10,9 @@ For ROS 2 catalog selection and v2 placement, use [the ROS 2 workflow](ros2.md).
 
 ### Phase 1: Understand the user's requested system
 
-When the user gives a natural-language description of a system:
+When the user gives a natural-language description of a system, determine the execution platform and deployment host for each module before selecting a procedure or a catalog launch definition. An unqualified Windows target means Windows native. Use WSL2 only when requested or agreed. Confirm material ambiguities about targets. Put the host in `data.deployment.host`, and record the execution platform in the proposal and approval table so labels such as `localhost` are unambiguous.
+
+Then:
 
 1. Identify the system's major functions.
 2. Break the system into candidate module responsibilities, considering RTCs, Hakoniwa assets, and ROS 2 nodes.

@@ -55,3 +55,17 @@ Both generated stops were verified on WSL2 with no input. Java removed its regis
 | Lua | One `42` sample | The same single `42` | 0 |
 
 Both ConsoleIn processes stopped while waiting for input. Neither sent a new value or resent the previous `42`. The Lua stop batch removed the stale registration after confirming that its IOR matched the recorded IOR.
+
+<a id="windows-consolein-file-input"></a>
+
+### Verify Windows C++ ConsoleIn with file input
+
+Write one ASCII number per line and pass `--stdin-file "sender=work/input.txt"` to the Windows batch generator. Replace `sender` with the ConsoleIn component ID. For example, use PowerShell to write `'42' | Set-Content -Encoding ascii work/input.txt`. Use the generated activation order so ConsoleOut activates first.
+
+From the generated scripts directory, extract received values only:
+
+```powershell
+Select-String -Path ../logs/receiver-stdout.log -Pattern '^\s*Received:'
+```
+
+Replace `receiver` with the ConsoleOut ID. The Windows C++ sample enters `Error` when the next read reaches EOF. The file-input activation batch reports this state. Check the received value and ConsoleIn state with `rtls -l`, then run `.\stop_rtcs.bat`. File input and shutdown while waiting for interactive input are separate checks.

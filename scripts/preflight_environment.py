@@ -84,6 +84,87 @@ def rtc_system_preflight(distribution):
             "defaultRoutes": routes, "wslAddresses": addresses, "recommended": recommendations,
             "reachabilityVerified": not reachability_errors, "summary": summary}
 
+def windows_jdk_candidates():
+    roots = []
+    for variable in ("ProgramFiles", "ProgramW6432", "LOCALAPPDATA"):
+        if path := os.environ.get(variable):
+            roots.append(Path(path))
+    candidates = set()
+    if path := os.environ.get("JAVA_HOME"):
+        candidates.add(Path(path))
+    if path := shutil.which("javac"):
+        candidates.add(Path(path).resolve().parent.parent)
+    for base in roots:
+        for vendor in ("Java", "Eclipse Adoptium", "Microsoft", "Amazon Corretto", "BellSoft",
+                       "Programs/Eclipse Adoptium", "Programs/Microsoft"):
+            candidates.update((base / vendor).glob("*"))
+    result = {}
+    for home in sorted(candidates):
+        if not (home / "bin/java.exe").is_file() or not (home / "bin/javac.exe").is_file():
+            continue
+        metadata = home / "release"
+        if metadata.is_file():
+            match = re.search(r'(?m)^JAVA_VERSION="(?:1\.)?(\d+)', metadata.read_text(errors="replace"))
+            if match and int(match[1]) >= 11:
+                result[str(home.resolve())] = int(match[1])
+    return dict(sorted(result.items(), key=lambda item: (-item[1], item[0])))
+
+
+def windows_rtc_preflight(sample_paths, builder_lib, nameserver):
+    if os.name != "nt":
+        raise ValueError("Run the Windows native preflight with Windows Python")
+    from generate_windows_runtime import TOOLS
+    from prepare_cuirtcbuilder import EXTERNAL_JARS, cached_libraries
+
+    def inspect(command, env=None):
+        try:
+            result = subprocess.run(command, capture_output=True, text=True, errors="replace", timeout=15, env=env)
+            return {"passed": result.returncode == 0, "output": (result.stdout + result.stderr).strip()}
+        except (OSError, subprocess.TimeoutExpired) as error:
+            return {"passed": False, "output": str(error)}
+
+    sdk = Path(os.environ.get("RTM_ROOT", ""))
+    java_home = os.environ.get("JAVA_HOME")
+    java = str(Path(java_home) / "bin/java.exe") if java_home else shutil.which("java")
+    tools = {name: shutil.which(name) for name in (*TOOLS, "omniNames", "cmake", "cl")}
+    sdk_ok = bool(os.environ.get("RTM_ROOT")) and sdk.is_dir() and any(sdk.rglob("OpenRTMConfig.cmake"))
+    vswhere = Path(os.environ.get("ProgramFiles(x86)", "")) / "Microsoft Visual Studio/Installer/vswhere.exe"
+    visual_studio = inspect([str(vswhere), "-latest", "-products", "*", "-requires",
+                             "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
+                             "-property", "installationPath"]) if vswhere.is_file() else None
+    root = Path(__file__).resolve().parents[1]
+    candidates = windows_jdk_candidates()
+    builder_environment = dict(os.environ)
+    cache = Path.home() / "rtc-agent-deps"
+    default_library = cache / "cuirtcbuilder-lib"
+    using_default_cache = not builder_lib and not builder_environment.get("CUIRTCBUILDER_LIB_DIR")
+    if builder_lib:
+        builder_environment["CUIRTCBUILDER_LIB_DIR"] = str(builder_lib.resolve())
+    elif not builder_environment.get("CUIRTCBUILDER_LIB_DIR") and default_library.is_dir():
+        builder_environment["CUIRTCBUILDER_LIB_DIR"] = str(default_library)
+    library = Path(builder_environment["CUIRTCBUILDER_LIB_DIR"]) if builder_environment.get("CUIRTCBUILDER_LIB_DIR") else None
+    jar_names = {path.name for path in library.glob("*.jar")} if library else set()
+    manifest_verified = (cached_libraries(library, library.parent / "OpenRTP-aist")
+                         if library and (library / "MANIFEST.txt").is_file() else None)
+    if using_default_cache and library and manifest_verified is None:
+        manifest_verified = False
+    missing_jars = sorted(set(EXTERNAL_JARS.values()) - jar_names)
+    builder = inspect([sys.executable, str(root / "scripts/run_cuirtcbuilder.py"), "-d", ".", "-f",
+                       str(root / "scripts"), "--check-dependencies"], builder_environment)
+    checks = {"tools": tools, "visualStudio": visual_studio, "rtmRoot": str(sdk), "sdk": sdk_ok, "java": java,
+              "supportedJdkHomes": candidates, "recommendedJavaHome": next(iter(candidates), None),
+              "javaVersion": inspect([java, "-version"]) if java else None, "builder": builder,
+              "builderLibrary": {"directory": str(library) if library else None,
+                                 "defaultCache": str(default_library), "defaultCacheExists": default_library.is_dir(),
+                                 "missingPinnedJars": missing_jars, "manifestVerified": manifest_verified},
+              "samples": {str(path): path.is_file() for path in sample_paths},
+              "nameService": inspect([tools["rtls"], f"/{nameserver}/"]) if tools["rtls"] else None}
+    checks["passed"] = (sdk_ok and all(tools.values()) and builder["passed"] and not missing_jars
+                        and manifest_verified is not False
+                        and all(checks["samples"].values()) and checks["nameService"]["passed"])
+    return checks
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--java',type=Path); p.add_argument('--builder-lib',type=Path)
@@ -96,11 +177,18 @@ def main():
     detail = p.add_mutually_exclusive_group()
     detail.add_argument('--summary','--brief',action='store_true',help='Show compact output (default for WSL2 RTC systems)')
     detail.add_argument('--detail',action='store_true',help='Include full WSL2 inventory')
+    p.add_argument("--windows-rtc-system", action="store_true")
+    p.add_argument("--windows-nameserver", default="localhost:2809")
+    p.add_argument("--sample-exe", type=Path, action="append", default=[])
     a=p.parse_args(); checks=[]
     full_inventory = None
     def check(name,operation):
         try: checks.append(dict(name=name,passed=True,detail=operation()))
         except Exception as e: checks.append(dict(name=name,passed=False,detail=str(e)))
+    if a.windows_rtc_system:
+        check("Windows native RTC", lambda: windows_rtc_preflight(a.sample_exe, a.builder_lib, a.windows_nameserver))
+        if checks[-1]["passed"]:
+            checks[-1]["passed"] = checks[-1]["detail"]["passed"]
     if a.wsl2_rtc_system:
         check("Windows and WSL2 RTC inventory", lambda: rtc_system_preflight(a.distro))
         current = checks[-1]
@@ -148,7 +236,7 @@ def main():
             r=subprocess.run([str(a.java),'-version'],capture_output=True,text=True,timeout=10,check=True)
             return r.stdout+r.stderr
         check('Java executable',java)
-    if a.builder_lib:
+    if a.builder_lib and not a.windows_rtc_system:
         def jars():
             paths=list(a.builder_lib.glob('*.jar'))
             if not paths: raise ValueError('No JARs in '+str(a.builder_lib))

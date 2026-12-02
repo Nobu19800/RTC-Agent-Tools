@@ -68,3 +68,17 @@ WSL2 で入力を送らずに両方とも停止できた。Java 版は自身で�
 | Lua 版 | `42` を1回受信 | `42` の1件のみ | 0件 |
 
 両方とも ConsoleIn は入力待ちのまま停止し、新しい値の送信も直前の `42` の再送もなかった。Lua 版の残存登録は、停止バッチが記録済み IOR と一致することを確認して解除した。
+
+<a id="windows-consolein-file-input"></a>
+
+### Windows で C++ 版 ConsoleIn にファイルから入力する
+
+入力値を1行ずつ ASCII で書き、ネイティブバッチ生成時に `--stdin-file "sender=work/input.txt"` を渡す。`sender` は ConsoleIn のコンポーネント ID。たとえば PowerShell で `'42' | Set-Content -Encoding ascii work/input.txt` とする。ConsoleOut を先に活性化する順序は生成済みバッチに従う。
+
+受信値だけを確認するには、生成先の scripts フォルダから次を実行する。
+
+```powershell
+Select-String -Path ../logs/receiver-stdout.log -Pattern '^\s*Received:'
+```
+
+`receiver` は ConsoleOut の ID。Windows の C++ サンプルでは、ファイル末尾で次の読み取りが失敗すると ConsoleIn が `Error` に遷移する。ファイル入力用の活性化バッチはこの状態を報告する。受信値と `rtls -l` の状態を確認し、`.\stop_rtcs.bat` で停止する。ファイルを使う検証と、入力待ちのまま停止する検証はそれぞれ実施する。

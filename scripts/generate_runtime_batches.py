@@ -129,10 +129,18 @@ def main():
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] == ["--legacy"]:
+    selector = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    selector.add_argument("--platform", choices=("windows", "wsl2"), default="wsl2")
+    platform, arguments = selector.parse_known_args()
+    if platform.platform == "windows":
+        from scripts.generate_windows_runtime import main as windows_main
+        windows_main(arguments)
+    elif arguments == ["--legacy"]:
         main()
     else:
-        parser = argparse.ArgumentParser(description="Generate WSL2 lifecycle batches from confirmed v2 JSON")
+        parser = argparse.ArgumentParser(
+            description="Generate WSL2 lifecycle batches from confirmed v2 JSON",
+            epilog="For Windows native deployment, run with --platform windows --help.")
         parser.add_argument("--session", required=True, type=Path)
         parser.add_argument("--output", required=True, type=Path)
         parser.add_argument("--distro", required=True)
@@ -150,7 +158,7 @@ if __name__ == '__main__':
                             help="Stop a dedicated Java or Lua ConsoleIn process without writing to stdin")
         parser.add_argument("--env", action="append", default=[], metavar="COMPONENT:NAME=VALUE")
         parser.add_argument("--preload", action="append", default=[], metavar="COMPONENT:MODULE")
-        args = parser.parse_args()
+        args = parser.parse_args(arguments)
         from scripts.wsl_runtime_batches import render
         try:
             render(args)

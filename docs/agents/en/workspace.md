@@ -16,6 +16,8 @@ When the user wants to design the system from scratch in RTSystemDesigner, let t
 
 ## Phase 8: On "design complete", load the final design
 
+Before selecting build or launch tools, check each approved deployment host and execution platform against the request. If an export or session uses a different or ambiguous platform, resolve it with the user before building or starting. A host label such as `localhost` does not identify the platform.
+
 For a local test, retrieve the session with [the local session client](../../local-designer.md) from the same running server that created it.
 
 When the design is approved under AGENTS.md's approval rule:

@@ -1,6 +1,8 @@
 """Launch the CuiRtcBuilder source bridge with external OpenRTP libraries."""
 import argparse
 import hashlib
+import json
+import tempfile
 import shutil
 import os
 import re
@@ -10,7 +12,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from configure_generated_idl import configure_generated_idl
-from prepare_cuirtcbuilder import cached_libraries
+from prepare_cuirtcbuilder import EXTERNAL_JARS, cached_libraries
 
 
 def require_supported_java(parser):
@@ -26,12 +28,63 @@ def require_supported_java(parser):
     return java
 
 
+def fingerprint_files(inputs, cache_path):
+    try:
+        cached = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path else {}
+    except (OSError, ValueError):
+        cached = {}
+    if not isinstance(cached, dict):
+        cached = {}
+    updated = {}
+    digest = hashlib.sha256()
+    for path in inputs:
+        if not path.is_file():
+            continue
+        key = str(path.resolve())
+        before = path.stat()
+        identity = [before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns, before.st_ctime_ns]
+        # Reuse only installed JAR hashes. XML, source files and IDL always use their contents.
+        entry = cached.get(key) if cache_path and path.suffix.lower() == ".jar" else None
+        if not isinstance(entry, list) or len(entry) != 2 or entry[0] != identity or not re.fullmatch(
+                r"[0-9a-f]{64}", str(entry[1])):
+            with path.open("rb") as stream:
+                value = hashlib.sha256()
+                for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                    value.update(chunk)
+                checksum = value.hexdigest()
+            after = path.stat()
+            if identity != [after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns, after.st_ctime_ns]:
+                raise ValueError(f"Builder input changed during hashing: {path}")
+        else:
+            checksum = entry[1]
+        if cache_path and path.suffix.lower() == ".jar":
+            updated[key] = [identity, checksum]
+        digest.update(path.name.encode("utf-8") + b"\0")
+        digest.update(bytes.fromhex(checksum))
+    if cache_path and updated != cached:
+        try:
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=cache_path.parent,
+                                             delete=False) as stream:
+                temporary = Path(stream.name)
+                json.dump(updated, stream)
+            try:
+                temporary.replace(cache_path)
+            finally:
+                temporary.unlink(missing_ok=True)
+        except OSError:
+            pass  # Cache is an optional optimization.
+    return digest.hexdigest()
+
+
 def main():
     parser = argparse.ArgumentParser(description='Generate RTC skeletons from RTC.xml')
     parser.add_argument('-d', required=True, help='Output directory')
     parser.add_argument('-f', required=True, help='RTC.xml path')
     parser.add_argument('-i', nargs='+', default=[], help='IDL file path(s); include directories also accepted')
     parser.add_argument('--fingerprint', action='store_true', help='Print a digest of the resolved Builder inputs')
+    parser.add_argument('--check-dependencies', action='store_true', help='Check dependency locations without hashing')
+    parser.add_argument('--rehash', action='store_true', help='Read all Builder inputs for this fingerprint')
     args = parser.parse_args()
     java = require_supported_java(parser)
     root = Path(__file__).resolve().parents[1]
@@ -70,7 +123,7 @@ def main():
     if not plugins.is_dir():
         parser.error('OpenRTP plugin directory not found: ' + str(plugins))
     lib_dir = os.environ.get('CUIRTCBUILDER_LIB_DIR')
-    if not lib_dir and sys.platform.startswith('linux'):
+    if not lib_dir:
         cache = Path.home() / 'rtc-agent-deps'
         default = cache / 'cuirtcbuilder-lib'
         if cached_libraries(default, cache / 'OpenRTP-aist'):
@@ -78,8 +131,16 @@ def main():
     if not lib_dir or not Path(lib_dir).is_dir():
         parser.error('Set CUIRTCBUILDER_LIB_DIR to an external directory containing '
                      'the OpenRTP runtime dependency JARs')
-    if args.fingerprint:
-        digest = hashlib.sha256()
+    if args.fingerprint or args.check_dependencies:
+        libraries = {jar.name for jar in Path(lib_dir).glob("*.jar")}
+        missing = sorted(set(EXTERNAL_JARS.values()) - libraries)
+        if missing:
+            parser.error("Missing pinned Builder JARs: " + ", ".join(missing))
+        if not any(plugins.glob("*.jar")):
+            parser.error("OpenRTP plugin directory has no JAR files")
+        if args.check_dependencies:
+            print(f"Builder dependency directory: {lib_dir}")
+            return 0
         java_path = Path(shutil.which(java) or java).resolve()
         inputs = [Path(__file__), java_path, java_path.parent.parent / 'release',
                   root / 'cuirtcbuilder.sh', root / 'scripts/configure_generated_idl.py',
@@ -88,11 +149,13 @@ def main():
             inputs.extend(sorted(directory.glob('*.jar')))
         for directory in search_paths:
             inputs.extend(sorted(Path(directory).rglob('*.idl')))
-        for path in inputs:
-            if path.is_file():
-                digest.update(path.name.encode("utf-8") + b"\0")
-                digest.update(hashlib.sha256(path.read_bytes()).digest())
-        print(digest.hexdigest())
+        local = os.environ.get("LOCALAPPDATA")
+        cache = (Path(local) / "RTC-Agent-Tools" / "builder-jar-hashes.json"
+                 if os.name == "nt" and local and not args.rehash else None)
+        try:
+            print(fingerprint_files(inputs, cache))
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
         return 0
     classpath = os.pathsep.join([str(Path(lib_dir).resolve() / '*'), str(plugins.resolve() / '*')])
     profile = ET.parse(args.f).getroot()

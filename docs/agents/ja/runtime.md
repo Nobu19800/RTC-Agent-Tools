@@ -31,6 +31,19 @@ RTC を実行する物理マシンごとに名前サービスを 1 つ起動ま�
 - 共有名前サービスや無関係な RTC に影響を与えない。箱庭の共有メモリを再準備する場合は、専用領域と所有、稼働中の参加者がいないことを確認する。
 - WSL2 や別ホストの引数、名前サービス、設定例、プランと復旧の詳細を確認する。ログを `build/system/scripts/logs/` に保管し、`README-runtime.txt` に順序・使用法と前提を記録する。[検証](verification.md)
 
+<a id="windows-native-rtc-deployment"></a>
+
+### Windows ネイティブで RTC を実行する
+
+[対応する構成は Windows ネイティブの最短手順を使う。](windows-rtc-shortest.md)
+
+Windows の指定では、RTC プロセスを Windows の実行ファイルまたはインストール済みの Windows インタープリターで起動する。構築・起動前に Windows PowerShell で対象環境を確認する。
+
+- `$env:RTM_ROOT` または実際のインストール先とアーキテクチャを確認する。C++ サンプルのカタログでは `launch.platforms.windows` を選び、確認した実行ファイルのパスを `$exe` に設定して `Test-Path -LiteralPath $exe` を実行する。Python サンプルは対象の Windows Python でパスと import を確認する。
+- C++ のビルドでは Visual Studio の開発者用 PowerShell で MSVC と Windows SDK を確認する。確認例は `Get-Command cl, cmake` と `cmake --version`。
+- `Get-Command omniNames.exe` または OpenRTM のインストール先で名前サービスの実行ファイルを探す。既定ポートを使う場合は `Get-NetTCPConnection -LocalPort 2809 -State Listen` で既存リスナーの所有者を確認する。承認済みの接続先がローカルの場合は `rtls /localhost:2809/` で到達性を確認する。ほかの接続先はアドレスを置き換える。`Get-Command rtls, rtcat, rtcon, rtact, rtdeact, rtexit` と対象 Python の CORBA バインディングも確認する。
+- このフェーズのライフサイクル手順に沿って、承認済みシステム向けのネイティブバッチを作成する。WSL2 用の生成スクリプトと事前確認は WSL2 配備で使う。`generate_runtime_batches.py --legacy` は過去の特定構成専用である。カタログの Windows 起動定義はネイティブバッチの実行ファイルや引数の確認に使う。
+
 <a id="stop-rtcs-with-a-monitoring-manager"></a>
 ## 監視用マネージャがある構成の停止
 
@@ -48,7 +61,7 @@ RTC を実行する物理マシンごとに名前サービスを 1 つ起動ま�
 
 ### 最短手順　WSL2 で RTC のみのシステムを実行する
 
-確定済み v2 JSON が既存・新規 RTC のみの非循環構成で、同型ポートか承認済みの独自シリアライザでデータポートを接続し、Windows 側の稼働中のネームサービスを共有する場合は、この手順を既定とする。ユーザーが「詳細手順で確認して」などと指示した場合は、生成・設定・復旧の確認を含む [フェーズ13の詳細手順](#phase-13-generate-rtc-lifecycle-batch-files) と [検証ガイド](verification.md) に従う。最短手順で扱えない構成や不具合は、該当箇所の詳細手順を参照する。設計確定と実行・GUI 操作の許可条件はどちらの手順でも適用する。
+ユーザーが WSL2 実行を指定または承認し、RTC プロセスを WSL2 内で動かして Windows 上の名前サービスを共有する場合に使う。対象は確定済み v2 JSON の非循環の RTC 構成で、データポートは同型または承認済みの独自シリアライザで接続する。ユーザーが「詳細手順で確認して」などと指示した場合は、生成・設定・復旧の確認を含む [フェーズ13の詳細手順](#phase-13-generate-rtc-lifecycle-batch-files) と [検証ガイド](verification.md) に従う。最短手順で扱えない構成や不具合は、該当箇所の詳細手順を参照する。設計確定と実行・GUI 操作の許可条件はどちらの手順でも適用する。
 
 次のコマンドで5本のバッチと設定・起動補助を生成する。
 

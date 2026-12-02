@@ -1,4 +1,4 @@
-"""Assemble a v2 RTC-only WSL2 proposal from a small JSON composition."""
+"""Assemble a v2 RTC-only proposal from a small JSON composition."""
 import argparse
 import json
 from pathlib import Path
@@ -9,7 +9,7 @@ from validate_session_v2 import validate
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def assemble(spec, samples, default_language="Python"):
+def assemble(spec, samples, default_language="Python", platform="wsl2"):
     session = {key: spec[key] for key in ("id", "name", "description")}
     session.update(version=2, components=[], edges=[])
     for index, module in enumerate(spec["modules"]):
@@ -29,7 +29,7 @@ def assemble(spec, samples, default_language="Python"):
             if entry.get("servicePorts"):
                 raise ValueError(f"{identifier}: service ports require the detailed workflow")
             launch = entry.get("launch") or {}
-            deployment = (launch.get("platforms", {}).get("linux") if language == "C++"
+            deployment = (launch.get("platforms", {}).get("windows" if platform == "windows" else "linux") if language == "C++"
                           else launch.get("deployment"))
             if launch.get("kind") != "installed" or not deployment:
                 raise ValueError(f"{identifier}: no installed sample deployment")
@@ -52,7 +52,7 @@ def assemble(spec, samples, default_language="Python"):
         data.update(moduleKind="rtc", language=language, state="INACTIVE",
                     instanceName=module.get("instanceName", data["name"] + "0"))
         data["deployment"]["host"] = spec["host"]
-        data.setdefault("rtcConf", {"corbaNameServers": "${WSL_NAMESERVICE}", "managerShutdownAuto": "YES"})
+        data.setdefault("rtcConf", {"corbaNameServers": "localhost:2809" if platform == "windows" else "${WSL_NAMESERVICE}", "managerShutdownAuto": "YES"})
         metadata = data.setdefault("implementation", {})
         for key in ("summary", "requirements", "constraints", "notes"):
             metadata.setdefault(key, "")
@@ -83,11 +83,12 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--catalog", type=Path, default=ROOT / "catalog/openrtm_samples_catalog.json")
     parser.add_argument("--language", choices=("Python", "C++"), default="Python")
+    parser.add_argument("--platform", choices=("windows", "wsl2"), default="wsl2")
     args = parser.parse_args()
     try:
         spec = json.loads(args.spec.read_text(encoding="utf-8-sig"))
         catalog = json.loads(args.catalog.read_text(encoding="utf-8-sig"))
-        session = assemble(spec, catalog["rtcs"], args.language)
+        session = assemble(spec, catalog["rtcs"], args.language, args.platform)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open("x", encoding="utf-8") as stream:
             json.dump(session, stream, ensure_ascii=False, indent=2)

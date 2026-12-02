@@ -8,7 +8,7 @@ All command examples and workspace paths are relative to the repository root unl
 
 ## Shortest procedure for RTC-only systems in WSL2
 
-Use this procedure by default for a confirmed v2 design with an acyclic RTC-only graph, matching DataPorts or an approved custom serializer, and a running shared Windows NameService. If the user asks for the detailed procedure, follow [Phase 13](#phase-13-generate-rtc-lifecycle-batch-files) and the [verification guide](verification.md), including applicable setup and recovery checks. Consult the relevant detailed sections if a configuration or blocker falls outside this checklist. Design approval and execution and GUI authorization gates apply in either case.
+Use this procedure only for user-authorized WSL2 deployments. RTC processes run inside WSL2 and share a Windows-hosted NameService. The approved v2 design must be an acyclic RTC-only graph with matching DataPorts or an approved custom serializer. If the user asks for the detailed procedure, follow [Phase 13](#phase-13-generate-rtc-lifecycle-batch-files) and the [verification guide](verification.md), including applicable setup and recovery checks. Consult the relevant detailed sections if a configuration or blocker falls outside this checklist. Design approval and execution and GUI authorization gates apply in either case.
 
 1. Select the distribution with `wsl -l -v`. Confirm the deployment binaries, Windows rtshell/Python, and CORBA reachability to the shared NameService from both environments. Confirm that Windows can reach the address the WSL RTCs will advertise.
 2. Use the [v2 generation command](#v2-wsl-batch-generation) with the confirmed session and the verified deployment bindings. Run `start_rtcs.bat`, `connect_ports.bat`, and `activate_rtcs.bat` in order. Check the receiver's real data against the sender.
@@ -76,6 +76,19 @@ build/system/scripts/
 ```
 
 Shared settings and native batch subroutines may be added in the same directory when needed. Keep the five operations independently callable. Write the actual runtime commands directly in the `.bat` files; do not make them wrappers around a Python lifecycle controller such as `runtime_control.py`. Python may be used to generate the files, and to run a Python RTC itself.
+
+<a id="windows-native-rtc-deployment"></a>
+
+### Windows-native RTC deployment
+
+[Use the Windows-native shortest procedure for supported configurations.](windows-rtc-shortest.md)
+
+For an explicit Windows target, run the RTC processes as Windows executables or with the installed Windows interpreter. Before building or starting, use Windows PowerShell to check the tools for this deployment:
+
+- Verify `$env:RTM_ROOT` or the actual installation root, its architecture, and the selected sample executable with `Test-Path -LiteralPath $exe` after assigning its verified native path to `$exe`. For catalog C++ samples, use `launch.platforms.windows`. Check Python sample paths and imports with the selected Windows Python.
+- For C++ builds, verify MSVC and the Windows SDK in a Visual Studio Developer PowerShell. Use `Get-Command cl, cmake` and `cmake --version`.
+- Locate `omniNames.exe` (`Get-Command omniNames.exe` or the installed OpenRTM directory) and confirm the owner of any existing listener with `Get-NetTCPConnection -LocalPort 2809 -State Listen` when using the default port. Verify CORBA reachability with `rtls /localhost:2809/` if the approved endpoint is local, or substitute the approved endpoint. Check `Get-Command rtls, rtcat, rtcon, rtact, rtdeact, rtexit` and the selected interpreter's CORBA bindings.
+- Prepare system-specific native batch files using the lifecycle steps in this phase. The WSL2 generators and environment probe apply to WSL2 deployments. `generate_runtime_batches.py --legacy` is tied to a historical configuration. The catalog Windows launch definitions provide executable and argument information for the native scripts.
 
 ### Resolve runtime commands and settings
 

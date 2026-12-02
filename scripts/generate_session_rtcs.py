@@ -114,6 +114,8 @@ def generate(folder, name, profile, executable, args, logs):
         candidate = Path(temporary) / "RTC.xml"
         candidate.write_bytes(xml.getvalue())
         command = [*launcher, "-d", str(folder), "-f", str(candidate), "--fingerprint"]
+        if args.rehash_builder_inputs:
+            command.append("--rehash")
         with (logs / "builder-fingerprint.log").open("wb") as errors:
             result = subprocess.run(command, stdout=subprocess.PIPE, stderr=errors)
         if result.returncode:
@@ -210,6 +212,7 @@ def main():
     parser.add_argument("--bind", action="append", default=[], metavar="NAME=VALUE",
                         help="Resolve approved C++ deployment paths")
     parser.add_argument("--cmake-prefix-path", help="CMake search prefix for OpenRTM-aist")
+    parser.add_argument("--rehash-builder-inputs", action="store_true", help="Bypass the Windows JAR checksum cache")
     args = parser.parse_args()
     try:
         session = json.loads(args.session.read_text(encoding="utf-8-sig"))
