@@ -188,7 +188,9 @@ The preparation script records the OpenRTP commit, pinned Maven versions, and JA
 
 ## Generate and build Windows-native Java RTCs
 
-Author the v2 JSON directly for Java RTCs and set both `data.language` and `data.rtcBuilder.basic.Language` to `Java`. Validate it with `python scripts/validate_session_v2.py <design.json>`. Use the approved design to prepare a Java profile JSON and RTC.xml. This is the Java workflow for projects outside the supported language sets of `make_session.py` and `generate_session_rtcs.py`.
+Save the composition JSON as UTF-8 and set `$env:PYTHONUTF8 = "1"` in PowerShell if needed. Assemble it with `python scripts/make_session.py <composition.json> work/session-proposal.json --platform windows --language Java` and validate it with `python scripts/validate_session_v2.py work/session-proposal.json`. Prepare the Java profile JSON and RTC.xml from the approved design, then pass the XML to CuiRtcBuilder.
+
+The JRE 8 bundled with OpenRTM-aist 2.1.0 can run the RTC. Compilation requires a separately installed JDK 8 with `javac.exe`. Preflight applies `--java` to Builder. Set Builder’s `JAVA_HOME` in the shell that actually runs generation as well.
 
 Use separate JDKs. The CuiRtcBuilder bridge requires JDK 11 or later. Compile and run the RTC with a JDK compatible with the installed OpenRTM Java and its CORBA runtime. The tested setup used JDK 26 for Builder and JDK 8 to compile and run the RTC. Set `$builderJdk`, `$runtimeJdk`, `$rtcDir`, `$rtcXml` and `$openRtmClassPath` for the target. Use the Builder dependency setup in this guide. Join the installed OpenRTM Java JAR and required dependencies with semicolons in the classpath. Implement the approved behavior in the generated skeleton before compiling.
 
@@ -207,4 +209,4 @@ $sources = @(Get-ChildItem -LiteralPath (Join-Path $rtcDir 'src') -Filter '*.jav
 if ($LASTEXITCODE -ne 0) { throw 'Java RTC build failed.' }
 ```
 
-Use the same runtime JDK's absolute `java.exe` path for deployment, with the compiled classes and OpenRTM Java dependencies in the classpath. [Windows Java deployment](runtime.md#windows-java-rtc-deployment)
+Use the absolute `java.exe` path from the selected runtime JDK or compatible JRE for deployment, with the compiled classes and OpenRTM Java dependencies in the classpath. [Windows Java deployment](runtime.md#windows-java-rtc-deployment)

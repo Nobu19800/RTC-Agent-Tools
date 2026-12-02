@@ -118,7 +118,7 @@ def inspect_windows_command(command, env=None):
         return {"passed": False, "output": str(error)}
 
 
-def windows_rtc_preflight(sample_paths, builder_lib, nameserver):
+def windows_rtc_preflight(sample_paths, builder_lib, nameserver, builder_java=None, runtime_java=None):
     if os.name != "nt":
         raise ValueError("Run the Windows native preflight with Windows Python")
     from generate_windows_runtime import TOOLS
@@ -127,7 +127,13 @@ def windows_rtc_preflight(sample_paths, builder_lib, nameserver):
     sdk = Path(os.environ.get("RTM_ROOT", ""))
     java_home = os.environ.get("JAVA_HOME")
     java = str(Path(java_home) / "bin/java.exe") if java_home else shutil.which("java")
-    tools = {name: shutil.which(name) for name in (*TOOLS, "omniNames", "cmake", "cl")}
+    if builder_java:
+        selected = builder_java.resolve()
+        if selected.name.lower() != "java.exe" or selected.parent.name.lower() != "bin":
+            raise ValueError("--java must point to bin/java.exe inside the Builder JDK")
+        java = str(selected)
+    required_tools = (*TOOLS, "omniNames") if runtime_java else (*TOOLS, "omniNames", "cmake", "cl")
+    tools = {name: shutil.which(name) for name in required_tools}
     sdk_ok = bool(os.environ.get("RTM_ROOT")) and sdk.is_dir() and any(sdk.rglob("OpenRTMConfig.cmake"))
     vswhere = Path(os.environ.get("ProgramFiles(x86)", "")) / "Microsoft Visual Studio/Installer/vswhere.exe"
     visual_studio = inspect_windows_command([str(vswhere), "-latest", "-products", "*", "-requires",
@@ -136,6 +142,8 @@ def windows_rtc_preflight(sample_paths, builder_lib, nameserver):
     root = Path(__file__).resolve().parents[1]
     candidates = windows_jdk_candidates()
     builder_environment = dict(os.environ)
+    if builder_java:
+        builder_environment["JAVA_HOME"] = str(selected.parent.parent)
     cache = Path.home() / "rtc-agent-deps"
     default_library = cache / "cuirtcbuilder-lib"
     using_default_cache = not builder_lib and not builder_environment.get("CUIRTCBUILDER_LIB_DIR")
@@ -160,7 +168,10 @@ def windows_rtc_preflight(sample_paths, builder_lib, nameserver):
                                  "missingPinnedJars": missing_jars, "manifestVerified": manifest_verified},
               "samples": {str(path): path.is_file() for path in sample_paths},
               "nameService": inspect_windows_command([tools["rtls"], f"/{nameserver}/"]) if tools["rtls"] else None}
-    checks["passed"] = (sdk_ok and all(tools.values()) and builder["passed"] and not missing_jars
+    if runtime_java:
+        java8 = inspect_windows_command([str(runtime_java.resolve()), "-version"])
+        checks["runtimeJava"] = java8
+    checks["passed"] = ((java8["passed"] if runtime_java else sdk_ok) and all(tools.values()) and builder["passed"] and not missing_jars
                         and manifest_verified is not False
                         and all(checks["samples"].values()) and checks["nameService"]["passed"])
     return checks
@@ -204,6 +215,7 @@ def main():
     detail.add_argument('--detail',action='store_true',help='Include full WSL2 inventory')
     p.add_argument("--windows-rtc-system", action="store_true")
     p.add_argument("--rtm-lua-dir", type=Path, help="Check an extracted Windows RTM-Lua distribution")
+    p.add_argument("--runtime-java", type=Path, help="Check Windows Java RTC prerequisites, using this runtime java.exe")
     p.add_argument("--build-cpp", action="store_true", help="Also check C++ build tools in a Lua deployment")
     p.add_argument("--windows-nameserver", default="localhost:2809")
     p.add_argument("--sample-exe", type=Path, action="append", default=[])
@@ -217,7 +229,7 @@ def main():
         if checks[-1]["passed"]:
             checks[-1]["passed"] = checks[-1]["detail"]["passed"]
     if a.windows_rtc_system and (not a.rtm_lua_dir or a.build_cpp):
-        check("Windows native RTC", lambda: windows_rtc_preflight(a.sample_exe, a.builder_lib, a.windows_nameserver))
+        check("Windows native RTC", lambda: windows_rtc_preflight(a.sample_exe, a.builder_lib, a.windows_nameserver, a.java, a.runtime_java))
         if checks[-1]["passed"]:
             checks[-1]["passed"] = checks[-1]["detail"]["passed"]
     if a.wsl2_rtc_system:
@@ -262,7 +274,7 @@ def main():
                                      "jars": len(list(builder.glob("*.jar")))},
             }
         check("WSL OpenRTM inventory", wsl_openrtm)
-    if a.java:
+    if a.java and not (a.windows_rtc_system and (not a.rtm_lua_dir or a.build_cpp)):
         def java():
             r=subprocess.run([str(a.java),'-version'],capture_output=True,text=True,timeout=10,check=True)
             return r.stdout+r.stderr

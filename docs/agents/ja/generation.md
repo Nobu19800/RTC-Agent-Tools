@@ -129,7 +129,9 @@ WSL2 の既定の Java が 8 の場合は、対象のディストリビューシ
 
 ## Windows ネイティブの Java RTC を生成・ビルドする
 
-Java RTC を含むシステムでは v2 JSON を作成し、モジュールの `data.language` と `data.rtcBuilder.basic.Language` を `Java` にそろえる。`python scripts/validate_session_v2.py <設計JSON>` で検証し、承認済みの設計から Java 指定のプロファイル JSON と RTC.xml を作成する。Java では `make_session.py` と `generate_session_rtcs.py` の代わりにこの手順を使う。
+構成 JSON を UTF-8 で保存し、`$env:PYTHONUTF8 = "1"` を必要に応じて PowerShell に設定する。`python scripts/make_session.py <構成JSON> work/session-proposal.json --platform windows --language Java` で設計を組み立て、`python scripts/validate_session_v2.py work/session-proposal.json` で検証する。承認済みの設計から Java 指定のプロファイル JSON と RTC.xml を作り、CuiRtcBuilder に渡す。
+
+OpenRTM-aist 2.1.0 の同梱 JRE 8 は実行に使える。コンパイルには `javac.exe` を含む別途導入済みの JDK 8 を使う。事前確認の `--java` は Builder に適用される。実際の生成を行うシェルでも Builder 用の `JAVA_HOME` を設定する。
 
 Builder と RTC で JDK を分ける。CuiRtcBuilder のブリッジは JDK 11 以上を使う。Java RTC のコンパイルと起動は、対象の OpenRTM Java が使う CORBA に対応する JDK を使う。検証時は Builder に JDK 26、RTC のビルド・実行に JDK 8 を使った。以下の `$builderJdk`、`$runtimeJdk`、`$rtcDir`、`$rtcXml` と `$openRtmClassPath` は実環境に合わせる。Builder 依存はこのガイドの導入手順で準備する。クラスパスには導入済み OpenRTM Java の JAR と必要な依存 JAR をセミコロンで連結する。ひな形は承認済みの要件に沿って実装してからコンパイルする。
 
@@ -148,4 +150,4 @@ $sources = @(Get-ChildItem -LiteralPath (Join-Path $rtcDir 'src') -Filter '*.jav
 if ($LASTEXITCODE -ne 0) { throw 'Java RTC build failed.' }
 ```
 
-実行も同じ JDK の `java.exe` を絶対パスで指定し、コンパイル済みクラスと OpenRTM Java の依存をクラスパスに入れる。[Windows Java 配備手順](runtime.md#windows-java-rtc-deployment)
+実行用 JDK または互換 JRE の `java.exe` を絶対パスで指定し、コンパイル済みクラスと OpenRTM Java の依存をクラスパスに入れる。[Windows Java 配備手順](runtime.md#windows-java-rtc-deployment)

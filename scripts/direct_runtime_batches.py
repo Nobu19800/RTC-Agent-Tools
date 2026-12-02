@@ -123,10 +123,14 @@ def write_direct_batches(root, folder, manifest):
     by_id = {n['id']: n for n in manifest['nodes']}
     ns_directory = str(Path(manifest['namingDataDirectory']))
     ns_command = [manifest['omniNames'], '-start', manifest['nameserver'].rsplit(':', 1)[-1], '-always', '-datadir', ns_directory]
+    if native:
+        endpoint = 'giop:tcp:127.0.0.1:' + manifest['nameserver'].rsplit(':', 1)[-1]
+        ns_command.extend(['-ORBendPoint', endpoint, '-ORBendPointPublish', endpoint])
     manifest['infrastructure'] = [dict(id='nameserver', command=ns_command,
         argumentLine=subprocess.list2cmdline(ns_command[1:]), workingDirectory=ns_directory, environment={})]
     if native:
-        for source in ('scripts/windows_rtc_stop.py', 'scripts/templates/wsl-runtime/check_naming.py'):
+        for source in ('scripts/windows_rtc_stop.py', 'scripts/templates/wsl-runtime/check_naming.py',
+                       'scripts/Manage-WindowsNameService.ps1'):
             shutil.copy2(root / source, folder / Path(source).name)
     stop_helper = '"' + manifest['python'] + '" "%~dp0windows_rtc_stop.py" '
     common = 'call "%~dp0runtime_common.bat" '

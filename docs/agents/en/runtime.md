@@ -100,15 +100,33 @@ For an explicit Windows target, run the RTC processes as Windows executables or 
 
 Use the runtime JDK's `java.exe`, classpath, and entry class from [Java RTC generation and build](generation.md#windows-java-rtc-generation). Match the working directory to `rtc.conf` and use the approved host and NameService. If rtshell queries return `CORBA.MARSHAL` for Java RTCs, verify the connections and activation as follows.
 
+Normally use the batches from `generate_runtime_batches.py --platform windows` and rtshell to start, connect and activate RTCs. Leave `-f` out of `arguments`. Pass `--bind "RUNTIME_JAVA_EXE=$java" --bind "OPENRTM_JAVA_CLASSPATH=$classPath"`, plus `OPENRTM_JAVA_EXAMPLES_DIR` for installed samples. Run preflight with `python scripts/preflight_environment.py --windows-rtc-system --java "$builderJava" --runtime-java "$java"`.
+
+Example `deployment` object for a new Java RTC.
+
+```json
+{
+  "host": "localhost",
+  "executable": "${RUNTIME_JAVA_EXE}",
+  "workingDirectory": "${WORKSPACE_ROOT}/build/generated/AddOffset",
+  "arguments": "-cp \"classes;${OPENRTM_JAVA_CLASSPATH}\" AddOffsetComp",
+  "environment": ""
+}
+```
+
 1. Resolve the named RTC binding. Before saving its IOR, confirm the recorded PID, UTC start time, executable, and ownership of the IIOP listener advertised by the IOR. Treat a CORBA query error separately from binding absence.
 2. Use a Java client with the same JDK and OpenRTM Java libraries. Resolve the saved IOR with `ORB.string_to_object` and `RTC.RTObjectHelper.narrow`. Confirm the live port directions, IDL types, and transport. For the approved edge, use `PortService.connect`. A standard same-type CORBA DataPort connection can use `corba_cdr`, `push`, and `flush` when specified by the design. Check `RTC_OK` and verify the same connector on both peers. Reuse equivalent connectors.
 3. Activate receivers first with `ExecutionContext.activate_component`. Check the return code and poll for `ACTIVE_STATE` with a deadline. Confirm the actual received data after checking the connectors.
 
 If an absolute `config_file` path with Japanese characters causes `CORBA.DATA_CONVERSION`, set a path **relative to the RTC process working directory**, such as `example.AddOffset0.config_file: ../../windows-java-offset/runtime-config/offset/component.conf`. Verify the resolved file and the loaded settings. Apply this in the local deployment configuration.
 
+Before restarting, confirm the prior RTCs stopped and unregistered and check NameService reachability. Reuse the batches when settings match. To switch from file input to manual input, stop and regenerate into a new directory with `--interactive <ID>`. The generator makes Java `config_file` paths relative.
+
 <a id="windows-dedicated-nameservice"></a>
 
 #### Use a dedicated Windows NameService
+
+Before changing ports, check whether the existing listener can be reused and get approval after explaining that RTSystemEditor must use the new endpoint to see the RTCs. From the generated scripts directory, run `powershell.exe -NoProfile -File .\Manage-WindowsNameService.ps1 -Action Start`, then use `-Action Stop` after verifying RTC shutdown.
 
 If `localhost:2809` is unavailable, identify the existing listener and check CORBA reachability. For an isolated test, use an unused loopback port and a dedicated naming database. Set the listen and published endpoints to the same address. For example, use `omniNames -start 28129 -always -datadir <dedicated-directory> -ORBendPoint giop:tcp:127.0.0.1:28129 -ORBendPointPublish giop:tcp:127.0.0.1:28129`. Set `corba.nameservers`, client lookups, and any batch generator `--nameserver` to `127.0.0.1:28129` in the deployment copy. Query the root naming context over CORBA before launching RTCs.
 

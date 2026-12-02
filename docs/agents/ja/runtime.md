@@ -54,15 +54,33 @@ Windows の指定では、RTC プロセスを Windows の実行ファイルま�
 
 [Java RTC の生成・ビルド](generation.md#windows-java-rtc-generation) で確認した実行用 JDK の `java.exe`、クラスパス、起動クラスを配備に使う。作業ディレクトリと `rtc.conf` を対応させ、承認済みのホストと名前サービスを使って登録する。生成バッチが使う rtshell で Java RTC を照会した際に `CORBA.MARSHAL` が出た場合は、次の方法で接続と活性化を確認する。
 
+通常は `generate_runtime_batches.py --platform windows` の生成バッチと rtshell で起動・接続・活性化する。`arguments` に `-f` は入れず、`--bind "RUNTIME_JAVA_EXE=$java" --bind "OPENRTM_JAVA_CLASSPATH=$classPath"` を渡す。付属サンプルには `OPENRTM_JAVA_EXAMPLES_DIR` も指定する。事前確認は `python scripts/preflight_environment.py --windows-rtc-system --java "$builderJava" --runtime-java "$java"` を使う。
+
+新規 Java RTC の `deployment` の例。
+
+```json
+{
+  "host": "localhost",
+  "executable": "${RUNTIME_JAVA_EXE}",
+  "workingDirectory": "${WORKSPACE_ROOT}/build/generated/AddOffset",
+  "arguments": "-cp \"classes;${OPENRTM_JAVA_CLASSPATH}\" AddOffsetComp",
+  "environment": ""
+}
+```
+
 1. 名前サービスから対象の RTC 名の IOR を取得する。起動記録の PID・UTC 開始時刻・実行ファイルと、IOR が通知する待受ポートを照合してから IOR を保存する。CORBA の照会エラーと登録の有無は別に判断する。
 2. RTC と同じ JDK・OpenRTM Java の JAR を使う Java クライアントで、`ORB.string_to_object` と `RTC.RTObjectHelper.narrow` から保存済みの IOR を解決する。実ポートの方向・IDL 型・トランスポートを確認し、承認済みリンクを `PortService.connect` で接続する。同型の標準 CORBA データポートでは、設計に従い `corba_cdr`、`push`、`flush` を指定する。戻り値が `RTC_OK` であることと、両端に同じ接続が存在することを確認する。等価な接続は再利用する。
 3. 受信側から順に `ExecutionContext.activate_component` を呼び、戻り値と `ACTIVE_STATE` を期限付きで確認する。接続の読み戻しに加えて、実際に受信した値を確認する。
 
 日本語を含む `config_file` の絶対パスで `CORBA.DATA_CONVERSION` が出る場合は、`example.AddOffset0.config_file: ../../windows-java-offset/runtime-config/offset/component.conf` のように、**RTC プロセスの作業ディレクトリからの相対パス**を使う。相対パスの解決先が意図した設定に一致し、設定値が読み込まれたことを確認する。ローカルの配備設定に適用する。
 
+再起動時は、前回の RTC 停止・登録解除と、今回の名前サービスの疎通を確認する。同じ設定なら同じバッチを再利用する。ファイル入力から手入力へ変更する場合は、停止後に `--interactive <ID>` を付けて新しい出力先へ生成する。Java の `config_file` は生成時に相対化される。
+
 <a id="windows-dedicated-nameservice"></a>
 
 #### Windows の専用名前サービスを使う場合
+
+別ポートは、既存リスナーを再利用できないことを確認し、RTSystemEditor が既定の `localhost:2809` を参照したままでは RTC が表示されないことを説明して同意を得てから選ぶ。RTSystemEditor にも新しい接続先を登録する。生成先では `powershell.exe -NoProfile -File .\Manage-WindowsNameService.ps1 -Action Start` で起動し、RTC 停止確認後に `-Action Stop` で終了できる。
 
 `localhost:2809` が使えない場合は、既存サービスの所有者と CORBA 疎通を確認する。検証用に分離する場合は、空いているループバックポートと専用のデータディレクトリを使い、`omniNames` の待受と公開 IOR を同じ接続先に設定する。例は `omniNames -start 28129 -always -datadir <専用ディレクトリ> -ORBendPoint giop:tcp:127.0.0.1:28129 -ORBendPointPublish giop:tcp:127.0.0.1:28129`。配備コピーの `corba.nameservers`、クライアントの接続先、バッチ生成時の `--nameserver` を `127.0.0.1:28129` に揃え、CORBA でルートを照会してから RTC を起動する。
 

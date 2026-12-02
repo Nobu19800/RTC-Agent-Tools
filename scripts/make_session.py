@@ -15,8 +15,8 @@ def assemble(spec, samples, default_language="Python", platform="wsl2"):
     for index, module in enumerate(spec["modules"]):
         identifier = module["id"]
         language = module.get("language", default_language)
-        if language not in ("Python", "C++", "Lua"):
-            raise ValueError(f"{identifier}: language must be Python, C++, or Lua")
+        if language not in ("Python", "C++", "Lua", "Java"):
+            raise ValueError(f"{identifier}: language must be Python, C++, Lua, or Java")
         if ("sample" in module) == ("new" in module):
             raise ValueError(f"{identifier}: choose exactly one of sample or new")
         if "sample" in module:
@@ -42,6 +42,8 @@ def assemble(spec, samples, default_language="Python", platform="wsl2"):
                 "direction": {"DataInPort": "in", "DataOutPort": "out"}[port["portType"]],
                 "dataType": port["dataType"],
             } for port in entry.get("dataPorts", [])]
+            if language == "Java" and platform == "windows" and data["deployment"]["executable"] == "${JAVA_EXECUTABLE}":
+                data["deployment"]["executable"] = "${RUNTIME_JAVA_EXE}"
             data["configuration"] = []
         else:
             data = dict(module["new"])
@@ -89,7 +91,7 @@ def main():
     parser.add_argument("spec", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--catalog", type=Path, default=ROOT / "catalog/openrtm_samples_catalog.json")
-    parser.add_argument("--language", choices=("Python", "C++", "Lua"), default="Python")
+    parser.add_argument("--language", choices=("Python", "C++", "Lua", "Java"), default="Python")
     parser.add_argument("--platform", choices=("windows", "wsl2"), default="wsl2")
     args = parser.parse_args()
     try:

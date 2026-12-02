@@ -139,11 +139,19 @@ def render(args):
         category = token(item.get("category") or item.get("profileMetadata", {}).get("category") or "example")
         configurations[properties] = "".join(f'conf.default.{token(prop["name"])}: {clean(str(prop["value"]))}\n'
                                                for prop in preferences)
+        config_file = properties.as_posix()
+        if language == "java" and preferences:
+            try:
+                config_file = Path(os.path.relpath(properties, wd)).as_posix()
+            except ValueError as error:
+                raise ValueError(f"{identifier}: Java RTC working directory and generated configuration must share a drive") from error
         configurations[rtc_conf] = "\n".join([
             f"corba.nameservers: {ns}", "manager.shutdown_auto: NO", "manager.shutdown_on_nortcs: NO",
             "naming.formats: " + context + "/%n.rtc", f"corba.endpoints: 127.0.0.1:{fixed_ports.get(identifier, 0)}",
-            f"{category}.{instance}.config_file: {properties.as_posix()}", "",
+            "",
         ])
+        if language != "java" or preferences:
+            configurations[rtc_conf] += f"{category}.{instance}.config_file: {config_file}\n"
         if language == "lua":
             configurations[rtc_conf] += "manager.corba_servant: NO\n"
         if identifier in stdin_files and (name != "ConsoleIn" or identifier in args.interactive):
