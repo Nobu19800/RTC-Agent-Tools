@@ -96,3 +96,5 @@ The session server may also return `designerUrl`. If it does, use it as the base
 When the user asks to use the local test environment, use the loopback session API for both the proposal upload and final session retrieval. Follow the [local test setup](../../local-designer.md) and use the `designerUrl` returned by the local server. Keep that server running throughout the review.
 
 ---
+
+For a new public session, append at least 12 hex digits from a UUID to a short descriptive ID. If registration returns HTTP 409, assign a fresh suffix in the JSON, revalidate, and retry creation without changing the existing session.

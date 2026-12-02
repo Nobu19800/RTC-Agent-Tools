@@ -13,7 +13,7 @@
 <a id="phase-8-on-design-complete-load-the-final-design"></a>
 ## フェーズ8　確定設計を取得する
 
-ユーザーの設計完了確認後、保存済みセッションの最新 JSON または確認済みの **JSON出力** を `work/final-session.json` に保存する。エージェントが作ったセッションは会話中の ID または `work/current_session_id.txt` を使う。必要な情報が得られなければ、確定版のファイルか URL を確認する。[サービス手順](services.md)
+AGENTS.md の設計承認条件を満たしたら、保存済みセッションの最新 JSON または確認済みの **JSON出力** を `work/final-session.json` に保存する。エージェントが作ったセッションは会話中の ID または `work/current_session_id.txt` を使う。必要な情報が得られなければ、確定版のファイルか URL を確認する。[サービス手順](services.md)
 
 JSON を検証し、コンポーネントとエッジの ID を保持する。混在接続の `work/connection-contracts.json` と根拠資料を照合し、古い接続設定を取り除く。未解決のバインディングは実行に使わない。
 

@@ -32,72 +32,8 @@ GUI だけでは技術を特定できない。技術指定を優先し、対象�
 
 5. 登録前に v2 JSON を解析し、[セッション形式](session-format.md) に従って必須項目、値の型と範囲、識別子の一意性、参照の整合性を機械的に検証する。さらに、モジュールの選定結果と設計意図を基準に、モジュール名・インスタンス名、配置、ポート、接続などの値に取り違えや欠落がないか照合する。検証に失敗した場合は修正してから登録する。未実装のトランスポートや未解決設定を実行可能として扱わない。
 6. セッションサーバーを使う場合は [サービス手順](services.md) に従って提案を登録し、セッション ID を記録する。登録先の API から同じ ID のセッションを取得し、名前、配置、ポート、接続先などの設計内容が検証済み JSON と一致することを確認する。不一致があれば解消してから提示する。ローカル連携では同じローカルサーバーで登録と取得を行う。
-7. ユーザーに渡す URL を RTSystemDesigner で開き、全コンポーネントが意図した名前と配置で表示され、接続線が意図したポート間に描画されることを確認する。API の読み戻しが一致した場合は、全体の配置、モジュール名、接続が見えるスクリーンショット1枚で表示を確認する。画像から確認できない箇所だけを追加確認するか、未確認として報告する。表示を確認できない場合は、実施済みの検証と未確認の表示項目を明記する。Designer URL と [AGENTS.md](../../../AGENTS.md) が定める全コンポーネントの一覧を提示する。修正した設計にもフェーズ5〜7の検証を適用する。ユーザーが設計完了を明示するまで、構築や実装へ進まない。
+7. 単純な構成で API の読み戻しが一致した場合、表示確認の依頼や描画不良を疑う理由がなければブラウザ確認は任意とする。画面を見る場合は DOM またはアクセシビリティツリーを優先し、必要に応じて全体表示にする。キャプチャは依頼時、または特定の表示不具合の診断に必要な場合に限る。確認済みと未確認の範囲を明記し、Designer URL またはローカル JSON とコンポーネント一覧を提示する。構築に進む前に AGENTS.md の設計承認条件を適用する。
 
-## 元の手順にあるコマンド・形式の例
+登録前は `python scripts/validate_session_v2.py <session.json>`、登録後は同じコマンドに `--api-base <セッションAPIのURL>` または `--readback <取得したJSON>` を指定する。
 
-```text
-Required capabilities
-- acquire camera/depth data
-- detect target object
-- determine manipulation action
-- control robot arm
-```
-
-```bash
-python rtc_search.py catalog/rtc_catalog.json "point cloud" --brief
-```
-
-```text
-existing
-```
-
-```text
-generated
-```
-
-```json
-{
-  "summary": "",
-  "requirements": "",
-  "constraints": "",
-  "notes": ""
-}
-```
-
-```text
-https://rt-session-server.rtsystem-designer-web.workers.dev/api/sessions
-```
-
-```bash
-curl -X POST \
-  -H "Content-Type: application/json" \
-  --data-binary "@work/session-proposal.json" \
-  "https://rt-session-server.rtsystem-designer-web.workers.dev/api/sessions"
-```
-
-```text
-work/current_session_id.txt
-```
-
-```text
-<designerUrl returned by the server, with lang=ja>
-```
-
-```text
-https://nobu19800.github.io/RTSystemDesigner/?session=<SESSION_ID>&lang=ja
-```
-
-```text
-設計完了しました
-```
-
-```text
-カメラ画像から物体を検出し、色によってロボットアームの動作を変更するシステムを作りたい
-```
-
-```text
-設計完了しました
-```
-
-[詳細な原文（英語）](../en/design.md)
+登録コマンドは [サービス手順](services.md) を参照する。実行手順と承認例は AGENTS.md に従う。

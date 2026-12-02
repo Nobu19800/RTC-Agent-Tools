@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import shlex
+import sys
 
 from scripts.direct_runtime_batches import COMMON
 
@@ -77,6 +78,9 @@ def render(args):
         if data["moduleKind"] != "rtc" or deployment["host"] != host:
             raise ValueError(f"{node} is outside the selected RTC-only WSL2 deployment")
         name = require(TOKEN, data["name"], "module name")
+        if name == "ConsoleIn" and (node not in known_input or node not in error_stop | term_stop):
+            print(f"Warning: {node} is ConsoleIn. Check --fifo-input and the language-specific "
+                  "stop mode in docs/agents/openrtm-samples.md.", file=sys.stderr)
         if node in error_stop and name != "ConsoleIn":
             raise ValueError(f"{node}: --fifo-error-stop is for ConsoleIn")
         if node in term_stop and (name != "ConsoleIn" or str(data.get("language", "")).lower() not in ("java", "lua")):
@@ -364,6 +368,20 @@ def render(args):
             'if exist "%RTC_QUERY%" type "%RTC_QUERY%"',
             f"echo {name} failed. 1>&2", "popd", "exit /b 1", "",
         ])
+    files["README-runtime.txt"] = "\n".join([
+        "WSL2 RTC lifecycle batches", f"Distribution: {distro}", f"Naming context: {context}",
+        f"Shared NameService: Windows {windows_ns}; WSL2 {wsl_ns}",
+        "From PowerShell in this directory, run the following as authorized:",
+        r"  .\start_rtcs.bat", r"  .\connect_ports.bat", r"  .\activate_rtcs.bat",
+        r"  .\deactivate_rtcs.bat", r"  .\stop_rtcs.bat",
+        "Use --plan with any batch to inspect it. Logs are in logs/.",
+        "The Windows shared NameService must already be available; rtshell, Python and WSL2 are required.",
+        "ConsoleIn with a configured FIFO stop mode: run stop_rtcs.bat directly while input is blocked.",
+        "FIFO-enabled components: " + (", ".join(sorted(known_input)) or "none"),
+        "Error-based stop: " + (", ".join(sorted(error_stop)) or "none"),
+        "TERM and matching-IOR cleanup: " + (", ".join(sorted(term_stop)) or "none"),
+        "",
+    ])
     for name, content in files.items():
         path = output / name
         path.parent.mkdir(parents=True, exist_ok=True)

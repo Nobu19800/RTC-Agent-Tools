@@ -1,8 +1,10 @@
 """Prepare OpenRTP runtime libraries outside this checkout."""
 
 import argparse
+import hashlib
 from pathlib import Path
 import shutil
+import subprocess
 from tempfile import TemporaryDirectory
 from urllib.request import urlopen
 
@@ -31,16 +33,37 @@ def main():
     if not all(path.is_dir() for path in upstream_libraries):
         parser.error("An OpenRTM/OpenRTP-aist source checkout is required")
 
+    try:
+        revision = subprocess.check_output(
+            ["git", "-C", str(args.openrtp_source), "rev-parse", "HEAD"], text=True,
+            stderr=subprocess.DEVNULL, timeout=10,
+        ).strip()
+    except (OSError, subprocess.SubprocessError) as error:
+        parser.error(f"Cannot identify the OpenRTP checkout revision: {error}")
+    provenance = [f"OpenRTP-aist revision: {revision}"]
+    provenance.extend(f"Maven Central: {coordinate}/{name}" for coordinate, name in EXTERNAL_JARS.items())
+    upstream_jars = [
+        jar for directory in upstream_libraries for jar in directory.glob("*.jar")
+        if directory != upstream_libraries[-1] or not (jar.name.startswith("jackson-") or jar.name == "jaxb-impl.jar")
+    ]
+    expected = {jar.name for jar in upstream_jars} | set(EXTERNAL_JARS.values())
+    installed = {jar.name for jar in output.glob("*.jar")}
+    if installed - expected:
+        parser.error("Unexpected JARs in output; choose a dedicated empty library directory")
+    manifest = output / "MANIFEST.txt"
+    if manifest.is_file():
+        saved = manifest.read_text(encoding="utf-8").splitlines()
+        hashes = saved[len(provenance):]
+        if saved[:len(provenance)] == provenance and hashes and all(
+            _matches(output, line) for line in hashes
+        ) and {line.split("  ", 1)[-1] for line in hashes} == installed == expected:
+            print(f"CUIRTCBUILDER_LIB_DIR={output}")
+            return
+
     with TemporaryDirectory(prefix="cuirtcbuilder-") as temporary:
         stage = Path(temporary)
-        for directory in upstream_libraries:
-            for jar in directory.glob("*.jar"):
-                # Use one Jackson release and a JAXB implementation compatible with modern JDKs.
-                if directory == upstream_libraries[-1] and (
-                    jar.name.startswith("jackson-") or jar.name == "jaxb-impl.jar"
-                ):
-                    continue
-                shutil.copy2(jar, stage / jar.name)
+        for jar in upstream_jars:
+            shutil.copy2(jar, stage / jar.name)
         for coordinate, name in EXTERNAL_JARS.items():
             with urlopen(f"https://repo.maven.apache.org/maven2/{coordinate}/{name}", timeout=30) as response:
                 with (stage / name).open("wb") as destination:
@@ -48,7 +71,21 @@ def main():
         output.mkdir(parents=True, exist_ok=True)
         for jar in stage.glob("*.jar"):
             shutil.copy2(jar, output / jar.name)
+        provenance.extend(f"{_digest(jar)}  {jar.name}" for jar in sorted(stage.glob("*.jar")))
+        manifest.write_text("\n".join(provenance) + "\n", encoding="utf-8")
     print(f"CUIRTCBUILDER_LIB_DIR={output}")
+
+
+def _digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _matches(output, line):
+    digest, sep, name = line.partition("  ")
+    if not sep or Path(name).name != name or not name.endswith(".jar"):
+        return False
+    path = output / name
+    return path.is_file() and _digest(path) == digest
 
 
 if __name__ == "__main__":

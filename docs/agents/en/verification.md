@@ -49,3 +49,5 @@ These criteria apply only to work the user has requested beyond design/preparati
 ## Verify a runtime configuration change
 
 Within the authorized runtime scope, use `rtconf <RTC-path>` to identify the active set. Record the original value with `rtconf <RTC-path> -s <set> get <parameter>`, then use `rtconf <RTC-path> -s <set> set <parameter> <test-value>` with a safe test value. Read it back and verify the actual effect through data or logs. In cleanup, even if the check fails, restore the original value with the same `set` command and verify restoration with `get`. Report restoration failures. A write to an inactive set does not demonstrate runtime behavior.
+
+A start-and-verify request leaves the system running after verification. Stop and restart checks are in scope when the user requests those operations or full lifecycle verification.

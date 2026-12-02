@@ -18,7 +18,7 @@ When the user wants to design the system from scratch in RTSystemDesigner, let t
 
 For a local test, retrieve the session with [the local session client](../../local-designer.md) from the same running server that created it.
 
-When the user explicitly confirms that the design is complete:
+When the design is approved under AGENTS.md's approval rule:
 
 1. In Designer-first mode, use the user-confirmed **JSON出力** file if provided. Copy it to `work/final-session.json` and continue with validation below. For a saved session, use the URL or ID supplied by the user. For an agent-created design, use the active session ID from the conversation or `work/current_session_id.txt`.
 2. If the authoritative input is unavailable, ask for the confirmed JSON export, Designer URL, or session ID as appropriate.

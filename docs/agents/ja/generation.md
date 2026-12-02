@@ -14,9 +14,12 @@ RTC-Agent-Tools は JAR を同梱しない。Windows では OpenRTM-aist の MSI
 Windows の PowerShell で、RTC-Agent-Tools のルートから実行する。
 
 ```powershell
-git clone https://github.com/OpenRTM/OpenRTP-aist.git ../OpenRTP-aist
-python scripts/prepare_cuirtcbuilder.py ../OpenRTP-aist ../cuirtcbuilder-lib
-$env:CUIRTCBUILDER_LIB_DIR = (Resolve-Path ../cuirtcbuilder-lib).Path
+$deps = Join-Path $env:USERPROFILE 'rtc-agent-deps'
+if (!(Test-Path "$deps/OpenRTP-aist/.git")) {
+    git clone --depth 1 https://github.com/OpenRTM/OpenRTP-aist.git "$deps/OpenRTP-aist"
+}
+python scripts/prepare_cuirtcbuilder.py "$deps/OpenRTP-aist" "$deps/cuirtcbuilder-lib"
+$env:CUIRTCBUILDER_LIB_DIR = "$deps/cuirtcbuilder-lib"
 .\cuirtcbuilder.bat -d build/generated/MyRTC -f path/to/RTC.xml
 .\cuirtcbuilder.bat -d build/generated/MyServiceRTC -f path/to/ServiceRTC.xml -i path/to/Echo.idl
 ```
@@ -40,9 +43,13 @@ Ubuntu／WSL2 では Linux 版の `openrtp2` パッケージを使用する。�
 ```bash
 export JAVA_HOME=/path/to/jdk-21
 export RTM_ROOT=/usr  # OpenRTM-aist の実際のインストール先に合わせる
-git clone https://github.com/OpenRTM/OpenRTP-aist.git ../OpenRTP-aist
-python3 scripts/prepare_cuirtcbuilder.py ../OpenRTP-aist ../cuirtcbuilder-lib
-export CUIRTCBUILDER_LIB_DIR="$(realpath ../cuirtcbuilder-lib)"
+deps="$HOME/rtc-agent-deps"
+mkdir -p "$deps"
+if [[ ! -d "$deps/OpenRTP-aist/.git" ]]; then
+    git clone --depth 1 https://github.com/OpenRTM/OpenRTP-aist.git "$deps/OpenRTP-aist"
+fi
+python3 scripts/prepare_cuirtcbuilder.py "$deps/OpenRTP-aist" "$deps/cuirtcbuilder-lib"
+export CUIRTCBUILDER_LIB_DIR="$deps/cuirtcbuilder-lib"
 bash cuirtcbuilder.sh -d build/generated/MyRTC -f path/to/RTC.xml
 bash cuirtcbuilder.sh -d build/generated/MyServiceRTC -f path/to/ServiceRTC.xml -i path/to/Echo.idl
 cmake -S build/generated/MyServiceRTC -B build/generated/MyServiceRTC/build -DCMAKE_BUILD_TYPE=Release
@@ -60,7 +67,7 @@ python json_to_rtc_xml.py build/generated/MyRTC/MyRTC.json build/generated/MyRTC
 
 旧形式専用の生成補助スクリプトを v2 にそのまま適用しない。[実装・ビルド](implementation.md)
 
-## 元の手順にあるコマンド・形式の例
+## セマンティックプロファイルの例
 
 ```text
 build/generated/<RTCName>/
@@ -108,21 +115,10 @@ build/generated/<RTCName>/<RTCName>.json
 }
 ```
 
-```powershell
-python .\json_to_rtc_xml.py "build/generated/<RTCName>/<RTCName>.json" "build/generated/<RTCName>/RTC.xml"
-```
-
-```powershell
-.\cuirtcbuilder.bat -d "build/generated/<RTCName>" -f "build/generated/<RTCName>/RTC.xml"
-```
-
-```powershell
-.\cuirtcbuilder.bat -d "build/generated/<RTCName>" -f "build/generated/<RTCName>/RTC.xml" -i "build/generated/<RTCName>/idl/Controller.idl"
-```
-
-[詳細な原文（英語）](../en/generation.md)
 ## Windows のシェルと WSL2 の JDK
 
 Windows では生成コマンドを PowerShell から実行する。Git Bash を使う場合は、Linux パスを渡すコマンドの前に `MSYS_NO_PATHCONV=1` を付ける。
 
 WSL2 の既定の Java が 8 の場合は、対象のディストリビューションで `ls /usr/lib/jvm` を実行し、インストール済みの JDK 11 以降を選ぶ。例えば `export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64` を設定し、`"$JAVA_HOME/bin/java" -version` を確認してから、同じシェルで `bash cuirtcbuilder.sh` を実行する。
+
+準備スクリプトは OpenRTP のコミット、Maven の固定版、JAR の SHA-256 を `MANIFEST.txt` に記録する。一致するライブラリは再取得しない。WSL2 の `cuirtcbuilder.sh` は `JAVA_HOME` が未指定で既定 Java が古いとき、`/usr/lib/jvm` の JDK 11 以降から選ぶ。

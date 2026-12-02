@@ -232,7 +232,7 @@ Do not commit temporary session files or secrets unless the user explicitly requ
 
 Before presenting the design, open the exact URL the user will receive in RTSystemDesigner. Verify that every component renders with its intended name and placement and that connections are drawn between the intended ports. If rendering cannot be checked, state which checks were completed and which aspects of the display remain unverified. Present the link and apply phases 5–7 again for any revised design.
 
-After matching API readback, one screenshot is sufficient when it shows the full layout, module names and connections. Use another check only for details the screenshot does not show, or report those details as unverified.
+Use `python scripts/validate_session_v2.py <session.json>` before registration and use the same command with `--api-base <collection-URL>` or `--readback <downloaded.json>` after registration. For a simple design with matching readback, the browser check is optional unless visual verification was requested or a display problem is suspected. Prefer DOM or accessibility checks, using Fit View when needed. Capture only when requested or needed to diagnose a specific display issue. Report unverified rendering details.
 
 Show a Markdown table with one row per instantiated component. Use the same table when presenting a revised design or a design loaded from RTSystemDesigner. Read the rows from the actual design's `components` array and verify the implementation status from the design or its provenance.
 
@@ -255,11 +255,7 @@ Otherwise construct:
 https://nobu19800.github.io/RTSystemDesigner/?session=<SESSION_ID>&lang=en
 ```
 
-At this point, stop.
-
-Do not download module repositories.
-Do not implement generated RTCs, assets or transport/serializer plugins.
-Do not build the final system.
+At this point, wait for approval before downloading module repositories, implementing, or building unless the user has already explicitly waived design review as described in AGENTS.md.
 
 Ask the user to review and edit:
 
@@ -269,7 +265,7 @@ Ask the user to review and edit:
 - Configuration settings
 - Implementation instructions
 
-Wait for explicit design completion.
+Wait for design approval unless the user already explicitly waived design review as described in AGENTS.md.
 
 The expected transition phrase is a message such as:
 
@@ -335,4 +331,4 @@ The design phase is complete only when all of the following are true:
 - when a session server was used, API readback matched the validated JSON,
 - the design was checked for correct rendering, or the completed checks and unverified display items were reported,
 - the user received the RTSystemDesigner link or the local JSON file,
-- the agent is waiting for explicit design completion.
+- the agent is waiting for approval or the user has already explicitly waived design review.

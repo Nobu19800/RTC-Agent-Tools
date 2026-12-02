@@ -15,6 +15,12 @@
 - [公開版 Designer](https://nobu19800.github.io/RTSystemDesigner/?lang=ja)
 - [ローカル連携手順](../../local-designer.md)
 
+公開サーバーへ登録する例。登録前に設計 JSON を検証する。
+
+```bash
+curl -X POST -H "Content-Type: application/json" --data-binary "@work/session-proposal.json" "https://rt-session-server.rtsystem-designer-web.workers.dev/api/sessions"
+```
+
 ローカル連携の依頼時は、登録・編集・取得を同じ稼働中のサーバーで行う。
 
 ## 検索と鮮度確認のコマンド
@@ -27,3 +33,5 @@ python hakoniwa_search.py catalog/hakoniwa_catalog.json HakoDroneCmdMove --json
 ```
 
 保存済み ETag が手元のカタログに対応する場合は条件付きで取得する。HTTP 304 の場合は手元のファイルを使う。通信や検証に失敗した場合は鮮度未確認と記録し、既存ファイルがあれば使う。
+
+公開セッション ID は短い識別名に UUID の先頭12桁以上を付ける。新規登録が HTTP 409 で拒否されたら、新しい接尾辞で JSON の ID を付け直し、再検証してから新規登録する。元のセッションは保持する。

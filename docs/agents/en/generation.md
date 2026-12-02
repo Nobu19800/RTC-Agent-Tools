@@ -123,9 +123,12 @@ RTC-Agent-Tools distributes no Builder JARs. Both launchers run `CuiRtcBuilderSe
 On Windows, install OpenRTP using the OpenRTM-aist MSI. Run the following from the RTC-Agent-Tools root in PowerShell. For service generation, check that `RTM_ROOT` points to the OpenRTM-aist installation. For a custom plugin directory, set `OPENRTP_PLUGIN_DIR`.
 
 ```powershell
-git clone https://github.com/OpenRTM/OpenRTP-aist.git ../OpenRTP-aist
-python scripts/prepare_cuirtcbuilder.py ../OpenRTP-aist ../cuirtcbuilder-lib
-$env:CUIRTCBUILDER_LIB_DIR = (Resolve-Path ../cuirtcbuilder-lib).Path
+$deps = Join-Path $env:USERPROFILE 'rtc-agent-deps'
+if (!(Test-Path "$deps/OpenRTP-aist/.git")) {
+    git clone --depth 1 https://github.com/OpenRTM/OpenRTP-aist.git "$deps/OpenRTP-aist"
+}
+python scripts/prepare_cuirtcbuilder.py "$deps/OpenRTP-aist" "$deps/cuirtcbuilder-lib"
+$env:CUIRTCBUILDER_LIB_DIR = "$deps/cuirtcbuilder-lib"
 ```
 
 For a Windows C++ RTC with service interfaces, the generated CMake rules run `omniidl` in an ASCII-only temporary directory and return its outputs to the original build directory. If the system temporary directory contains non-ASCII characters, set `RTC_AGENT_TOOLS_IDL_TEMP_DIR` to an existing writable ASCII-only path. For an older generated project, apply the rule before configuring CMake.
@@ -141,9 +144,13 @@ On Ubuntu and WSL2, use the Linux `openrtp2` package. The launcher detects `/usr
 ```bash
 export JAVA_HOME=/path/to/jdk-21
 export RTM_ROOT=/usr  # Replace with the target OpenRTM development prefix.
-git clone https://github.com/OpenRTM/OpenRTP-aist.git ../OpenRTP-aist
-python3 scripts/prepare_cuirtcbuilder.py ../OpenRTP-aist ../cuirtcbuilder-lib
-export CUIRTCBUILDER_LIB_DIR="$(realpath ../cuirtcbuilder-lib)"
+deps="$HOME/rtc-agent-deps"
+mkdir -p "$deps"
+if [[ ! -d "$deps/OpenRTP-aist/.git" ]]; then
+    git clone --depth 1 https://github.com/OpenRTM/OpenRTP-aist.git "$deps/OpenRTP-aist"
+fi
+python3 scripts/prepare_cuirtcbuilder.py "$deps/OpenRTP-aist" "$deps/cuirtcbuilder-lib"
+export CUIRTCBUILDER_LIB_DIR="$deps/cuirtcbuilder-lib"
 bash cuirtcbuilder.sh -d build/generated/MyRTC -f path/to/RTC.xml
 bash cuirtcbuilder.sh -d build/generated/MyServiceRTC -f path/to/ServiceRTC.xml -i path/to/Echo.idl
 cmake -S build/generated/MyServiceRTC -B build/generated/MyServiceRTC/build -DCMAKE_BUILD_TYPE=Release
@@ -172,3 +179,5 @@ The following C++, Python, and Lua implementation rules apply only to newly gene
 Run generation commands in Windows PowerShell. In Git Bash, prefix commands that pass Linux paths with `MSYS_NO_PATHCONV=1` to disable MSYS argument conversion for that command.
 
 If the default Java is 8, run `ls /usr/lib/jvm` inside the target WSL distribution and select an installed JDK 11 or later. For example, set `export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64`, verify with `"$JAVA_HOME/bin/java" -version`, and run `bash cuirtcbuilder.sh` from the same shell.
+
+The preparation script records the OpenRTP commit, pinned Maven versions, and JAR SHA-256 hashes in `MANIFEST.txt`. A matching cache is reused without downloads. If `JAVA_HOME` is unset and the default Java is older than 11, `cuirtcbuilder.sh` selects an installed JDK under `/usr/lib/jvm`.
