@@ -183,3 +183,28 @@ Run generation commands in Windows PowerShell. In Git Bash, prefix commands that
 If the default Java is 8, run `ls /usr/lib/jvm` inside the target WSL distribution and select an installed JDK 11 or later. For example, set `export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64`, verify with `"$JAVA_HOME/bin/java" -version`, and run `bash cuirtcbuilder.sh` from the same shell.
 
 The preparation script records the OpenRTP commit, pinned Maven versions, and JAR SHA-256 hashes in `MANIFEST.txt`. A matching cache is reused without downloads. If `JAVA_HOME` is unset and the default Java is older than 11, `cuirtcbuilder.sh` selects an installed JDK under `/usr/lib/jvm`.
+
+<a id="windows-java-rtc-generation"></a>
+
+## Generate and build Windows-native Java RTCs
+
+Author the v2 JSON directly for Java RTCs and set both `data.language` and `data.rtcBuilder.basic.Language` to `Java`. Validate it with `python scripts/validate_session_v2.py <design.json>`. Use the approved design to prepare a Java profile JSON and RTC.xml. This is the Java workflow for projects outside the supported language sets of `make_session.py` and `generate_session_rtcs.py`.
+
+Use separate JDKs. The CuiRtcBuilder bridge requires JDK 11 or later. Compile and run the RTC with a JDK compatible with the installed OpenRTM Java and its CORBA runtime. The tested setup used JDK 26 for Builder and JDK 8 to compile and run the RTC. Set `$builderJdk`, `$runtimeJdk`, `$rtcDir`, `$rtcXml` and `$openRtmClassPath` for the target. Use the Builder dependency setup in this guide. Join the installed OpenRTM Java JAR and required dependencies with semicolons in the classpath. Implement the approved behavior in the generated skeleton before compiling.
+
+```powershell
+$env:JAVA_HOME = $builderJdk
+python scripts/run_cuirtcbuilder.py -d $rtcDir -f $rtcXml
+if ($LASTEXITCODE -ne 0) { throw 'CuiRtcBuilder failed.' }
+
+$javac = Join-Path $runtimeJdk 'bin\javac.exe'
+$java = Join-Path $runtimeJdk 'bin\java.exe'
+& $javac -version
+& $java -version
+$classes = New-Item -ItemType Directory -Force (Join-Path $rtcDir 'classes')
+$sources = @(Get-ChildItem -LiteralPath (Join-Path $rtcDir 'src') -Filter '*.java' -Recurse | ForEach-Object FullName)
+& $javac -encoding UTF-8 -cp $openRtmClassPath -d $classes.FullName @sources
+if ($LASTEXITCODE -ne 0) { throw 'Java RTC build failed.' }
+```
+
+Use the same runtime JDK's absolute `java.exe` path for deployment, with the compiled classes and OpenRTM Java dependencies in the classpath. [Windows Java deployment](runtime.md#windows-java-rtc-deployment)

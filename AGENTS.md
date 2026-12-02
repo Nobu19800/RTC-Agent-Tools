@@ -14,6 +14,7 @@ Choose **one entry for the approved execution platform**. The shortest paths cov
 | --- | --- | --- |
 | Windows native | [Windows shortest guide](docs/agents/windows-rtc-shortest.md) · `preflight_environment.py --windows-rtc-system` | `make_session.py --platform windows`, `generate_session_rtcs.py`, `generate_runtime_batches.py --platform windows` for local RTCs |
 | Windows native with Lua RTCs | [RTM-Lua installation](docs/agents/install-runtime.md#rtm-lua-installation) and [Windows Lua deployment](docs/agents/runtime.md#windows-lua-rtc-deployment) after design approval · `preflight_environment.py --windows-rtc-system --rtm-lua-dir <path>` | Assemble Lua designs with `make_session.py --platform windows`. Implement Lua by hand from the [examples](examples/lua-rtc-checks). Generate Windows batches with fixed Lua ports and checked C++/Lua connector fallback. |
+| Windows native with Java RTCs | [Java generation](docs/agents/generation.md#windows-java-rtc-generation) and [Java deployment](docs/agents/runtime.md#windows-java-rtc-deployment) | Author and validate v2 JSON, generate with CuiRtcBuilder on JDK 11+, then compile and run OpenRTM Java RTCs with the verified target JDK (JDK 8 in the tested setup). |
 | WSL2, NameService hosted on Windows | [WSL2 shortest guide](docs/agents/wsl2-rtc-shortest.md) · `preflight_environment.py --wsl2-rtc-system` | WSL2 `make_session.py`, `generate_session_rtcs.py`, and the WSL2 batch generator |
 | WSL2 with Lua RTCs | [WSL2 Lua deployment](docs/agents/runtime.md#wsl2-lua-rtc-deployment) · [RTM-Lua installation](docs/agents/install-runtime.md#rtm-lua-installation) after approval | `make_session.py --platform wsl2` for design. Implement Lua RTCs manually, then verify fixed endpoints, mixed connectors and shared NameService reachability. |
 | Native Linux, Docker or multiple hosts | [Installation and deployment](docs/agents/runtime.md#phase-13-generate-rtc-lifecycle-batch-files) | Use platform-specific installation and runtime commands. Linux supports `generate_session_rtcs.py` with Builder. These targets use configuration-specific lifecycle commands. |
@@ -41,6 +42,8 @@ Choose **one entry for the approved execution platform**. The shortest paths cov
 4. **Preserve scope.** Run static analysis and unit tests only on explicit request. For approved design changes, update affected artifacts consistently and preserve unrelated edits and implemented skeletons.
 
 ## Safety and integrity
+
+- For an isolated Windows NameService, stop the RTCs first and verify unregistration. Stop the NameService only if this deployment started it and the recorded process identity and listener agree. See [dedicated NameService](docs/agents/runtime.md#windows-dedicated-nameservice).
 
 - Public registration sends design data externally. Never put secrets in session JSON or commits. Do not overwrite a session on ID conflict. For a replacement proposal, verify and present the new link and report any superseded session ID; leave its deletion to a separate authorized action.
 - Preserve existing components. Before any change other than a bug fix, show the effect and obtain explicit approval, including for wrapper/UI/behavior/interface changes.

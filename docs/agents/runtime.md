@@ -1,5 +1,8 @@
 # RTC lifecycle batch generation and operation
 
+<a id="windows-java-rtc-deployment"></a>
+<a id="windows-dedicated-nameservice"></a>
+
 <a id="windows-lua-rtc-deployment"></a>
 <a id="wsl2-lua-rtc-deployment"></a>
 <a id="wsl2-corba-nameservice-check"></a>

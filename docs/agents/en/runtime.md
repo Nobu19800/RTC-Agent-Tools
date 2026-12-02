@@ -81,6 +81,8 @@ Shared settings and native batch subroutines may be added in the same directory 
 
 ### Windows-native RTC deployment
 
+[Use the Windows Java deployment procedure for systems with Java RTCs.](#windows-java-rtc-deployment)
+
 [Use the Windows Lua deployment procedure for systems with Lua RTCs.](#windows-lua-rtc-deployment)
 
 [Use the Windows-native shortest procedure for supported configurations.](windows-rtc-shortest.md)
@@ -91,6 +93,26 @@ For an explicit Windows target, run the RTC processes as Windows executables or 
 - For C++ builds, verify MSVC and the Windows SDK in a Visual Studio Developer PowerShell. Use `Get-Command cl, cmake` and `cmake --version`.
 - Locate `omniNames.exe` (`Get-Command omniNames.exe` or the installed OpenRTM directory) and confirm the owner of any existing listener with `Get-NetTCPConnection -LocalPort 2809 -State Listen` when using the default port. Verify CORBA reachability with `rtls /localhost:2809/` if the approved endpoint is local, or substitute the approved endpoint. Check `Get-Command rtls, rtcat, rtcon, rtact, rtdeact, rtexit` and the selected interpreter's CORBA bindings.
 - Prepare system-specific native batch files using the lifecycle steps in this phase. The WSL2 generators and environment probe apply to WSL2 deployments. `generate_runtime_batches.py --legacy` is tied to a historical configuration. The catalog Windows launch definitions provide executable and argument information for the native scripts.
+
+<a id="windows-java-rtc-deployment"></a>
+
+### Deploy Java RTCs on Windows native
+
+Use the runtime JDK's `java.exe`, classpath, and entry class from [Java RTC generation and build](generation.md#windows-java-rtc-generation). Match the working directory to `rtc.conf` and use the approved host and NameService. If rtshell queries return `CORBA.MARSHAL` for Java RTCs, verify the connections and activation as follows.
+
+1. Resolve the named RTC binding. Before saving its IOR, confirm the recorded PID, UTC start time, executable, and ownership of the IIOP listener advertised by the IOR. Treat a CORBA query error separately from binding absence.
+2. Use a Java client with the same JDK and OpenRTM Java libraries. Resolve the saved IOR with `ORB.string_to_object` and `RTC.RTObjectHelper.narrow`. Confirm the live port directions, IDL types, and transport. For the approved edge, use `PortService.connect`. A standard same-type CORBA DataPort connection can use `corba_cdr`, `push`, and `flush` when specified by the design. Check `RTC_OK` and verify the same connector on both peers. Reuse equivalent connectors.
+3. Activate receivers first with `ExecutionContext.activate_component`. Check the return code and poll for `ACTIVE_STATE` with a deadline. Confirm the actual received data after checking the connectors.
+
+If an absolute `config_file` path with Japanese characters causes `CORBA.DATA_CONVERSION`, set a path **relative to the RTC process working directory**, such as `example.AddOffset0.config_file: ../../windows-java-offset/runtime-config/offset/component.conf`. Verify the resolved file and the loaded settings. Apply this in the local deployment configuration.
+
+<a id="windows-dedicated-nameservice"></a>
+
+#### Use a dedicated Windows NameService
+
+If `localhost:2809` is unavailable, identify the existing listener and check CORBA reachability. For an isolated test, use an unused loopback port and a dedicated naming database. Set the listen and published endpoints to the same address. For example, use `omniNames -start 28129 -always -datadir <dedicated-directory> -ORBendPoint giop:tcp:127.0.0.1:28129 -ORBendPointPublish giop:tcp:127.0.0.1:28129`. Set `corba.nameservers`, client lookups, and any batch generator `--nameserver` to `127.0.0.1:28129` in the deployment copy. Query the root naming context over CORBA before launching RTCs.
+
+Stop the RTCs and confirm unregistration first. Stop the dedicated NameService only if this deployment started it and its recorded PID, UTC start time, executable, and owned loopback listener match. Verify that the listener closes. Preserve shared services and listeners owned by any other process.
 
 <a id="windows-lua-rtc-deployment"></a>
 

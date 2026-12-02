@@ -124,3 +124,28 @@ Windows では生成コマンドを PowerShell から実行する。Git Bash を
 WSL2 の既定の Java が 8 の場合は、対象のディストリビューションで `ls /usr/lib/jvm` を実行し、インストール済みの JDK 11 以降を選ぶ。例えば `export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64` を設定し、`"$JAVA_HOME/bin/java" -version` を確認してから、同じシェルで `bash cuirtcbuilder.sh` を実行する。
 
 準備スクリプトは OpenRTP のコミット、Maven の固定版、JAR の SHA-256 を `MANIFEST.txt` に記録する。一致するライブラリは再取得しない。WSL2 の `cuirtcbuilder.sh` は `JAVA_HOME` が未指定で既定 Java が古いとき、`/usr/lib/jvm` の JDK 11 以降から選ぶ。
+
+<a id="windows-java-rtc-generation"></a>
+
+## Windows ネイティブの Java RTC を生成・ビルドする
+
+Java RTC を含むシステムでは v2 JSON を作成し、モジュールの `data.language` と `data.rtcBuilder.basic.Language` を `Java` にそろえる。`python scripts/validate_session_v2.py <設計JSON>` で検証し、承認済みの設計から Java 指定のプロファイル JSON と RTC.xml を作成する。Java では `make_session.py` と `generate_session_rtcs.py` の代わりにこの手順を使う。
+
+Builder と RTC で JDK を分ける。CuiRtcBuilder のブリッジは JDK 11 以上を使う。Java RTC のコンパイルと起動は、対象の OpenRTM Java が使う CORBA に対応する JDK を使う。検証時は Builder に JDK 26、RTC のビルド・実行に JDK 8 を使った。以下の `$builderJdk`、`$runtimeJdk`、`$rtcDir`、`$rtcXml` と `$openRtmClassPath` は実環境に合わせる。Builder 依存はこのガイドの導入手順で準備する。クラスパスには導入済み OpenRTM Java の JAR と必要な依存 JAR をセミコロンで連結する。ひな形は承認済みの要件に沿って実装してからコンパイルする。
+
+```powershell
+$env:JAVA_HOME = $builderJdk
+python scripts/run_cuirtcbuilder.py -d $rtcDir -f $rtcXml
+if ($LASTEXITCODE -ne 0) { throw 'CuiRtcBuilder failed.' }
+
+$javac = Join-Path $runtimeJdk 'bin\javac.exe'
+$java = Join-Path $runtimeJdk 'bin\java.exe'
+& $javac -version
+& $java -version
+$classes = New-Item -ItemType Directory -Force (Join-Path $rtcDir 'classes')
+$sources = @(Get-ChildItem -LiteralPath (Join-Path $rtcDir 'src') -Filter '*.java' -Recurse | ForEach-Object FullName)
+& $javac -encoding UTF-8 -cp $openRtmClassPath -d $classes.FullName @sources
+if ($LASTEXITCODE -ne 0) { throw 'Java RTC build failed.' }
+```
+
+実行も同じ JDK の `java.exe` を絶対パスで指定し、コンパイル済みクラスと OpenRTM Java の依存をクラスパスに入れる。[Windows Java 配備手順](runtime.md#windows-java-rtc-deployment)
