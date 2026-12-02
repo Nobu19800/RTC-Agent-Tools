@@ -23,6 +23,7 @@ dpkg -l 'openrtm2*'
 
 公式配布の ROS2Transport を使う場合は、先に対応する ROS 2 を用意し、公式手順に示される `-l all --ros2` を使う。必要な配布パッケージと、選んだ ROS 2 との互換性を確認する。
 
+<a id="c-openrtm-aist-in-wsl2"></a>
 WSL2 で **C++ 版を実行に使う場合**は、公式 APT ソースの設定後に `apt-cache policy openrtm2` を実行する。候補が `2.1.0-0` の場合は上流ソースをビルドし、その C++ 実行ファイルとライブラリを使う。これより新しい APT 版があれば APT 版を使う。ソースビルド時は使用したリビジョンとインストール先を記録する。[OpenRTM-aist ソース](https://github.com/OpenRTM/OpenRTM-aist)
 
 ## ROS 2 / Ubuntu・WSL2
@@ -80,3 +81,30 @@ ros2 doctor --report
 ## 箱庭 / Ubuntu・WSL2
 
 確定設計に箱庭アセットが含まれる場合は、配備先の Ubuntu または WSL2 内の Ubuntu で作業する。Business Pack の `AGENTS.md` を起点に対象 Recipe の手順を特定し、Workspace と Foundation を構築する。依存バージョン、セットアップコマンド、ビューアの要件、事前確認は選んだ Recipe とコンポーネントの手順に従う。導入後は確定設計が必要とする実行ファイル、Python バインディング、PDU 定義とビューアの構成を確認する。[Hakoniwa Business Pack の AGENTS.md](https://github.com/hakoniwalab/hakoniwa-business-pack/blob/main/AGENTS.md)
+
+<a id="git-installation"></a>
+## Git
+
+RTC-Agent-Tools やコンポーネントのリポジトリを取得する前に、`git clone` を実行するシェルで `git --version` を実行する。成功すれば既存の Git を使う。失敗した場合はその環境に Git を導入する。
+
+| 環境 | 導入方法 |
+| --- | --- |
+| Windows（PowerShell） | `winget install --id Git.Git --exact --source winget` を実行する。WinGet がなければ [Git for Windows](https://git-scm.com/install/win) からホストのアーキテクチャに合うインストーラーを使う。PATH の変更を反映するため新しい PowerShell を開く。 |
+| Ubuntu | Ubuntu のパッケージリポジトリで `sudo apt update`、`sudo apt install git` を実行する。[Git for Linux](https://git-scm.com/install/linux.html) |
+| WSL2（Ubuntu） | 取得を行う Ubuntu ディストリビューションを開き、そのシェルで `sudo apt update`、`sudo apt install git` を実行する。そのディストリビューションの Linux 版 `git` を確認して使う。 |
+
+取得前に対象シェルで `git --version` を再確認する。RTC-Agent-Tools を初めて取得する場合、この確認はこのガイドの手元のコピーがない状態で行う。
+
+<a id="openrtm-lua-rtm-lua"></a>
+## OpenRTM Lua（RTM-Lua）
+
+互換性のある Lua 5.1 と LuaRocks があれば再利用する。RTC を実行するインタープリターを選び、同じ Lua バージョンとアーキテクチャ向けに rock を導入する。
+
+- **Windows：** [公式の Windows 手順](https://nobu19800.github.io/RTM-Lua/docs/Windows.html) に従う。Lua for Windows を導入し、システム全体に入れる場合は管理者権限の端末で `luarocks install openrtm 0.4-12` を実行する。上流のソース導入では RTM-Lua を展開し、管理者権限の端末で `install.bat` を実行する。選んだ Lua と LuaRocks を解決できるシェルを使う。
+- **Ubuntu／WSL2：** 対象の Ubuntu 内で `sudo apt-get install lua5.1 luarocks`、続いて `sudo luarocks --lua-version=5.1 install openrtm` を実行する。OiL が省かれて RTM-Lua の読み込みに失敗する場合は、上流の代替手順 `sudo luarocks --lua-version=5.1 install oil` を実行して再確認する。[公式の Ubuntu 手順](https://nobu19800.github.io/RTM-Lua/docs/Ubuntu.html)
+- **Windows と WSL2 で CORBA エンドポイントを明示する場合：** 導入済みの `openrtm/Manager.lua` を確認する。`local uriport = uriobj.getPort()` が残っていれば、ファイルをバックアップしてから `local uriport = tonumber(uriobj:getPort())` に置き換える。コロンでレシーバーを渡し、OiL が要求する数値のポートにする。修正後、明示したエンドポイントで RTC の生成と登録を確認する。
+- **WSL2 の RTM-Lua 0.5-3 の UUID：** `openrtm` と同じ Lua 5.1 の rock ツリーで `uuid` を `0.2-1` に固定する。ユーザーツリー `$HOME/.local/rtm-lua` の場合は `luarocks --lua-version=5.1 --tree="$HOME/.local/rtm-lua" install uuid 0.2-1` を実行し、`luarocks --lua-version=5.1 --tree="$HOME/.local/rtm-lua" list uuid` で選択された版を確認する。UUID 1.0.0-1 はこの RTM-Lua が行わない乱数生成器の設定を必要とする。OpenRTM のソース rock を展開できない場合は、公式のチェックアウトで `luarocks --lua-version=5.1 --tree="$HOME/.local/rtm-lua" make spec/openrtm-0.5-3.rockspec` を実行する。
+
+対象シェルで、選んだ実行ファイル名を使って `lua -v`（または `lua5.1 -v`）と `lua5.1 -e 'assert(require("openrtm"))'` を確認する。他の OpenRTM 実装と接続する場合は、選んだ RTM-Lua の配布物が `corba_cdr` など必要な標準 DataPort トランスポートに対応していることを確認する。共有名前サービスと公開エンドポイントは [実行手順](runtime.md) の規則に従う。RTM-Lua が独自シリアライザの設定に対応しているとは仮定しない。Lua の例ではポート型が一致する RTC を優先し、変換が必要なら対応する実行環境で変換を記録する。[上流のトランスポート別配布物](https://nobu19800.github.io/RTM-Lua/docs/#ダウンロード)
+
+RTM-Lua と相互接続する際、互換に見える接続を rtshell が拒否した場合は実ポートのプロファイルを確認する。型・方向・トランスポートの一致を確認できれば、範囲を限定した `PortService.connect` で承認済みの接続を確立できる。戻り値を確認し、受信側の実際の値を検証する。コンソールのサンプルでは受信側を送信側より先に活性化する。ログをリダイレクトする場合、最後の受信サンプルを確認するときはバッファリングしない出力にする。[Windows と WSL2 の例](../../lua-rtc-checks.md#windows-と-wsl2-での-rtc-間通信)

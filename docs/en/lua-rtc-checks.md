@@ -41,7 +41,7 @@ The tests cover lower and upper saturation, including boundary and in-range valu
 
 ## Live RTC communication on Windows and WSL2
 
-The agent runs the following steps. See [AGENTS.md](../../AGENTS.md#openrtm-lua-rtm-lua) for the CORBA endpoint fix and the WSL2 UUID pin.
+The agent runs the following steps. See [AGENTS.md](../agents/en/install-runtime.md#openrtm-lua-rtm-lua) for the CORBA endpoint fix and the WSL2 UUID pin.
 
 1. On Windows, extract the official RTM-Lua 0.5.0 x64, Lua 5.1, `corba_cdr` distribution. From its `examples` directory, set `LUA_PATH=..\lua\?.lua;.\?.lua;` and `LUA_CPATH=..\clibs\?.dll;`. Place both limiter source files there and launch each RTC with `..\bin\lua.exe <RTC>.lua -f <RTC>.conf`. Add `-e 'io.stdout:setvbuf("no")'` before the script name when capturing unbuffered logs.
 2. In WSL2, install RTM-Lua 0.5-3 in a Lua 5.1 user rock tree. This run used the official checkout's rockspec after the published source rock failed to unpack. Pin UUID to `0.2-1` and add the tree and limiter source directory to the Lua search path. From the upstream `examples` directory, launch each RTC with `lua5.1 <script path> -f <RTC>.conf`.

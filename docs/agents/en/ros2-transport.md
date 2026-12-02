@@ -6,6 +6,8 @@ After approval run `python3 scripts/ros2_system.py transport <session> --rtc-id 
 
 Verify matching `ROS_DOMAIN_ID`, discovery settings, names, direction and real message flow. Use `ros2 node list`, `ros2 node info` and `ros2 topic echo` as applicable. Report actual value transfer separately from discovery. [Runnable round-trip example](../../../examples/ros2-transport/README.md)
 
+Verify the connector on the actual RTC port before activation. A standard sample may create its RTC after Manager startup preconnect has already run. In that case, load the transport and serializer through runtime configuration and create the missing single-port connector after registration. Confirm delivery with a ROS 2 subscriber and the receiving application. Graph discovery alone can omit an endpoint that is delivering data.
+
 ## Commands and formats from the original guide
 
 ```bash

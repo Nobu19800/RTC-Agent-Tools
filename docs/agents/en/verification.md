@@ -45,3 +45,4 @@ These criteria apply only to work the user has requested beyond design/preparati
 - For a settings-only change, verify the changed settings, their consumers, and affected connections and outcomes. Reuse prior evidence only where the configuration, dependencies, and environment that produced it still apply. Record checks reused and behavior that remains unverified.
 - HTTP responses, process registration, and transport checks do not verify GUI rendering. Perform GUI checks only within the scope explicitly requested by the user.
 
+- Run the approved modules as separate components wherever the design specifies them. For an RTC, verify its instance and live ports through the intended NameService. A test harness that calls a component's callbacks or writes PDUs directly may verify an individual layer. Record that scope and separately verify the approved runtime before reporting it operational.

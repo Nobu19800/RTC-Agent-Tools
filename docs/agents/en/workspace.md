@@ -4,6 +4,16 @@ Part of the mandatory repository instructions linked from [AGENTS.md](../../../A
 Read when the user confirms design completion or an approved design must be retrieved/revised. Continue with [generation.md](generation.md) and [implementation.md](implementation.md) as applicable. Batch preparation is specified in [runtime.md](runtime.md).
 All command examples and workspace paths are relative to the repository root unless explicitly stated otherwise.
 
+<a id="designer-first-mode"></a>
+## Designer-first mode
+
+When the user wants to design the system from scratch in RTSystemDesigner, let the user author the design on the Designer canvas. Use this mode when the user explicitly chooses it or asks to load a design they authored in Designer. Skip the agent-generated proposal and its upload.
+
+- For a fresh canvas, the user builds the design with the Designer's module and connection tools, then exports the version 2 JSON using **JSON出力** and provides the file or its path.
+- For a design already backed by a session, the user saves it in Designer and provides its URL or session ID. Retrieve it from the matching session server. Use [the local session client](../../local-designer.md) for local integration and [the services guide](services.md) for the configured public service.
+- A request to load a design authorizes read-only review. Check the version 2 structure, module kinds, ports, connections, and applicable transport mappings. Summarize the loaded composition and identify missing settings. Preserve the supplied design and report material changes for user review before applying them.
+- Once the user confirms design completion, use the confirmed export or retrieve the latest saved session. Continue from Phase 8 below.
+
 ## Phase 8: On "design complete", load the final design
 
 For a local test, retrieve the session with [the local session client](../../local-designer.md) from the same running server that created it.

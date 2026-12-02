@@ -22,7 +22,7 @@ Name the project, add your working folder as its source folder, and create it. O
 
 > Clone https://github.com/Nobu19800/RTC-Agent-Tools.git into this working folder.
 
-Check that the agent cloned the repository directly under the working folder. If Git is missing, install it for the shell that will do the cloning. [Git installation instructions](../../AGENTS.md#git-installation)
+Check that the agent cloned the repository directly under the working folder. If Git is missing, install it for the shell that will do the cloning. [Git installation instructions](../agents/en/install-runtime.md#git-installation)
 
 <a href="../images/quickstart/codex-message-1.png"><img src="../images/quickstart/codex-message-1.png" alt="Codex confirms that cloning completed" width="600"></a>
 

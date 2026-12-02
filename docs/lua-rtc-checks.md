@@ -45,7 +45,7 @@ LuaUnit では上下限を超えた場合と、境界を含む範囲内の値を
 
 > ConsoleIn、TimedLongLimiter、ConsoleOut を起動して接続し、範囲外の値が −100〜100 に制限されることを確認して。
 
-エージェントが次の手順を実行します。両環境の互換性対策は [AGENTS.md](../AGENTS.md#openrtm-lua-rtm-lua) を参照してください。
+エージェントが次の手順を実行します。両環境の互換性対策は [AGENTS.md](agents/ja/install-runtime.md#openrtm-lua-rtm-lua) を参照してください。
 
 1. **Windows** では公式の RTM-Lua 0.5.0 x64・Lua 5.1・`corba_cdr` 対応版を展開します。配布版の `examples` から、`LUA_PATH=..\lua\?.lua;.\?.lua;` と `LUA_CPATH=..\clibs\?.dll;` を設定し、3 本をそれぞれ `..\bin\lua.exe <RTC>.lua -f <RTC>.conf` で起動します。Limiter のソース 2 本をその作業フォルダに置きます。ログへリダイレクトする場合は `-e 'io.stdout:setvbuf("no")'` をスクリプト名の前に追加できます。
 2. **WSL2** では RTM-Lua 0.5-3 を Lua 5.1 用のユーザーツリーに入れます。今回の配布 Rock は展開できなかったため、公式ソースの rockspec を使用しました。UUID を `0.2-1` に固定し、そのツリーと Limiter のソースディレクトリを Lua の検索パスに加えます。上流の `examples` を作業ディレクトリとし、`lua5.1 <スクリプトのパス> -f <RTC>.conf` でそれぞれ起動します。

@@ -6,7 +6,7 @@ Identify the intended host and architecture. On Ubuntu or inside WSL2 check `/et
 
 - **Windows** — Select the newest compatible MSI from the [official installer directory](https://packages.openrtm.org/pub/Windows/OpenRTM-aist/). Reuse compatible Visual Studio with C++ desktop development, Python, and CMake. Install missing prerequisites and confirm the architecture, tools, SDK, and Python imports used by deployment.
 - **Ubuntu and WSL2** — Use the [official Linux procedure](https://openrtm.org/ja/doc/installation/install_2_1/install_linux_2_1/install_2_1/). Download and inspect `openrtm2_install_ubuntu.sh` from the upstream repository, then run it with Bash on the intended host. For supported ROS2Transport packages, prepare the compatible ROS 2 installation first and use the documented `-l all --ros2` option.
-- **C++ on WSL2** — After setting up APT, check `apt-cache policy openrtm2`. Build and use the upstream C++ runtime when the candidate is `2.1.0-0`. Use the APT package when a newer candidate is offered.
+- <a id="c-openrtm-aist-in-wsl2"></a>**C++ on WSL2** — After setting up APT, check `apt-cache policy openrtm2`. Build and use the upstream C++ runtime when the candidate is `2.1.0-0`. Use the APT package when a newer candidate is offered.
 
 ## ROS 2 on Ubuntu and WSL2
 
@@ -15,6 +15,33 @@ Use Humble for Ubuntu 22.04 Jammy, Jazzy for 24.04 Noble, and Lyrical for 26.04 
 ## Hakoniwa on Ubuntu and WSL2
 
 Start with the [Business Pack AGENTS.md](https://github.com/hakoniwalab/hakoniwa-business-pack/blob/main/AGENTS.md). Prepare the selected Recipe's Workspace and Foundation, including its native bindings, PDU configuration, viewer dependencies and preflight checks.
+
+<a id="git-installation"></a>
+## Git
+
+Before cloning RTC-Agent-Tools or component repositories, run `git --version` in the shell that will run `git clone`. If it succeeds, reuse the installed Git. Otherwise, install Git in that environment:
+
+| Environment | Installation |
+| --- | --- |
+| Windows (PowerShell) | Run `winget install --id Git.Git --exact --source winget`. If WinGet is unavailable, use the standalone installer for the host architecture from [Git for Windows](https://git-scm.com/install/win). Open a new PowerShell session to pick up PATH changes. |
+| Ubuntu | Run `sudo apt update`, then `sudo apt install git` using the Ubuntu package repositories. [Git for Linux](https://git-scm.com/install/linux.html) |
+| WSL2 (Ubuntu) | Open the Ubuntu distribution that will perform the clone, then run `sudo apt update` and `sudo apt install git` inside its shell. Check and use the Linux `git` in that distribution. |
+
+Run `git --version` again in the target shell before cloning. For the first clone of RTC-Agent-Tools, this check takes place before the local copy of this guide is available.
+
+<a id="openrtm-lua-rtm-lua"></a>
+## OpenRTM Lua (RTM-Lua)
+
+Reuse a compatible Lua 5.1 and LuaRocks installation when available. Choose the interpreter that will run the RTC and install rocks for that same Lua version and architecture.
+
+- **Windows:** Follow the [official Windows instructions](https://nobu19800.github.io/RTM-Lua/docs/Windows.html). Install Lua for Windows, then run `luarocks install openrtm 0.4-12` from an elevated terminal for a system-wide installation. The upstream source-install alternative is to extract RTM-Lua and run its `install.bat` from an elevated terminal. Use a shell that can resolve the selected Lua and LuaRocks.
+- **Ubuntu / WSL2:** Inside the target Ubuntu environment, run `sudo apt-get install lua5.1 luarocks`, then `sudo luarocks --lua-version=5.1 install openrtm`. If loading RTM-Lua fails because OiL was omitted, follow the upstream fallback `sudo luarocks --lua-version=5.1 install oil` and recheck the load. [Official Ubuntu instructions](https://nobu19800.github.io/RTM-Lua/docs/Ubuntu.html)
+- **Explicit CORBA endpoint on Windows and WSL2:** Inspect the installed `openrtm/Manager.lua`. If it still contains `local uriport = uriobj.getPort()`, back up that file and replace the line with `local uriport = tonumber(uriobj:getPort())`. The colon supplies the receiver, and OiL requires a numeric port. Verify RTC creation and registration with the explicit endpoint after applying the fix.
+- **UUID on WSL2 with RTM-Lua 0.5-3:** Pin `uuid` to `0.2-1` in the same Lua 5.1 rock tree as `openrtm`. For a user tree at `$HOME/.local/rtm-lua`, run `luarocks --lua-version=5.1 --tree="$HOME/.local/rtm-lua" install uuid 0.2-1` and verify the selected version with `luarocks --lua-version=5.1 --tree="$HOME/.local/rtm-lua" list uuid`. UUID 1.0.0-1 requires RNG configuration that this RTM-Lua version does not perform. If the OpenRTM source rock fails to unpack, use the official checkout and build its rockspec with `luarocks --lua-version=5.1 --tree="$HOME/.local/rtm-lua" make spec/openrtm-0.5-3.rockspec`.
+
+In the target shell verify `lua -v` (or `lua5.1 -v`) and `lua5.1 -e 'assert(require("openrtm"))'` using the selected executable name. If connecting to other OpenRTM implementations, check that the chosen RTM-Lua distribution supports the required standard DataPort transport, such as `corba_cdr`. Apply the shared NameService and advertised endpoint rules in [Runtime](runtime.md). Do not assume that RTM-Lua exposes custom serializer configuration. Prefer an RTC with matching port types for Lua examples, or document the conversion on a runtime that supports it. [Upstream transport variants](https://nobu19800.github.io/RTM-Lua/docs/#ダウンロード)
+
+For RTM-Lua interoperation, inspect the live port profiles if rtshell rejects a connection that appears compatible. When the profiles confirm matching types, directions, and transport, a scoped `PortService.connect` call can establish the approved connection. Check its return code and verify the receiver's actual values. With console samples, activate the receivers before the sender. If logs are redirected, use unbuffered output when checking for the final received sample. See the [Windows and WSL2 example](../../lua-rtc-checks.md#windows-と-wsl2-での-rtc-間通信).
 
 ## Commands and formats from the original guide
 

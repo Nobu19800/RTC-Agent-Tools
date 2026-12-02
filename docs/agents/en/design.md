@@ -33,7 +33,7 @@ Use this list only as a search and design aid.
 
 ---
 
-## Phase 2: Refresh/check and search all three catalogs
+## Phase 2: Refresh/check and search the relevant catalogs
 
 Check the RTC catalog once per task with the conditional refresh in [Services](services.md).
 Also search `catalog/openrtm_samples_catalog.json` with `rtc_search.py`. Prefer its entry when an installed OpenRTM sample matches the selected name and implementation language.
@@ -41,6 +41,8 @@ Also search `catalog/openrtm_samples_catalog.json` with `rtc_search.py`. Prefer 
 Also check `catalog/hakoniwa_catalog.json` against its source XML using `python scripts/build_hakoniwa_catalog.py --check`. If the source is available and changed, regenerate it and repeat the check. If the source is unavailable, retain the recorded source/hash, report freshness as unverified and continue provisional design from the saved catalog; do not claim a fresh source verification or invent a remote catalog URL.
 
 For each required capability, search all three catalogs with focused terms using `rtc_search.py`, `hakoniwa_search.py`, and `python scripts/ros2_system.py search`. If a focused asset search returns nothing, inspect `--all` before concluding that the small asset catalog has no suitable candidate. Search results inform one shared composition; do not create separate RTC and Hakoniwa systems by default.
+
+When the user names the module technology (for example RTC only, or a ROS 2 system), search, refresh and check only the catalogs for that technology and record which catalogs were skipped and why. If the request leaves the technology open, search all three.
 
 Use multiple focused searches when useful. For example:
 
@@ -219,6 +221,8 @@ Do not commit temporary session files or secrets unless the user explicitly requ
 ## Phase 7: Show the design link and stop implementation
 
 Before presenting the design, open the exact URL the user will receive in RTSystemDesigner. Verify that every component renders with its intended name and placement and that connections are drawn between the intended ports. If rendering cannot be checked, state which checks were completed and which aspects of the display remain unverified. Present the link and apply phases 5–7 again for any revised design.
+
+Prefer a text check of the rendered page (for example the accessibility tree or page text) for component names, ports and connections. Take a screenshot only when the text check cannot confirm placement or connection drawing.
 
 Show a Markdown table with one row per instantiated component. Use the same table when presenting a revised design or a design loaded from RTSystemDesigner. Read the rows from the actual design's `components` array and verify the implementation status from the design or its provenance.
 

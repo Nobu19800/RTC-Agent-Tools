@@ -25,4 +25,4 @@ python rtc_search.py catalog/openrtm_samples_catalog.json "ConsoleIn Python" --j
 
 3. `executable`、`workingDirectory`、`arguments` の記号参照を対象ホストの設定で解決する。記号の定義は [インストール済み起動設定](../../../profiles/openrtm-samples/README.md#インストール済みサンプルの起動) に従う。必要な `rtc.conf`、名前サービスや実行コンテキストの設定を確定設計から補う。必要な配布物がなければ、その環境での起動は保留して不足を報告する。
 4. `launch: null` の項目は、インストール済み起動設定が未登録である。Lua や旧サンプルは対象の上流手順と配備環境を確認する。
-5. [実行手順](runtime.md) に従い、登録、接続、活性化、実データ、停止を確認する。C++ 版を WSL2 で用意する場合の APT・ソースビルドの選択は [AGENTS.md](../../../AGENTS.md#c-openrtm-aist-in-wsl2) に従う。
+5. [実行手順](runtime.md) に従い、登録、接続、活性化、実データ、停止を確認する。C++ 版を WSL2 で用意する場合の APT・ソースビルドの選択は [AGENTS.md](install-runtime.md#c-openrtm-aist-in-wsl2) に従う。

@@ -148,3 +148,16 @@ The command lines for `rtcon`, `rtact`, `rtdeact`, and `rtexit` must appear in t
 - Provide usage instructions, prerequisites, timeout settings, log locations, and the sequence `start_rtcs.bat` -> `connect_ports.bat` -> `activate_rtcs.bat` -> `deactivate_rtcs.bat` -> `stop_rtcs.bat` in `build/system/scripts/README-runtime.txt`.
 - Inspect the generated batch files and helpers against the final design. Generating these files does not itself authorize executing the system or operating hardware. Run lifecycle checks when system execution is within the user's requested scope, and distinguish file generation, build verification, RTC lifecycle verification, and application/hardware behavior verification in the report.
 - If an RTC is still a skeleton, state that lifecycle success does not demonstrate its intended processing behavior. Report unexecuted checks and unresolved runtime prerequisites explicitly.
+
+<a id="stop-rtcs-with-a-monitoring-manager"></a>
+## Stop RTCs with a monitoring manager
+
+A Python OpenRTM manager that only monitors or controls RTCs in other processes has no locally managed RTCs. With the default automatic shutdown enabled, its ORB can close after about 20 seconds while a direct PDU monitor continues running. A later CORBA call can then fail with `BAD_INV_ORDER (ORBHasShutdown)`.
+
+Set `manager.shutdown_auto: NO` in the monitoring manager's dedicated configuration, or pass `-o manager.shutdown_auto:NO` when starting that manager. On a stop request, keep the monitoring ORB and RTC processes available while performing these steps:
+
+1. Deactivate the target RTCs in the appropriate order and confirm `INACTIVE_STATE` through their execution contexts.
+2. Disconnect the system's connectors and confirm that their profiles are removed.
+3. Shut down the monitoring manager with `manager.shutdown()` so that its ORB closes after the CORBA operations. Then stop the remaining system-owned processes and verify their exit and the closure of their listeners.
+
+When verifying this configuration, keep the monitor running beyond the configured automatic-shutdown interval before requesting a stop. Confirm deactivation and connector removal from their results and report any cleanup failure separately from process exit.

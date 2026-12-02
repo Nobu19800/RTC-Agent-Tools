@@ -12,3 +12,7 @@
 <a id="required-behavior-of-each-batch-file"></a>
 <a id="bounded-waits-partial-failure-and-recovery"></a>
 <a id="batch-file-quality-and-verification"></a>
+
+<a id="stop-rtcs-with-a-monitoring-manager"></a>
+
+[監視用マネージャがある構成の停止](ja/runtime.md#stop-rtcs-with-a-monitoring-manager) · [Stop RTCs with a monitoring manager](en/runtime.md#stop-rtcs-with-a-monitoring-manager)

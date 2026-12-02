@@ -10,4 +10,6 @@ Run static analysis or unit tests for a new module only when the user explicitly
 
 Report commands, scope, findings, passed/failed counts and the actual coverage report. Use a threshold only if requested. Explain unavailable reports or missing dependencies.
 
+Run the requested checks independently so that static-analysis findings do not prevent unit tests or coverage from running. Use fresh coverage data and report the exact files and line or branch counts measured. When tests use doubles for middleware or measure only a logic or codec module, report build, analysis, unit tests, and live integration as separate results. Keep findings visible when the request is to measure the current implementation. See the worked examples for [Python](../../drone-adapter-checks.md), [C++](../../drone-adapter-cpp-checks.md), and [Lua](../../lua-rtc-checks.md).
+
 [Detailed original guide (Japanese)](../ja/module-checks.md)

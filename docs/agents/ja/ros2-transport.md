@@ -23,6 +23,8 @@ python3 scripts/ros2_system.py transport final-session.json \
 
 RTC は通常の起動コマンドの `-f` に `rtc-ros2.conf` を渡し、通常どおり活性化します。ROS 2 側は同じ設計を `python3 scripts/ros2_system.py run final-session.json` で起動します。RTC と ROS 2 間は Manager の preconnect で接続され、RTC 同士の接続は既存のライフサイクル手順を使用します。両プロセスの ROS ドメイン、探索範囲と QoS が一致するよう設定してください。
 
+活性化の前に、実際の RTC ポートでコネクタを確認する。標準サンプルは、Manager 起動時の事前接続（preconnect）が実行された後に RTC を生成することがある。その場合はトランスポートとシリアライザを実行時の設定でロードし、登録後に不足している単一ポートのコネクタを作成する。配信は ROS 2 のサブスクライバーと受信側アプリケーションで確認する。グラフの探索だけでは、データを配信中のエンドポイントが表示されないことがある。
+
 生成した設定を使う RTC Manager は、その RTC を生成するプロセスである必要があります。同じ Manager に複数 RTC をロードする構成では、各 RTC の preconnect を同じ設定にまとめます。
 
 OpenRTM 2.1.0 の C++ 版では、`--module` に `ROS2Transport.so` を指定すると、同じディレクトリの `FastRTPSTransport.so` もプリロードされます。C++ のインターフェース名は `fast-rtps`、DDS ドメインは `fast-rtps.domain.id` です。Fast DDS の XML プロファイルを使う場合は、そちらのドメインも一致させます。Jazzy のライブラリに合わせた再ビルドと検証方法は [C++ 往復テスト](../../../examples/ros2-transport/README.md#c-rtc-で検証) を参照してください。
