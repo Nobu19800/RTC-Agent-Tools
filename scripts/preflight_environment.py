@@ -97,6 +97,7 @@ def main():
     detail.add_argument('--summary','--brief',action='store_true',help='Show compact output (default for WSL2 RTC systems)')
     detail.add_argument('--detail',action='store_true',help='Include full WSL2 inventory')
     a=p.parse_args(); checks=[]
+    full_inventory = None
     def check(name,operation):
         try: checks.append(dict(name=name,passed=True,detail=operation()))
         except Exception as e: checks.append(dict(name=name,passed=False,detail=str(e)))
@@ -105,6 +106,7 @@ def main():
         current = checks[-1]
         if current["passed"]:
             current["passed"] = current["detail"]["reachabilityVerified"]
+            full_inventory = current["detail"]
             if not a.detail:
                 current["detail"] = current["detail"]["summary"]
     if a.wsl_openrtm:
@@ -168,7 +170,12 @@ def main():
     report=dict(interpreter=sys.executable,python=platform.python_version(),abi=sys.implementation.cache_tag,
                 passed=bool(checks) and all(c['passed'] for c in checks),checks=checks)
     raw=json.dumps(report,indent=2)+'\n'
-    if a.output: a.output.write_text(raw)
+    if a.output:
+        a.output.parent.mkdir(parents=True, exist_ok=True)
+        if full_inventory is not None:
+            report["checks"][0]["detail"] = full_inventory
+        a.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print(f"Inventory: {a.output}", file=sys.stderr)
     print(raw); return 0 if report['passed'] else 1
 
 if __name__=='__main__': raise SystemExit(main())

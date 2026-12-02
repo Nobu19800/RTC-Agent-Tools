@@ -31,10 +31,10 @@ https://rt-session-server.rtsystem-designer-web.workers.dev/api/sessions/<SESSIO
 Example:
 
 ```bash
-curl -L \
-  "https://rt-session-server.rtsystem-designer-web.workers.dev/api/sessions/<SESSION_ID>" \
-  -o work/final-session.json
+python scripts/validate_session_v2.py --fetch <SESSION_ID> --api-base https://rt-session-server.rtsystem-designer-web.workers.dev/api/sessions --output work/final-session.json
 ```
+
+Omit the ID to use `work/current_session_id.txt`. Add `--compare work/registered-proposal.json` if no approved edits are expected. Use the API that registered the design.
 
 4. Parse and validate `work/final-session.json`.
 5. Treat the final saved session or confirmed export as authoritative. Preserve its component and edge identities, and base implementation on the validated design.

@@ -1,4 +1,6 @@
-"""Probe only the selected NameService binding, without dereferencing RTC IORs."""
+"""Inspect or operate on RTCs in the generated system's NameService context."""
+import json
+import os
 from pathlib import Path
 import struct
 import sys
@@ -65,6 +67,8 @@ def main():
                 print("NameService reachable.")
             return 0
         mode, *values = entries if entries[0].startswith("--") else ["--lookup", *entries]
+        if mode in ("--status", "--set-config"):
+            return manage_rtcs(root, mode, values)
         context, instance, *checks = values
 
         def path(instance_name):
@@ -187,6 +191,57 @@ def main():
         return 2
     finally:
         orb.destroy()
+
+
+def manage_rtcs(root, mode, values):
+    design = json.loads(Path(os.environ["RTC_FINAL_SESSION"]).read_bytes())
+    context = os.environ["RTC_CONTEXT"].rsplit(".", 1)
+    components = {node["id"]: node["data"]["instanceName"] for node in design["components"]}
+    if mode == "--set-config" and (len(values) != 3 or values[0] not in components):
+        print("Usage: set_config.bat <component ID> <parameter name> <value>", file=sys.stderr)
+        print("Component IDs: " + ", ".join(components), file=sys.stderr)
+        return 2
+    identifiers = components if mode == "--status" else [values[0]]
+    failed = False
+    for identifier in identifiers:
+        instance = components[identifier]
+        path = [CosNaming.NameComponent(*context), CosNaming.NameComponent(instance, "rtc")]
+        try:
+            rtc = root.resolve(path)._narrow(RTC.RTObject)
+            if rtc is None:
+                raise ValueError("binding is not an RTC")
+            if mode == "--set-config":
+                set_active_config(rtc, values[1], values[2])
+                print(f"{identifier} ({instance}): updated {values[1]}")
+            else:
+                states = [str(ec.get_component_state(rtc)).removesuffix("_STATE")
+                          for ec in rtc.get_owned_contexts() + rtc.get_participating_contexts()]
+                connections = {profile.connector_id for port in rtc.get_ports()
+                               for profile in port.get_connector_profiles()}
+                print(f"{identifier} ({instance}): {', '.join(states) or 'No execution context'}, "
+                      f"connections: {len(connections)}")
+        except CosNaming.NamingContext.NotFound:
+            print(f"{identifier} ({instance}): not registered, connections: 0")
+            failed |= mode == "--set-config"
+        except (CORBA.SystemException, ValueError, SDOPackage.InvalidParameter,
+                SDOPackage.NotAvailable, SDOPackage.InternalError) as error:
+            print(f"{identifier} ({instance}): {error}", file=sys.stderr)
+            failed = True
+    return 2 if failed else 0
+
+
+def set_active_config(rtc, name, value):
+    config = rtc.get_configuration()
+    active = config.get_active_configuration_set()
+    if not any(item.name == name for item in active.configuration_data):
+        raise ValueError(f"{name} is not in the active configuration set {active.id}")
+    update = SDOPackage.ConfigurationSet(active.id, active.description,
+                                        [SDOPackage.NameValue(name, corba_any.to_any(value))])
+    if not config.set_configuration_set_values(update) or not config.activate_configuration_set(active.id):
+        raise ValueError(f"Could not update or activate configuration set {active.id}")
+    actual = {item.name: str(item.value.value()) for item in config.get_active_configuration_set().configuration_data}
+    if actual.get(name) != value:
+        raise ValueError("Configuration readback differs from the requested value")
 
 
 def log_timing(options, instance, phase, started):

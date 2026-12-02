@@ -34,10 +34,10 @@ https://rt-session-server.rtsystem-designer-web.workers.dev/api/sessions/<SESSIO
 ```
 
 ```bash
-curl -L \
-  "https://rt-session-server.rtsystem-designer-web.workers.dev/api/sessions/<SESSION_ID>" \
-  -o work/final-session.json
+python scripts/validate_session_v2.py --fetch <SESSION_ID> --api-base https://rt-session-server.rtsystem-designer-web.workers.dev/api/sessions --output work/final-session.json
 ```
+
+ID を省略すると `work/current_session_id.txt` を使う。登録後に承認済みの編集がない場合は `--compare work/registered-proposal.json` で照合する。登録時と同じ API を使う。
 
 ```text
 build/

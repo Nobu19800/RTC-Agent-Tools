@@ -385,23 +385,53 @@ def render(args):
     if activation_requests:
         summary += f", activation accepted without state readback: {activation_requests}"
     stages["activate_rtcs"].append("echo " + summary)
+    stages["run_rtcs"] = [
+        command
+        for stage in ("start_rtcs", "connect_ports", "activate_rtcs")
+        for command in [f"set RTC_STAGE={stage}", *stages[stage]]
+    ]
     for name, commands in stages.items():
         files[f"{name}.bat"] = "\n".join([
-            "@echo off", 'if /i "%~1"=="--plan" (type "%~f0" & exit /b 0)',
+            "@echo off",
             "setlocal DisableDelayedExpansion", 'pushd "%~dp0" || exit /b 1',
+            'if /i "%~1"=="--plan" goto plan',
             'call "%~dp0settings.bat"',
+            'set "RTC_STARTED=%TIME%"', 'set "RTC_STAGE=preflight"',
             f'{check} check_design || goto failed', f'{check} wait_ns || goto failed',
-            *commands, 'del "%RTC_QUERY%" 2>nul', "popd", "exit /b 0", ":failed",
+            *([f'set RTC_STAGE={name}'] if name != 'run_rtcs' else []),
+            *commands, 'set "RTC_ENDED=%TIME%"',
+            *[f'for /f "tokens=1-4 delims=:., " %%a in ("%RTC_{key}: =0%") do '
+              f'set /a "RTC_{key}_CS=(((1%%a-100)*60+1%%b-100)*60+1%%c-100)*100+1%%d-100"'
+              for key in ("STARTED", "ENDED")],
+            'set /a "RTC_DURATION=(RTC_ENDED_CS-RTC_STARTED_CS+8640000) %% 8640000"',
+            'set /a "RTC_SECONDS=RTC_DURATION/100,RTC_FRACTION=100+RTC_DURATION %% 100"',
+            f'echo {name}: %RTC_SECONDS%.%RTC_FRACTION:~-2%s, logs: "%~dp0logs"',
+            'del "%RTC_QUERY%" 2>nul', "popd", "exit /b 0", ":failed",
             'if exist "%RTC_QUERY%" type "%RTC_QUERY%"',
-            f"echo {name} failed. 1>&2", "popd", "exit /b 1", "",
+            f"echo {name} failed at %RTC_STAGE%. See logs/. 1>&2", "popd", "exit /b 1",
+            ":plan", "if not exist logs mkdir logs",
+            f'copy /y "%~f0" "logs\\{name}.plan.txt" >nul || (popd & exit /b 1)',
+            f'echo Plan saved to "%~dp0logs\\{name}.plan.txt"', "popd", "exit /b 0", "",
+        ])
+    for name, mode, arguments in (("status_rtcs", "--status", ""), ("set_config", "--set-config", " %*")):
+        files[f"{name}.bat"] = "\n".join([
+            "@echo off", "setlocal DisableDelayedExpansion",
+            'call "%~dp0settings.bat"',
+            f'{check} check_design || exit /b 1',
+            'del "%RTC_QUERY%" 2>nul',
+            f'python "%~dp0check_naming.py" "%RTC_NS_ROOT:~1%" {mode}{arguments}',
+            "exit /b %errorlevel%", "",
         ])
     files["README-runtime.txt"] = "\n".join([
         "WSL2 RTC lifecycle batches", f"Distribution: {distro}", f"Naming context: {context}",
         f"Shared NameService: Windows {windows_ns}; WSL2 {wsl_ns}",
         "From PowerShell in this directory, run the following as authorized:",
+        r"  .\run_rtcs.bat (start, connect, activate)",
         r"  .\start_rtcs.bat", r"  .\connect_ports.bat", r"  .\activate_rtcs.bat",
         r"  .\deactivate_rtcs.bat", r"  .\stop_rtcs.bat",
-        "Use --plan with any batch to inspect it. Logs are in logs/.",
+        r"  .\status_rtcs.bat",
+        r"  .\set_config.bat <component-ID> <parameter> <value>",
+        "Use --plan to save the batch plan in logs/. Logs are in logs/.",
         "Per-RTC registration and process wait timings: logs/stop-timing.tsv.",
         "The Windows shared NameService must already be available; rtshell, Python and WSL2 are required.",
         "ConsoleIn with a configured FIFO stop mode: run stop_rtcs.bat directly while input is blocked.",
@@ -415,4 +445,4 @@ def render(args):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content.replace("\n", "\r\n").encode("utf-8") if name.endswith(".bat")
                          else content.encode("utf-8"))
-    print(f"Generated five WSL2 lifecycle batches in {output}")
+    print(f"Generated five WSL2 lifecycle batches and run_rtcs.bat in {output}")

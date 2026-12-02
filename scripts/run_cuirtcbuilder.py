@@ -1,5 +1,7 @@
 """Launch the CuiRtcBuilder source bridge with external OpenRTP libraries."""
 import argparse
+import hashlib
+import shutil
 import os
 import re
 import subprocess
@@ -29,6 +31,7 @@ def main():
     parser.add_argument('-d', required=True, help='Output directory')
     parser.add_argument('-f', required=True, help='RTC.xml path')
     parser.add_argument('-i', nargs='+', default=[], help='IDL file path(s); include directories also accepted')
+    parser.add_argument('--fingerprint', action='store_true', help='Print a digest of the resolved Builder inputs')
     args = parser.parse_args()
     java = require_supported_java(parser)
     root = Path(__file__).resolve().parents[1]
@@ -75,6 +78,22 @@ def main():
     if not lib_dir or not Path(lib_dir).is_dir():
         parser.error('Set CUIRTCBUILDER_LIB_DIR to an external directory containing '
                      'the OpenRTP runtime dependency JARs')
+    if args.fingerprint:
+        digest = hashlib.sha256()
+        java_path = Path(shutil.which(java) or java).resolve()
+        inputs = [Path(__file__), java_path, java_path.parent.parent / 'release',
+                  root / 'cuirtcbuilder.sh', root / 'scripts/configure_generated_idl.py',
+                  root / 'tool/cuirtcbuilder/CuiRtcBuilderServiceBridge.java', Path(args.f)]
+        for directory in (Path(lib_dir), plugins):
+            inputs.extend(sorted(directory.glob('*.jar')))
+        for directory in search_paths:
+            inputs.extend(sorted(Path(directory).rglob('*.idl')))
+        for path in inputs:
+            if path.is_file():
+                digest.update(path.name.encode("utf-8") + b"\0")
+                digest.update(hashlib.sha256(path.read_bytes()).digest())
+        print(digest.hexdigest())
+        return 0
     classpath = os.pathsep.join([str(Path(lib_dir).resolve() / '*'), str(plugins.resolve() / '*')])
     profile = ET.parse(args.f).getroot()
     if (profile.findall('.//{http://www.openrtp.org/namespaces/rtc}ServiceInterface')

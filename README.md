@@ -6,6 +6,8 @@ The documentation is available on GitHub Pages in [English](https://nobu19800.gi
 
 RTC-Agent-Tools helps you design, build, and run robot systems with a coding agent such as Codex. Describe the system you want, review the proposal in RTSystemDesigner and edit its modules or connections as needed, then ask the agent to build and start the approved design. [Public RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/?lang=en)
 
+Design approval is the default. To proceed in one request, explicitly say “Skip design review and continue through startup.” Hardware operation and GUI control still require separate authorization.
+
 ## What you can do
 
 RTC-Agent-Tools provides catalog metadata for finding and designing with existing RTCs, ROS 2 nodes, and Hakoniwa assets. Obtain the listed components' source code and executables from their respective upstream repositories or distribution packages. [Catalog sources and distribution](docs/en/catalog-profiles.md#sources-and-distribution)

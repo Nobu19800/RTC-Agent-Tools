@@ -145,24 +145,55 @@ def difference(left, right, path="$"):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("session", type=Path)
+    parser.add_argument("session", type=Path, nargs="?")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--readback", type=Path)
     group.add_argument("--api-base", help="Session API collection URL, ending in /api/sessions")
     group.add_argument("--register", metavar="API_BASE", help="Register then verify API readback")
+    parser.add_argument("--fetch", nargs="?", const="", metavar="ID", help="Fetch the approved design")
+    parser.add_argument("--output", type=Path, help="Save the validated fetched design")
+    parser.add_argument("--compare", type=Path, help="Compare a fetched design with a local registered proposal")
+    parser.add_argument("--session-id-file", type=Path, default=Path("work/current_session_id.txt"))
     parser.add_argument("--lang", choices=("ja", "en"), help="Language of a returned Designer URL")
     parser.add_argument("--unique-id", type=Path, metavar="COPY", help="Register a new suffixed ID using this saved copy")
     args = parser.parse_args()
     if args.unique_id and not args.register:
         parser.error("--unique-id requires --register")
+    if args.fetch is not None:
+        if not args.api_base or not args.output or args.session:
+            parser.error("--fetch requires --api-base and --output instead of a positional session")
+    elif not args.session or args.output or args.compare:
+        parser.error("provide a session; --output and --compare are only for --fetch")
     registered = None
     proposal = args.session
     try:
+        if args.fetch is not None:
+            identifier = args.fetch or args.session_id_file.read_text(encoding="utf-8").strip()
+            require(bool(identifier), "$.id", "expected a session ID")
+            if args.compare and args.compare.resolve() == args.output.resolve():
+                raise ValueError("Use a separate output path from the registered proposal")
+            saved = request_json(args.api_base.rstrip("/") + "/" + quote(identifier, safe=""))
+            validate(saved)
+            require(saved["id"] == identifier, "$.id", "API returned a different session")
+            if args.compare:
+                expected = json.loads(args.compare.read_text(encoding="utf-8-sig"))
+                validate(expected)
+                mismatch = difference(design_payload(expected), design_payload(saved))
+                if mismatch:
+                    raise ValueError(mismatch)
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            with args.output.open("x", encoding="utf-8") as stream:
+                json.dump(saved, stream, ensure_ascii=False, indent=2)
+                stream.write("\n")
+            result = " and compared" if args.compare else ""
+            print(f"Fetched and validated{result}: {args.output}")
+            return
         session = json.loads(args.session.read_text(encoding="utf-8-sig"))
         validate(session)
         if args.unique_id:
             session["id"] += "-" + uuid4().hex[:12]
             proposal = args.unique_id
+            proposal.parent.mkdir(parents=True, exist_ok=True)
             with proposal.open("x", encoding="utf-8") as stream:
                 json.dump(session, stream, ensure_ascii=False, indent=2)
                 stream.write("\n")
@@ -170,6 +201,8 @@ def main():
             registered = request_json(args.register, proposal.resolve())
             require(isinstance(registered, dict) and registered.get("sessionId") == session["id"],
                     "$.sessionId", "registration returned a different or missing ID")
+            args.session_id_file.parent.mkdir(parents=True, exist_ok=True)
+            args.session_id_file.write_text(session["id"] + "\n", encoding="utf-8")
         if args.readback or args.api_base or args.register:
             if args.readback:
                 readback = json.loads(args.readback.read_text(encoding="utf-8-sig"))

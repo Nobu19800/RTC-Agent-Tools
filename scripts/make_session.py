@@ -9,27 +9,32 @@ from validate_session_v2 import validate
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def assemble(spec, samples):
+def assemble(spec, samples, default_language="Python"):
     session = {key: spec[key] for key in ("id", "name", "description")}
     session.update(version=2, components=[], edges=[])
     for index, module in enumerate(spec["modules"]):
         identifier = module["id"]
+        language = module.get("language", default_language)
+        if language not in ("Python", "C++"):
+            raise ValueError(f"{identifier}: language must be Python or C++")
         if ("sample" in module) == ("new" in module):
             raise ValueError(f"{identifier}: choose exactly one of sample or new")
         if "sample" in module:
             sample = module["sample"]
             candidates = [entry for entry in samples if entry.get("componentName") == sample
-                          and str(entry.get("language", "")).lower() == "python"]
+                          and str(entry.get("language", "")).lower() == language.lower()]
             if len(candidates) != 1:
-                raise ValueError(f"{identifier}: expected one Python sample for {sample}")
+                raise ValueError(f"{identifier}: expected one {language} sample for {sample}")
             entry = candidates[0]
             if entry.get("servicePorts"):
                 raise ValueError(f"{identifier}: service ports require the detailed workflow")
             launch = entry.get("launch") or {}
-            if launch.get("kind") != "installed" or not launch.get("deployment"):
+            deployment = (launch.get("platforms", {}).get("linux") if language == "C++"
+                          else launch.get("deployment"))
+            if launch.get("kind") != "installed" or not deployment:
                 raise ValueError(f"{identifier}: no installed sample deployment")
             data = {key: entry[key] for key in ("repositoryUrl", "source", "rtcXmlUrl") if key in entry}
-            data.update(name=sample, implementationStatus="existing", deployment=dict(launch["deployment"]))
+            data.update(name=sample, implementationStatus="existing", deployment=dict(deployment))
             data["ports"] = [{
                 "id": port["name"], "name": port["name"], "portType": "data",
                 "direction": {"DataInPort": "in", "DataOutPort": "out"}[port["portType"]],
@@ -44,7 +49,7 @@ def assemble(spec, samples):
                 raise ValueError(f"{identifier}: set new RTC deployment executable and arguments")
             if any(port.get("portType") != "data" for port in data["ports"]):
                 raise ValueError(f"{identifier}: only DataPorts are supported")
-        data.update(moduleKind="rtc", language="Python", state="INACTIVE",
+        data.update(moduleKind="rtc", language=language, state="INACTIVE",
                     instanceName=module.get("instanceName", data["name"] + "0"))
         data["deployment"]["host"] = spec["host"]
         data.setdefault("rtcConf", {"corbaNameServers": "${WSL_NAMESERVICE}", "managerShutdownAuto": "YES"})
@@ -77,11 +82,12 @@ def main():
     parser.add_argument("spec", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--catalog", type=Path, default=ROOT / "catalog/openrtm_samples_catalog.json")
+    parser.add_argument("--language", choices=("Python", "C++"), default="Python")
     args = parser.parse_args()
     try:
         spec = json.loads(args.spec.read_text(encoding="utf-8-sig"))
         catalog = json.loads(args.catalog.read_text(encoding="utf-8-sig"))
-        session = assemble(spec, catalog["rtcs"])
+        session = assemble(spec, catalog["rtcs"], args.language)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open("x", encoding="utf-8") as stream:
             json.dump(session, stream, ensure_ascii=False, indent=2)
