@@ -47,6 +47,28 @@ case $action in
             exec 8</dev/null
         fi
         rtc_conf=$PWD/config/$id.conf
+        if [[ -n $base_config || ${#preloads[@]} -gt 0 ]]; then
+            if [[ -n $base_config && $base_config != /* ]]; then
+                base_config=$workdir/$base_config
+            fi
+            merged=$state_root/$id.conf
+            {
+                if [[ -n $base_config ]]; then
+                    cat -- "$base_config"
+                    printf '\n'
+                fi
+                cat -- "$rtc_conf"
+                if (( ${#preloads[@]} > 0 )); then
+                    existing=
+                    if [[ -n $base_config ]]; then
+                        existing=$(sed -nE 's/^[[:space:]]*manager\.modules\.preload[[:space:]]*[:=][[:space:]]*(.*)$/\1/p' "$base_config" | tail -n 1)
+                    fi
+                    modules=$(IFS=,; printf '%s' "${preloads[*]}")
+                    printf 'manager.modules.preload: %s%s\n' "${existing:+$existing,}" "$modules"
+                fi
+            } > "$merged"
+            rtc_conf=$merged
+        fi
         log=$PWD/logs/$id.log
         options=(-f "$rtc_conf")
         if [[ -n $component_config_key ]]; then
@@ -68,7 +90,7 @@ case $action in
         [[ $stdin_mode == fifo && -p $input ]]
         printf '%s\n' "${3:?input required}" > "$input"
         ;;
-    wait-exit)
+    wait-exit|terminate-after-unregister)
         for ((attempt=0; attempt<20; attempt++)); do
             if ! owned; then
                 rm -f -- "$state" "$input"
@@ -76,6 +98,17 @@ case $action in
             fi
             sleep 0.5
         done
+        if [[ $action == terminate-after-unregister ]] && owned &&
+            [[ $(readlink -f "/proc/$pid/exe") == "$(readlink -f "$(command -v "${command[0]}")")" ]]; then
+            kill -TERM "$pid"
+            for ((attempt=0; attempt<20; attempt++)); do
+                if ! owned; then
+                    rm -f -- "$state" "$input"
+                    exit 0
+                fi
+                sleep 0.5
+            done
+        fi
         echo "RTC $id is still running (PID $pid)." >&2
         exit 1
         ;;

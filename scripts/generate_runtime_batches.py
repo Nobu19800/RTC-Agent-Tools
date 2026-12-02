@@ -142,6 +142,8 @@ if __name__ == '__main__':
         parser.add_argument("--wsl-ip", required=True, help="Windows-reachable RTC publication IP")
         parser.add_argument("--bind", action="append", default=[], metavar="NAME=WSL_VALUE")
         parser.add_argument("--fifo-input", action="append", default=[], metavar="COMPONENT_ID")
+        parser.add_argument("--env", action="append", default=[], metavar="COMPONENT:NAME=VALUE")
+        parser.add_argument("--preload", action="append", default=[], metavar="COMPONENT:MODULE")
         args = parser.parse_args()
         from scripts.wsl_runtime_batches import render
         try:

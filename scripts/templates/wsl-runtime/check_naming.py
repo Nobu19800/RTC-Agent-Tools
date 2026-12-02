@@ -1,9 +1,13 @@
 """Probe only the selected NameService binding, without dereferencing RTC IORs."""
+from pathlib import Path
 import sys
+import time
 
 import CosNaming
 from omniORB import CORBA
+from omniORB import any as corba_any
 import RTC
+import SDOPackage
 
 
 def main():
@@ -30,6 +34,14 @@ def main():
                      for entry in (context, instance_name)]
             return root.resolve(names)
 
+        if mode == "--wait-absent":
+            for _ in range(20):
+                try:
+                    resolve(instance)
+                except CosNaming.NamingContext.NotFound:
+                    return 0
+                time.sleep(0.5)
+            return 2
         try:
             reference = resolve(instance)
         except CosNaming.NamingContext.NotFound:
@@ -51,8 +63,13 @@ def main():
                         print(port)
                         return 0
             return 2
-        if mode == "--connected":
-            source_port, target_instance, target_port, data_type = checks
+        if mode in ("--connected", "--connect"):
+            source_port, target_instance, target_port, source_type, target_type, *settings = checks
+            properties = dict(line.split("\t", 1) for line in Path(settings[0]).read_text(
+                encoding="utf-8").splitlines()) if settings else {}
+            if properties:
+                properties = {"dataport.interface_type": "corba_cdr", "dataport.dataflow_type": "push",
+                              "dataport.subscription_type": "flush", **properties}
             try:
                 peer = resolve(target_instance)._narrow(RTC.RTObject)
             except CosNaming.NamingContext.NotFound:
@@ -65,17 +82,37 @@ def main():
             source, target = find_port(rtc, source_port), find_port(peer, target_port)
             if source is None or target is None:
                 return 2
-            for port, role in ((source, "DataOutPort"), (target, "DataInPort")):
+            serializer = properties.get("dataport.marshaling_type", "cdr")
+            for port, role, data_type in ((source, "DataOutPort", source_type), (target, "DataInPort", target_type)):
                 props = {prop.name: prop.value.value() for prop in port.get_port_profile().properties}
                 if props.get("port.port_type") != role or props.get("dataport.data_type") not in (
                     data_type, f"IDL:{data_type.replace('::', '/')}:1.0",
                 ):
                     print(f"Live port differs from design: {port.get_port_profile().name}", file=sys.stderr)
                     return 2
-            return 0 if any(
-                len(conn.ports) == 2 and any(port._is_equivalent(target) for port in conn.ports)
-                for conn in source.get_connector_profiles()
-            ) else 1
+                advertised = str(props.get("dataport.marshaling_types", "")).replace(" ", "").split(",")
+                if serializer != "cdr" and serializer not in advertised:
+                    print(f"{role} does not advertise serializer {serializer}", file=sys.stderr)
+                    return 2
+            for conn in source.get_connector_profiles():
+                if len(conn.ports) != 2 or not any(port._is_equivalent(target) for port in conn.ports):
+                    continue
+                actual = {prop.name: str(prop.value.value()) for prop in conn.properties}
+                if all(actual.get(key) == value for key, value in properties.items()):
+                    return 0
+                print("Existing connector has different properties", file=sys.stderr)
+                return 2
+            if mode == "--connected":
+                return 1
+            profile = RTC.ConnectorProfile(
+                Path(settings[0]).stem.removesuffix(".connector"), "", [source, target],
+                [SDOPackage.NameValue(key, corba_any.to_any(value)) for key, value in properties.items()],
+            )
+            result, _ = source.connect(profile)
+            if result != RTC.RTC_OK:
+                print(f"PortService.connect returned {result}", file=sys.stderr)
+                return 2
+            return 0
         return 2
     except CORBA.SystemException as error:
         print(error, file=sys.stderr)

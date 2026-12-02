@@ -3,8 +3,10 @@ import argparse
 import hashlib
 import importlib
 import json
+import os
 from pathlib import Path
 import platform
+import shutil
 import subprocess
 import sys
 import zipfile
@@ -14,10 +16,30 @@ def main():
     p.add_argument('--java',type=Path); p.add_argument('--builder-lib',type=Path)
     p.add_argument('--teleop',action='store_true',help='Check imports in this selected Foundation interpreter')
     p.add_argument('--viewer-root',type=Path); p.add_argument('--output',type=Path)
+    p.add_argument('--wsl-openrtm',action='store_true',
+                   help='Inspect just the OpenRTM packages and tools in this WSL distribution')
     a=p.parse_args(); checks=[]
     def check(name,operation):
         try: checks.append(dict(name=name,passed=True,detail=operation()))
         except Exception as e: checks.append(dict(name=name,passed=False,detail=str(e)))
+    if a.wsl_openrtm:
+        def wsl_openrtm():
+            if "microsoft" not in platform.release().lower():
+                raise ValueError("Run --wsl-openrtm inside the target WSL distribution")
+            packages = ("openrtm2", "openrtm2-dev", "openrtm2-python3", "omniorb-nameserver")
+            apt = subprocess.run(["apt-cache", "policy", *packages], capture_output=True,
+                                 text=True, timeout=10, check=True)
+            listeners = subprocess.run(["ss", "-ltnp", "sport = :2809"], capture_output=True,
+                                       text=True, timeout=5, check=True)
+            return {
+                "distribution": os.environ.get("WSL_DISTRO_NAME", ""),
+                "aptPolicy": apt.stdout.splitlines(),
+                "tools": {name: shutil.which(name) for name in ("rtm2-config", "rtm-config", "rtls", "rtcon", "omniNames")},
+                "openrtmPython": importlib.util.find_spec("OpenRTM_aist") is not None,
+                "display": os.environ.get("DISPLAY", ""),
+                "port2809": listeners.stdout.splitlines(),
+            }
+        check("WSL OpenRTM inventory", wsl_openrtm)
     if a.java:
         def java():
             r=subprocess.run([str(a.java),'-version'],capture_output=True,text=True,timeout=10,check=True)

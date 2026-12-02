@@ -26,7 +26,7 @@ def require(pattern, value, label):
 def binding(value):
     key, separator, result = value.partition("=")
     require(r"[A-Za-z_][A-Za-z_0-9]*", key, "binding name")
-    if not separator or not result:
+    if not separator:
         raise ValueError(f"Expected NAME=VALUE: {value!r}")
     return key, result
 
@@ -45,6 +45,14 @@ def render(args):
     wsl_ip = require(r"[0-9.]+", args.wsl_ip, "WSL IOR address")
     ipaddress.IPv4Address(wsl_ip)
     bindings = dict(binding(value) for value in args.bind)
+    extra_env = {}
+    preloads = {}
+    for options, destination in ((args.env, extra_env), (args.preload, preloads)):
+        for option in options:
+            node, sep, value = option.partition(":")
+            if not sep or not value:
+                raise ValueError(f"Expected COMPONENT:VALUE: {option}")
+            destination.setdefault(node, []).append(value)
     known_input = set(args.fifo_input)
     components = {}
     instances = set()
@@ -72,11 +80,17 @@ def render(args):
         if not executable or not workdir.startswith("/"):
             raise ValueError(f"{node}: specify an executable and absolute WSL working directory")
         command = [executable, *(resolve(arg) for arg in shlex.split(deployment.get("arguments", "")))]
-        if any(arg in ("-f", "-o") or arg.startswith(("-f", "-o")) for arg in command[1:]):
-            raise ValueError(f"{node}: merge Manager arguments into reviewed configuration first")
-        env = [f"{key}={resolve(value)}" for key, value in (
-            binding(line) for line in deployment.get("environment", "").splitlines() if line.strip()
-        )]
+        base_config = ""
+        if "-f" in command[1:]:
+            index = command.index("-f", 1)
+            if command.count("-f") != 1 or index + 1 == len(command) or command[index + 1].startswith("-"):
+                raise ValueError(f"{node}: expected one -f FILE")
+            base_config = command[index + 1]
+            del command[index:index + 2]
+        if any(arg.startswith(("-f", "-o")) for arg in command[1:]):
+            raise ValueError(f"{node}: use -f FILE and put Manager overrides in that file")
+        env = dict(binding(line) for line in deployment.get("environment", "").splitlines() if line.strip())
+        env.update(binding(line) for line in extra_env.get(node, []))
         config = data.get("rtcConf", {})
         if config.get("corbaNameServers") not in (None, "", "localhost", wsl_ns):
             raise ValueError(f"{node}: NameService conflicts with the selected WSL endpoint")
@@ -94,6 +108,8 @@ def render(args):
             "manager.shutdown_on_nortcs: YES",
             "logger.enable: NO",
         ]
+        modules = [require(r"[^,\r\n]+", resolve(module), "preload module")
+                   for module in preloads.get(node, [])]
         component_config_key = ""
         if data.get("configuration"):
             category = require(PORT, data.get("category"), f"{node} configuration category")
@@ -109,13 +125,15 @@ def render(args):
         files[f"config/{node}.sh"] = "\n".join([
             f"context={shlex.quote(context)}",
             f"workdir={shlex.quote(workdir)}",
+            f"base_config={shlex.quote(base_config)}",
+            f"preloads=({shlex.join(modules)})",
             f"stdin_mode={'fifo' if node in known_input else 'null'}",
             f"component_config_key={shlex.quote(component_config_key)}",
             f"command=({shlex.join(command)})",
-            f"environment=({shlex.join(env)})",
+            f"environment=({shlex.join(f'{key}={resolve(value)}' for key, value in env.items())})",
         ]) + "\n"
-    if known_input - components.keys():
-        raise ValueError("FIFO input refers to an unknown component")
+    if (known_input | extra_env.keys() | preloads.keys()) - components.keys():
+        raise ValueError("A deployment option refers to an unknown component")
 
     def endpoint_for(node):
         return f"%RTC_NS_ROOT%/%RTC_CONTEXT%/{components[node]['instanceName']}.rtc"
@@ -138,14 +156,25 @@ def render(args):
         a, b = ports
         if (edge["data"]["connectionType"] != "data" or a["direction"] != "out"
                 or b["direction"] != "in" or not a.get("dataType")
-                or a["dataType"] != b.get("dataType")
                 or any(p.get("portType") != "data" for p in ports)
-                or any(key in edge["data"] for key in ("serializer", "serializerContract", "properties"))):
+                or edge["data"].get("transport") not in (None, "corba", "corba_cdr")):
             raise ValueError(f"{edge_id}: requires a dedicated service or transport/serializer procedure")
-        data_type = require(r"[A-Za-z0-9_:/.-]+", a["dataType"], "data type")
+        types = [require(r"[A-Za-z0-9_:/.-]+", port.get("dataType"), "data type") for port in ports]
+        properties = edge["data"].get("properties", {})
+        if not isinstance(properties, dict):
+            raise ValueError(f"{edge_id}: properties must be an object")
+        if types[0] != types[1] and properties.get("dataport.marshaling_type", "cdr") in ("", "cdr"):
+            raise ValueError(f"{edge_id}: different types require an explicit custom dataport.marshaling_type")
+        if properties:
+            fields = []
+            for key, value in properties.items():
+                key = require(r"dataport\.[A-Za-z0-9_.-]+", key, "connector property")
+                value = require(r"[^\r\n\t]+", value, "connector property value")
+                fields.append(f"{key}\t{value}\n")
+            files[f"config/{edge_id}.connector.tsv"] = "".join(fields)
         ports = [f"{endpoint_for(node)}:{require(PORT, port['name'], 'port name')}"
                  for node, port in zip((source, target), ports)]
-        links.append((edge_id, *ports, data_type))
+        links.append((edge_id, *ports, *types, bool(properties)))
         predecessors[target].add(source)
     remaining = {n: len(p) for n, p in predecessors.items()}
     ready = [n for n in remaining if remaining[n] == 0]
@@ -197,11 +226,15 @@ def render(args):
         f'{wsl} check {n} %RTC_PORT% || goto failed',
     ] for n in components}
     attached = []
-    for edge, a, b, data_type in links:
+    for edge, a, b, source_type, target_type, custom in links:
         source, target = (path.rsplit("/", 1)[1].split(":") for path in (a, b))
         assertion = (f'python "%~dp0check_naming.py" "%RTC_NS_ROOT:~1%" --connected "%RTC_CONTEXT%" '
-                     f'"{source[0]}" "{source[1]}" "{target[0]}" "{target[1]}" "{data_type}"')
-        attached.append((assertion, edge, a, b))
+                     f'"{source[0]}" "{source[1]}" "{target[0]}" "{target[1]}" "{source_type}" "{target_type}"')
+        connect = f'call "%RTCON%" -d -n "{edge}" "{a}" "{b}"'
+        if custom:
+            assertion += f' "%~dp0config\\{edge}.connector.tsv"'
+            connect = assertion.replace(" --connected ", " --connect ", 1)
+        attached.append((assertion, edge, connect))
     stages = {name: [] for name in ("start_rtcs", "connect_ports", "activate_rtcs", "deactivate_rtcs", "stop_rtcs")}
     for node in order:
         path = endpoint_for(node)
@@ -221,12 +254,12 @@ def render(args):
     for stage in ("connect_ports", "activate_rtcs"):
         for node in order:
             stages[stage] += owned[node]
-    for assertion, edge, a, b in attached:
+    for assertion, edge, connect in attached:
         stages["connect_ports"] += [
             assertion,
             "if errorlevel 2 goto failed",
             f"if not errorlevel 1 goto connected_{edge}",
-            f'call "%RTCON%" -d -n "{edge}" "{a}" "{b}" || goto failed',
+            f'{connect} || goto failed',
             f"{assertion} || goto failed",
             f":connected_{edge}",
         ]
@@ -258,10 +291,8 @@ def render(args):
             *deactivate,
             f'call "%RTEXIT%" "{path}" || goto failed',
             f':exited_{node}',
-            f'{wsl} wait-exit "{node}" || goto failed',
-            lookup[node],
-            "if errorlevel 2 goto failed",
-            "if not errorlevel 1 goto failed",
+            lookup[node].replace(' "%RTC_CONTEXT%"', ' --wait-absent "%RTC_CONTEXT%"', 1) + " || goto failed",
+            f'{wsl} terminate-after-unregister "{node}" || goto failed',
         ]
     for name, commands in stages.items():
         files[f"{name}.bat"] = "\n".join([

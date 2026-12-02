@@ -24,7 +24,7 @@ When the user wants to author the design in RTSystemDesigner, or asks to load a 
 
 Use the shortest procedure by default when the task fits its stated scope; it takes precedence over the general rows for the same operations. Follow the detailed procedure when the user requests it or when the shortest procedure does not cover the configuration or a blocker, consulting only the sections needed. All workflow gates and authorization rules still apply. Commands and workspace paths are relative to the repository root unless explicitly stated otherwise.
 
-When the request specifies one or more module technologies, search and check freshness only for the corresponding catalogs. Record which catalogs were skipped and why. If the technology is open, consider RTC, Hakoniwa, and ROS 2.
+When the request specifies one or more module technologies, search and check freshness only for the corresponding catalogs. Record which catalogs were skipped and why. If the technology is open, use the search order in [design phase 2](docs/agents/design.md#catalog-search-scope) and expand only for an unmet requirement.
 
 | Work | Required guides |
 | --- | --- |
@@ -36,7 +36,7 @@ When the request specifies one or more module technologies, search and check fre
 | User confirms design completion; retrieve/revise approved inputs | [Approved design/workspace](docs/agents/workspace.md); also [Session format](docs/agents/session-format.md) when revising the design |
 | Profile JSON, RTC.xml, skeleton generation/update, CuiRtcBuilder, service-interface IDL | [Generation](docs/agents/generation.md), [Implementation/build](docs/agents/implementation.md), [Verification](docs/agents/verification.md) |
 | Implement/refactor/build RTCs or change interfaces/settings | [Implementation/build](docs/agents/implementation.md), [Verification](docs/agents/verification.md); also the workspace, session-format, generation and runtime guides for affected artifacts |
-| Test two existing RTCs in WSL2 with the Windows shared NameService and matching DataPorts | [Shortest procedure](docs/agents/runtime.md#shortest-wsl2-rtc-procedure). If requested, use the [detailed Phase 13 procedure](docs/agents/runtime.md#phase-13-generate-rtc-lifecycle-batch-files) and [Verification](docs/agents/verification.md). |
+| Test two existing RTCs in WSL2 with the Windows shared NameService and matching DataPorts or an approved custom serializer | [Shortest procedure](docs/agents/runtime.md#shortest-wsl2-rtc-procedure). If requested, use the [detailed Phase 13 procedure](docs/agents/runtime.md#phase-13-generate-rtc-lifecycle-batch-files) and [Verification](docs/agents/verification.md). |
 | User requests static analysis or unit tests for newly implemented C++, Python, or Lua modules | [On-request module checks](docs/agents/module-checks.md) |
 | Generate/edit lifecycle batches or launch/process settings; CORBA NameService placement | [Runtime batches](docs/agents/runtime.md), [Implementation/settings rules](docs/agents/implementation.md), [Verification](docs/agents/verification.md) |
 | Start/connect/activate/deactivate/stop RTCs, recover failures, inspect logs; stop a monitoring manager | [Runtime batches](docs/agents/runtime.md), [Verification/logs](docs/agents/verification.md) |
@@ -51,7 +51,7 @@ When the request specifies one or more module technologies, search and check fre
 
 ## Workflow gates
 
-1. For an agent-designed system, complete design phases 1–7 and provide the Designer link. Use version 2 JSON only (`version: 2`, `components`, `edges`; never the legacy `nodes` / `rtcTemplates`). Validate it mechanically, register it, read it back and compare, and check how the link renders before presenting it ([design phases 5–7](docs/agents/design.md#phase-7-show-the-design-link-and-stop-implementation)). A text check of the rendered page is enough; take a screenshot only when the text check cannot confirm the layout. Wait for explicit design completion before downloading sources, implementing, or building.
+1. For an agent-designed system, complete design phases 1–7 and provide the Designer link. Use version 2 JSON only (`version: 2`, `components`, `edges`; never the legacy `nodes` / `rtcTemplates`). Validate it mechanically, register it, read it back and compare, and check how the link renders before presenting it ([design phases 5–7](docs/agents/design.md#phase-7-show-the-design-link-and-stop-implementation)). After a matching API readback, use one screenshot to verify the layout when it shows the full design. Report any unverified display details. Wait for explicit design completion before downloading sources, implementing, or building.
 2. Whenever presenting design information, show a component table with every instance's instance name, module name, module kind, and implementation status (`既存` for reuse, `新規` for new work, `未確認` when unproven).
 3. After confirmation, load and validate the final design and prepare the workspace (phases 8–10), then generate, implement and build (phases 11–12), then generate the lifecycle batches (phase 13). Generation/build success does not authorize activation or hardware operation; perform only the runtime operations the user requested.
 4. Run static analysis and unit tests for new modules only when the user explicitly requests them; a request to build, deploy or run does not trigger them.

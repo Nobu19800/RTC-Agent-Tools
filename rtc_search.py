@@ -441,6 +441,7 @@ def main() -> int:
         help="Output results as JSON"
     )
     xml_mode = parser.add_mutually_exclusive_group()
+    parser.add_argument("--brief", action="store_true", help="Output compact JSON with names, languages, ports and repositories")
     xml_mode.add_argument("--offline", action="store_true",
                           help="Use only local catalog data (default)")
     xml_mode.add_argument("--fetch-xml", action="store_true",
@@ -480,7 +481,11 @@ def main() -> int:
         if args.all or matches(item, args.query):
             results.append(parse_entry(entry, fetch_remote=True) if args.fetch_xml else item)
 
-    if args.json:
+    if args.brief:
+        fields = ("componentName", "language", "dataPorts", "servicePorts", "repositoryUrl")
+        results = [{key: item[key] for key in fields} for item in results]
+        print(json.dumps(results, ensure_ascii=False, separators=(",", ":")))
+    elif args.json:
         print(json.dumps(results, ensure_ascii=False, indent=2))
     else:
         print(f"Found {len(results)} RTC(s).\n")
