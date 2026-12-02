@@ -129,7 +129,7 @@ def main():
 
 
 if __name__ == '__main__':
-    if len(sys.argv) == 1:
+    if sys.argv[1:] == ["--legacy"]:
         main()
     else:
         parser = argparse.ArgumentParser(description="Generate WSL2 lifecycle batches from confirmed v2 JSON")
@@ -142,6 +142,10 @@ if __name__ == '__main__':
         parser.add_argument("--wsl-ip", required=True, help="Windows-reachable RTC publication IP")
         parser.add_argument("--bind", action="append", default=[], metavar="NAME=WSL_VALUE")
         parser.add_argument("--fifo-input", action="append", default=[], metavar="COMPONENT_ID")
+        parser.add_argument("--fifo-error-stop", action="append", default=[], metavar="COMPONENT_ID",
+                            help="Stop a FIFO-enabled ConsoleIn by feeding nonnumeric input")
+        parser.add_argument("--fifo-term-stop", action="append", default=[], metavar="COMPONENT_ID",
+                            help="Stop a dedicated Java or Lua ConsoleIn process without writing to stdin")
         parser.add_argument("--env", action="append", default=[], metavar="COMPONENT:NAME=VALUE")
         parser.add_argument("--preload", action="append", default=[], metavar="COMPONENT:MODULE")
         args = parser.parse_args()

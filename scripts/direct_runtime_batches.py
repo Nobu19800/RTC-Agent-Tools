@@ -283,7 +283,7 @@ cleaned up by recorded PID, executable path and start time; no name-based kill.
 Do not run multiple lifecycle batches concurrently.
 
 Regenerate after changing final-session.json:
-  python scripts/generate_runtime_batches.py
+  python scripts/generate_runtime_batches.py --legacy
 Python is used only for this generation step, not as a runtime controller.
 Inspect the generated files before running. Verification performed during
 generation is offline only. See ../startup-verification.json for any subsequent

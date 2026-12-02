@@ -88,7 +88,24 @@ case $action in
     input)
         owned
         [[ $stdin_mode == fifo && -p $input ]]
-        printf '%s\n' "${3:?input required}" > "$input"
+        timeout 2 bash -c 'printf "%s\n" "$1" > "$2"' bash "${3:?input required}" "$input"
+        ;;
+    term)
+        if [[ -f $state ]]; then
+            if owned; then
+                [[ $(readlink -f "/proc/$pid/exe") == "$(readlink -f "$(command -v "${command[0]}")")" ]]
+                kill -TERM "$pid"
+                for ((attempt=0; attempt<20; attempt++)); do
+                    if ! owned; then break; fi
+                    sleep 0.5
+                done
+                if owned; then
+                    echo "RTC $id is still running (PID $pid)." >&2
+                    exit 1
+                fi
+            fi
+            rm -f -- "$state" "$input"
+        fi
         ;;
     wait-exit|terminate-after-unregister)
         for ((attempt=0; attempt<20; attempt++)); do

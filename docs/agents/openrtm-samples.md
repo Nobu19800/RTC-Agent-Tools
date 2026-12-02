@@ -4,3 +4,6 @@
 
 <a id="設計時"></a>
 <a id="確定後の起動"></a>
+<a id="consolein-fifo-shutdown"></a>
+
+[ConsoleIn の停止](ja/openrtm-samples.md#consolein-fifo-shutdown) · [ConsoleIn shutdown](en/openrtm-samples.md#consolein-fifo-shutdown)

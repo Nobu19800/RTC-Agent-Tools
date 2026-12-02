@@ -1,5 +1,6 @@
 """Probe only the selected NameService binding, without dereferencing RTC IORs."""
 from pathlib import Path
+import struct
 import sys
 import time
 
@@ -8,6 +9,39 @@ from omniORB import CORBA
 from omniORB import any as corba_any
 import RTC
 import SDOPackage
+
+
+def ior_endpoints(ior):
+    """Read host and port from the IOR's standard TAG_INTERNET_IOP profiles."""
+    def reader(data, offset):
+        endian = "<" if data[0] == 1 else ">"
+
+        def number(fmt):
+            nonlocal offset
+            size = struct.calcsize(fmt)
+            offset += -offset % size
+            value = struct.unpack_from(endian + fmt, data, offset)[0]
+            offset += size
+            return value
+
+        def sequence():
+            nonlocal offset
+            length = number("I")
+            value = data[offset:offset + length]
+            offset += length
+            return value
+
+        return number, sequence
+
+    number, sequence = reader(bytes.fromhex(ior.removeprefix("IOR:")), 1)
+    sequence()  # Repository ID.
+    for _ in range(number("I")):
+        tag = number("I")
+        profile = sequence()
+        if tag == 0:
+            field, string = reader(profile, 3)  # Byte order plus IIOP major and minor.
+            host = string().rstrip(b"\0").decode("ascii")
+            yield host, field("H")
 
 
 def main():
@@ -29,10 +63,33 @@ def main():
         mode, *values = entries if entries[0].startswith("--") else ["--lookup", *entries]
         context, instance, *checks = values
 
+        def path(instance_name):
+            return [CosNaming.NameComponent(*entry.rsplit(".", 1))
+                    for entry in (context, instance_name)]
+
         def resolve(instance_name):
-            names = [CosNaming.NameComponent(*entry.rsplit(".", 1))
-                     for entry in (context, instance_name)]
-            return root.resolve(names)
+            return root.resolve(path(instance_name))
+
+        if mode in ("--record-ior", "--same-ior", "--unbind-ior"):
+            file = Path(checks[0])
+            try:
+                ior = orb.object_to_string(resolve(instance))
+            except CosNaming.NamingContext.NotFound:
+                return 1 if mode == "--record-ior" else 0
+            if mode == "--record-ior":
+                expected_host, expected_port = checks[1:]
+                if (expected_host, int(expected_port)) not in ior_endpoints(ior):
+                    print("RTC registration does not advertise the owned endpoint", file=sys.stderr)
+                    return 2
+                file.write_text(ior + "\n", encoding="ascii")
+                return 0
+            if not file.is_file() or file.read_text(encoding="ascii").strip() != ior:
+                print("RTC registration IOR differs from the recorded reference", file=sys.stderr)
+                return 2
+            if mode == "--unbind-ior":
+                root.unbind(path(instance))
+                print(f"Removed matching stale registration: {instance}")
+            return 0
 
         if mode == "--wait-absent":
             for _ in range(20):

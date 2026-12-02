@@ -141,4 +141,17 @@ After retrieving an approved final session, reconcile every contract against the
 
 Detect legacy `nodes` / `rtcTemplates` input explicitly. Preserve the original and report its format. Migration must preserve IDs, ports, connections, implementation instructions and provenance, and resolve module kinds from evidence. Do not silently label every legacy node as an RTC or emit legacy fields as the new output contract.
 
-`scripts/prepare_final_session.py` and the no-argument mode of `scripts/generate_runtime_batches.py` still apply to the legacy example. For a confirmed v2 RTC-only deployment on WSL2 with a shared Windows NameService, use the explicit `--session` mode described in [Runtime](runtime.md). Mixed systems require the corresponding module-specific deployment procedures.
+`scripts/prepare_final_session.py` and the explicit `--legacy` mode of `scripts/generate_runtime_batches.py` still apply to the legacy example. For a confirmed v2 RTC-only deployment on WSL2 with a shared Windows NameService, use the explicit `--session` mode described in [Runtime](runtime.md). Mixed systems require the corresponding module-specific deployment procedures.
+
+## RTC configuration example
+
+When overriding a value with a WSL2 batch, set the actual RTC category in `components[].data.category` or `profileMetadata.category`. Configuration values are strings.
+
+```json
+{
+  "category": "example",
+  "configuration": [
+    {"name": "offset", "type": "double", "value": "1.5", "widget": "text"}
+  ]
+}
+```

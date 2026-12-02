@@ -29,7 +29,7 @@ RTC を実行する物理マシンごとに名前サービスを 1 つ起動ま�
 - Windows から WSL の処理を実行するときは、シェルスクリプトに書き出して PowerShell から `wsl -d <distro> -e bash <WSL側のパス>` で渡す。これで Git Bash のパス変換や入れ子の引用符を避けられる。Windows と WSL のホスト名が同じ場合は、共有名前サービス上でセッション専用の名前コンテキストを使い、実際の登録名と接続先を照合する。
 - 有界の待機で登録・接続・状態を確認する。停止時は安全に独立処理できる対象を継続し、失敗一覧を集計する。PID、実行パス、開始時刻で所有を確認する。
 - 共有名前サービスや無関係な RTC に影響を与えない。箱庭の共有メモリを再準備する場合は、専用領域と所有、稼働中の参加者がいないことを確認する。
-- WSL2 や別ホストの引数、名前サービス、設定例、プランと復旧の詳細を確認する。ログを `build/system/logs/` に保管し、`README-runtime.txt` に順序・使用法と前提を記録する。[検証](verification.md)
+- WSL2 や別ホストの引数、名前サービス、設定例、プランと復旧の詳細を確認する。ログを `build/system/scripts/logs/` に保管し、`README-runtime.txt` に順序・使用法と前提を記録する。[検証](verification.md)
 
 <a id="stop-rtcs-with-a-monitoring-manager"></a>
 ## 監視用マネージャがある構成の停止
@@ -48,9 +48,9 @@ RTC を実行する物理マシンごとに名前サービスを 1 つ起動ま�
 
 <a id="shortest-wsl2-rtc-procedure"></a>
 
-### 最短手順　WSL2 で既存 RTC 2 個を接続する
+### 最短手順　WSL2 で RTC のみのシステムを実行する
 
-確定済み v2 JSON に既存 RTC が2個あり、同型ポートか承認済みの独自シリアライザでデータポートを接続し、Windows 側の稼働中のネームサービスを共有する場合は、この手順を既定とする。ユーザーが「詳細手順で確認して」などと指示した場合は、生成・設定・復旧の確認を含む [フェーズ13の詳細手順](#phase-13-generate-rtc-lifecycle-batch-files) と [検証ガイド](verification.md) に従う。最短手順で扱えない構成や不具合は、該当箇所の詳細手順を参照する。設計確定と実行・GUI 操作の許可条件はどちらの手順でも適用する。
+確定済み v2 JSON が既存・新規 RTC のみの非循環構成で、同型ポートか承認済みの独自シリアライザでデータポートを接続し、Windows 側の稼働中のネームサービスを共有する場合は、この手順を既定とする。ユーザーが「詳細手順で確認して」などと指示した場合は、生成・設定・復旧の確認を含む [フェーズ13の詳細手順](#phase-13-generate-rtc-lifecycle-batch-files) と [検証ガイド](verification.md) に従う。最短手順で扱えない構成や不具合は、該当箇所の詳細手順を参照する。設計確定と実行・GUI 操作の許可条件はどちらの手順でも適用する。
 
 次のコマンドで5本のバッチと設定・起動補助を生成する。
 
@@ -80,3 +80,5 @@ build/system/scripts/
 ```
 
 [詳細な原文（英語）](../en/runtime.md)
+
+WSL2 の既定値は `ORBnativeCharCodeSet=UTF-8` とし、Python RTC には `PYTHONUNBUFFERED=1` も設定する。明示された配備環境の値を優先する。PowerShell からは生成先で `.\start_rtcs.bat` のように実行する。FIFO を使う場合は [ConsoleIn の入力と停止](openrtm-samples.md#consolein-fifo-shutdown) に従う。

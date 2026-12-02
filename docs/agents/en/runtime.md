@@ -6,9 +6,9 @@ All command examples and workspace paths are relative to the repository root unl
 
 <a id="shortest-wsl2-rtc-procedure"></a>
 
-## Shortest procedure for two existing RTCs in WSL2
+## Shortest procedure for RTC-only systems in WSL2
 
-Use this procedure by default for a confirmed v2 design with two existing RTCs, matching DataPorts or an approved custom serializer, and a running shared Windows NameService. If the user asks for the detailed procedure, follow [Phase 13](#phase-13-generate-rtc-lifecycle-batch-files) and the [verification guide](verification.md), including applicable setup and recovery checks. Consult the relevant detailed sections if a configuration or blocker falls outside this checklist. Design approval and execution and GUI authorization gates apply in either case.
+Use this procedure by default for a confirmed v2 design with an acyclic RTC-only graph, matching DataPorts or an approved custom serializer, and a running shared Windows NameService. If the user asks for the detailed procedure, follow [Phase 13](#phase-13-generate-rtc-lifecycle-batch-files) and the [verification guide](verification.md), including applicable setup and recovery checks. Consult the relevant detailed sections if a configuration or blocker falls outside this checklist. Design approval and execution and GUI authorization gates apply in either case.
 
 1. Select the distribution with `wsl -l -v`. Confirm the deployment binaries, Windows rtshell/Python, and CORBA reachability to the shared NameService from both environments. Confirm that Windows can reach the address the WSL RTCs will advertise.
 2. Use the [v2 generation command](#v2-wsl-batch-generation) with the confirmed session and the verified deployment bindings. Run `start_rtcs.bat`, `connect_ports.bat`, and `activate_rtcs.bat` in order. Check the receiver's real data against the sender.
@@ -28,7 +28,7 @@ Reserve TCP **2810** for the OpenRTM master manager. For a standalone RTC with a
 
 From PowerShell, put multiline or quote-sensitive Bash commands in a script and run it with `wsl -d <distro> -e bash <WSL-path>`. If Windows and WSL use the same hostname, use a session-specific naming context and verify the actual registration paths before connecting. Tk or drawstuff GUI processes can outlive `rtexit`. Verify deregistration and owned process exit separately.
 
-For two existing RTCs in WSL2, select the distribution with `wsl -l -v`. Check the runtime and rtshell versions, `apt-cache policy openrtm2`, and `DISPLAY` if a GUI is needed. Identify listeners with `Get-NetTCPConnection -LocalPort 2809 -State Listen` on Windows and `ss -ltnp 'sport = :2809'` in WSL. Apply the reachability rules below, then use the five lifecycle batches for the confirmed design. Verify actual data transfer and follow [the verification scope](verification.md#verification-scope) for repeat runs. If rtshell 4.2.10 rejects an approved connection between different IDL types, a dedicated `PortService.connect` helper can be used after checking the live endpoints and serializer.
+For an RTC-only deployment in WSL2, select the distribution with `wsl -l -v`. Check the runtime and rtshell versions, `apt-cache policy openrtm2`, and `DISPLAY` if a GUI is needed. Identify listeners with `Get-NetTCPConnection -LocalPort 2809 -State Listen` on Windows and `ss -ltnp 'sport = :2809'` in WSL. Apply the reachability rules below, then use the five lifecycle batches for the confirmed design. Verify actual data transfer and follow [the verification scope](verification.md#verification-scope) for repeat runs. If rtshell 4.2.10 rejects an approved connection between different IDL types, a dedicated `PortService.connect` helper can be used after checking the live endpoints and serializer.
 
 OpenRTM or ODE built from source can be installed under a dedicated prefix such as `~/rtc-agent-deps/<name>/<revision>` in the target distribution. For new source builds, write a `MANIFEST.txt` at that prefix with the source URL, commit, target OS and architecture, build settings, dependencies, and verification result. When reusing, read the manifest and confirm the expected binaries or libraries are present. If the manifest is missing, verify the provenance once and record it.
 
@@ -146,7 +146,7 @@ The command lines for `rtcon`, `rtact`, `rtdeact`, and `rtexit` must appear in t
 
 - Use paths based on `%~dp0` and quoted absolute paths so the batch files work when invoked from another working directory or a path containing spaces. Keep shared settings in one place rather than duplicating machine-specific paths across the five files.
 - Provide `--plan` for each batch to print its intended commands without launching processes or changing registrations, connections or states. Inspect the plan against the final design. Offline generation/plan tests do not establish runtime success.
-- Propagate helper failures and return nonzero exit codes for failed operations. Save useful per-operation logs under `build/system/logs/` without exposing secrets.
+- Propagate helper failures and return nonzero exit codes for failed operations. Save useful per-operation logs under `build/system/scripts/logs/` without exposing secrets.
 - Capture each native command's exit code immediately before another command can overwrite it. Check both that exit code and the requested postcondition. For Windows PowerShell process-only helpers, handle redirected native stderr without treating every warning as a fatal exception; decide native-command failure by the exit code and verification result, while retaining stderr diagnostics.
 - Make repeated execution predictable: detect already running instances, existing connections, and completed state transitions. Verify instance identity before reusing a registration; do not start a duplicate or operate on an unrelated RTC with a similar name.
 - Provide usage instructions, prerequisites, timeout settings, log locations, and the sequence `start_rtcs.bat` -> `connect_ports.bat` -> `activate_rtcs.bat` -> `deactivate_rtcs.bat` -> `stop_rtcs.bat` in `build/system/scripts/README-runtime.txt`.
@@ -165,3 +165,5 @@ Set `manager.shutdown_auto: NO` in the monitoring manager's dedicated configurat
 3. Shut down the monitoring manager with `manager.shutdown()` so that its ORB closes after the CORBA operations. Then stop the remaining system-owned processes and verify their exit and the closure of their listeners.
 
 When verifying this configuration, keep the monitor running beyond the configured automatic-shutdown interval before requesting a stop. Confirm deactivation and connector removal from their results and report any cleanup failure separately from process exit.
+
+WSL2 defaults to `ORBnativeCharCodeSet=UTF-8` and sets `PYTHONUNBUFFERED=1` for Python RTCs. Explicit deployment environment values take precedence. In PowerShell, run the generated batches from their directory as `.\start_rtcs.bat` and likewise for the other operations. See [ConsoleIn input and shutdown](openrtm-samples.md#consolein-fifo-shutdown) for FIFO-based RTCs.

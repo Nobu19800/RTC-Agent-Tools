@@ -70,3 +70,16 @@
 ```
 
 [詳細な原文（英語）](../en/session-format.md)
+
+## RTC のコンフィグレーション例
+
+WSL2 バッチで値を上書きする場合は、実際の RTC のカテゴリを `components[].data.category` または `profileMetadata.category` に指定する。設定値は文字列とする。
+
+```json
+{
+  "category": "example",
+  "configuration": [
+    {"name": "offset", "type": "double", "value": "1.5", "widget": "text"}
+  ]
+}
+```

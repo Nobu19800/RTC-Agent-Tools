@@ -54,10 +54,17 @@ def render(args):
                 raise ValueError(f"Expected COMPONENT:VALUE: {option}")
             destination.setdefault(node, []).append(value)
     known_input = set(args.fifo_input)
+    error_stop = set(args.fifo_error_stop)
+    term_stop = set(args.fifo_term_stop)
+    if error_stop - known_input:
+        raise ValueError("--fifo-error-stop requires --fifo-input for the same component")
+    if term_stop - known_input or term_stop & error_stop:
+        raise ValueError("--fifo-term-stop requires --fifo-input and excludes --fifo-error-stop")
     components = {}
     instances = set()
     files = {}
     addresses = {}
+    term_ports = {}
 
     def resolve(value):
         return VAR.sub(lambda match: bindings[match[1]], value)
@@ -69,6 +76,10 @@ def render(args):
         if data["moduleKind"] != "rtc" or deployment["host"] != host:
             raise ValueError(f"{node} is outside the selected RTC-only WSL2 deployment")
         name = require(TOKEN, data["name"], "module name")
+        if node in error_stop and name != "ConsoleIn":
+            raise ValueError(f"{node}: --fifo-error-stop is for ConsoleIn")
+        if node in term_stop and (name != "ConsoleIn" or str(data.get("language", "")).lower() not in ("java", "lua")):
+            raise ValueError(f"{node}: --fifo-term-stop is for dedicated Java or Lua ConsoleIn")
         instance = require(TOKEN, data["instanceName"], "instance name")
         if node in components or instance in instances:
             raise ValueError(f"Duplicate ID or instance: {node}/{instance}")
@@ -91,6 +102,10 @@ def render(args):
             raise ValueError(f"{node}: use -f FILE and put Manager overrides in that file")
         env = dict(binding(line) for line in deployment.get("environment", "").splitlines() if line.strip())
         env.update(binding(line) for line in extra_env.get(node, []))
+        env.setdefault("ORBnativeCharCodeSet", "UTF-8")
+        if str(data.get("language", "")).lower() == "python" or re.fullmatch(
+                r"python(?:\d+(?:\.\d+)*)?", Path(executable).name):
+            env.setdefault("PYTHONUNBUFFERED", "1")
         config = data.get("rtcConf", {})
         if config.get("corbaNameServers") not in (None, "", "localhost", wsl_ns):
             raise ValueError(f"{node}: NameService conflicts with the selected WSL endpoint")
@@ -99,6 +114,11 @@ def render(args):
         if endpoint.rsplit(":", 1)[1] in ("2809", "2810"):
             raise ValueError(f"{node}: RTC endpoint uses a reserved port")
         addresses[node] = endpoint.rsplit(":", 1)[0]
+        if node in term_stop:
+            port = int(endpoint.rsplit(":", 1)[1])
+            if not 0 < port < 65536 or port in (2809, 2810) or port in term_ports.values():
+                raise ValueError(f"{node}: --fifo-term-stop requires a unique fixed corbaEndpoints port")
+            term_ports[node] = port
         auto = require(r"YES|NO", config.get("managerShutdownAuto") or "YES", "manager shutdown")
         lines = [
             f"corba.nameservers: {wsl_ns}",
@@ -112,7 +132,8 @@ def render(args):
                    for module in preloads.get(node, [])]
         component_config_key = ""
         if data.get("configuration"):
-            category = require(PORT, data.get("category"), f"{node} configuration category")
+            category = require(PORT, data.get("category") or data.get("profileMetadata", {}).get("category"),
+                               f"{node} configuration category (use the category from the RTC profile)")
             component_config_key = f"{category}.{instance}.config_file"
             values = []
             for option in data["configuration"]:
@@ -204,6 +225,9 @@ def render(args):
         settings = settings.replace(f"@{key}@", value)
     files["settings.bat"] = settings
     files["wsl_rtc_process.sh"] = (TEMPLATES / "wsl_rtc_process.sh").read_text(encoding="utf-8")
+    if known_input:
+        for name in ("console_input.sh", "console_output.sh"):
+            files[name] = (TEMPLATES / name).read_text(encoding="utf-8")
     files["check_naming.py"] = (TEMPLATES / "check_naming.py").read_text(encoding="utf-8")
     files["Start-WslRtc.ps1"] = (TEMPLATES / "Start-WslRtc.ps1").read_text(encoding="utf-8")
     files["runtime_checks.bat"] = COMMON.replace(
@@ -225,6 +249,21 @@ def render(args):
         'if not defined RTC_PORT goto failed',
         f'{wsl} check {n} %RTC_PORT% || goto failed',
     ] for n in components}
+    ior_commands = {}
+    for node, port in term_ports.items():
+        instance = components[node]["instanceName"]
+        ior_file = f'"%~dp0logs\\{node}.ior"'
+        probe = f'python "%~dp0check_naming.py" "%RTC_NS_ROOT:~1%"'
+        options = f'"%RTC_CONTEXT%" "{instance}.rtc" {ior_file}'
+        same = f"{probe} --same-ior {options}"
+        verify_pid = f'{wsl} check {node} {port} || goto failed'
+        owned[node] = [f"{same} || goto failed", verify_pid]
+        ior_commands[node] = (
+            [verify_pid, f'{probe} --record-ior {options} "{addresses[node]}" {port} || goto failed'],
+            [f"{same} || goto failed", f'{wsl} term {node} || goto failed',
+             f"{probe} --unbind-ior {options} || goto failed",
+             f'if exist {ior_file} del {ior_file}'],
+        )
     attached = []
     for edge, a, b, source_type, target_type, custom in links:
         source, target = (path.rsplit("/", 1)[1].split(":") for path in (a, b))
@@ -248,7 +287,7 @@ def render(args):
             f'powershell.exe -NoProfile -File "%~dp0Start-WslRtc.ps1" '
             f'-Distribution %RTC_WSL_DISTRO% -Component {node} || goto failed',
             f'{check} wait_state "{path}" Inactive || goto failed',
-            *owned[node],
+            *(ior_commands[node][0] if node in ior_commands else owned[node]),
             f':started_{node}',
         ]
     for stage in ("connect_ports", "activate_rtcs"):
@@ -266,11 +305,15 @@ def render(args):
         stages["activate_rtcs"].append(f"{assertion} || goto failed")
     for node in reversed(order):
         path = endpoint_for(node)
+        # In RTM-Lua, the first blocking read can prevent further CORBA state queries.
+        wait_active = [] if node in term_ports and components[node]["language"].lower() == "lua" else [
+            f'{check} wait_state "{path}" Active || goto failed',
+        ]
         stages["activate_rtcs"] += [
             f'{check} state "{path}" || goto failed',
             f'if "%RTC_STATE%"=="Active" goto active_{node}',
             f'call "%RTACT%" "{path}" || goto failed',
-            f'{check} wait_state "{path}" Active || goto failed',
+            *wait_active,
             f':active_{node}',
         ]
     for node in order:
@@ -284,11 +327,27 @@ def render(args):
             f':inactive_{node}',
         ]
         stages["deactivate_rtcs"] += deactivate
+        if node in ior_commands:
+            stages["stop_rtcs"] += ior_commands[node][1]
+            continue
+        stop_transition = deactivate
+        if node in error_stop:
+            stop_transition = [
+                *owned[node],
+                f'{check} state "{path}" || goto failed',
+                f'if "%RTC_STATE%"=="Inactive" goto exit_rtc_{node}',
+                f'if "%RTC_STATE%"=="Error" goto exit_rtc_{node}',
+                'if not "%RTC_STATE%"=="Active" goto failed',
+                f'{wsl} input "{node}" __rtc_stop__ || goto failed',
+                f'{check} wait_state "{path}" Error || goto failed',
+                f'echo ConsoleIn {node}: Error state confirmed.',
+                f':exit_rtc_{node}',
+            ]
         stages["stop_rtcs"] += [
             lookup[node],
             "if errorlevel 2 goto failed",
             f"if errorlevel 1 goto exited_{node}",
-            *deactivate,
+            *stop_transition,
             f'call "%RTEXIT%" "{path}" || goto failed',
             f':exited_{node}',
             lookup[node].replace(' "%RTC_CONTEXT%"', ' --wait-absent "%RTC_CONTEXT%"', 1) + " || goto failed",

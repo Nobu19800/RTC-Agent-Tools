@@ -26,3 +26,45 @@ python rtc_search.py catalog/openrtm_samples_catalog.json "ConsoleIn Python" --j
 3. `executable`、`workingDirectory`、`arguments` の記号参照を対象ホストの設定で解決する。記号の定義は [インストール済み起動設定](../../../profiles/openrtm-samples/README.md#インストール済みサンプルの起動) に従う。必要な `rtc.conf`、名前サービスや実行コンテキストの設定を確定設計から補う。必要な配布物がなければ、その環境での起動は保留して不足を報告する。
 4. `launch: null` の項目は、インストール済み起動設定が未登録である。Lua や旧サンプルは対象の上流手順と配備環境を確認する。
 5. [実行手順](runtime.md) に従い、登録、接続、活性化、実データ、停止を確認する。C++ 版を WSL2 で用意する場合の APT・ソースビルドの選択は [AGENTS.md](install-runtime.md#c-openrtm-aist-in-wsl2) に従う。
+<a id="consolein-fifo-shutdown"></a>
+
+## ConsoleIn の入力と停止
+
+ConsoleIn は `onExecute` 内で標準入力を同期的に待つ。FIFO が空だとコールバックが戻らず、非活性化や CORBA 状態照会がタイムアウトする場合がある。生成時は `--fifo-input <ID>` を指定する。生成先のディレクトリで別の PowerShell から `wsl -d Ubuntu -e bash ./console_input.sh <ID> <値>` を実行し、`wsl -d Ubuntu -e bash ./console_output.sh <ID>` でログを追従表示する。ID は設計 JSON のコンポーネント ID。
+
+| 言語・条件 | 数値で始まらない行の扱い |
+| --- | --- |
+| C++ | 整数読み取りに失敗し、送信前に `RTC_ERROR` を返す。 `12abc` のような行は先頭の整数を送信し得る。 |
+| Python | `int(input())` の `ValueError` を OpenRTM が `RTC_ERROR` に変換する。値は送信されない。 |
+| Java・接続あり | `Input number Error!` を表示し、直前の `42` を再送した。状態は `ACTIVE_STATE`。 |
+| Lua・未接続 | `ACTIVE_STATE` と次の入力プロンプトを確認した。次の入力待ちに入った後の状態照会はタイムアウトした。 |
+| Lua・CORBA CDR push 接続 | `data` 欄の `nil` が `CORBA.MARSHAL` になり、次の実行周期をまたいだ照会で `ERROR_STATE` を確認した。ConsoleOut の受信は最初の `42` だけだった。 |
+
+Java 2.1.0 と RTM-Lua 0.5-3 は WSL2 で `42`、続けて `not_a_number` を入力して比較した。接続ありでは同じ言語の ConsoleOut を使用した。
+
+### C++ 版・Python 版
+
+WSL2 で Error 経由の停止を確認済み。 `--fifo-input <ID> --fifo-error-stop <ID>` を指定して生成し、活性状態から `.\stop_rtcs.bat` を直接実行する。バッチが数値で始まらない行を送り、Error を確認してから `rtexit` を実行する。
+
+通常の非活性化が必要なら、追加のサンプルを送っても安全な状態を確保する。 `.\deactivate_rtcs.bat` 内の `rtdeact` が始まってから、別のシェルで安全と確認した有効な値をFIFOに1行送る。事前チェック中に送ると次の入力待ちに入る場合がある。非活性化を確認してから停止する。安全な値を決められない場合は入力せず、停止できなかった状態を報告する。
+
+### Java 版・Lua 版
+
+入力待ちから停止するには、専用プロセスと Windows から到達できる固定 `rtcConf.corbaEndpoints` を指定し、`--fifo-input <ID> --fifo-term-stop <ID>` で生成する。起動時にリスナーの所有と登録 IOR を照合し、`logs/<ID>.ior` に記録する。Lua 版の活性化は `rtact` の結果とログ上の入力プロンプトで確認する。
+
+`.\stop_rtcs.bat` は入力を送らずに、記録した PID・開始時刻・実行ファイルに一致するプロセスへ TERM を送り、終了を待つ。残った登録は記録した IOR と一致するものだけを解除する。不一致なら中断する。共有マネージャーにはこの方法を使わない。手動の場合も、同じ所有確認と IOR 照合を行い、対象登録だけを `NamingContext.unbind` で解除する。受信側を残す場合は停止済み送信側へのコネクタを確認する。
+
+WSL2 で入力を送らずに両方とも停止できた。Java 版は自身で登録を解除し、Lua 版はバッチが残存登録を解除した。ConsoleOut を接続した個別の TERM 試験でも受信は0件だった。非活性化コールバックの完了は未確認。
+
+#### ConsoleOut 接続時の停止検証（WSL2）
+
+1. Java 版と Lua 版を個別に試す。Windows の共有ネームサービスを使い、ConsoleIn 用のバッチを `--fifo-input <ID> --fifo-term-stop <ID>` で生成する。同じ言語の ConsoleOut を別プロセスで起動し、`ConsoleIn0.out → ConsoleOut0.in` を CORBA CDR の push 接続でつなぐ。
+2. ConsoleOut を先に活性化し、ConsoleIn を活性化する。FIFO に `42` を1回送り、ConsoleOut のログに受信が1件あり、ConsoleIn に次の入力プロンプトが出たことを確認する。
+3. FIFO に追加の入力を送らず、ConsoleIn の `.\stop_rtcs.bat` を実行する。ConsoleOut は活性状態のままにして、停止前後の受信ログを比較する。ConsoleIn の登録が消えたことを確認し、観測後に ConsoleOut も停止する。
+
+| 構成 | 停止前 | 停止後 | 停止時の追加受信 |
+| --- | --- | --- | --- |
+| Java 版 | `42` を1回受信 | `42` の1件のみ | 0件 |
+| Lua 版 | `42` を1回受信 | `42` の1件のみ | 0件 |
+
+両方とも ConsoleIn は入力待ちのまま停止し、新しい値の送信も直前の `42` の再送もなかった。Lua 版の残存登録は、停止バッチが記録済み IOR と一致することを確認して解除した。

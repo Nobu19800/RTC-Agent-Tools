@@ -13,3 +13,45 @@ python rtc_search.py catalog/openrtm_samples_catalog.json "ConsoleIn Python" --j
 ```
 
 [Detailed original guide (Japanese)](../ja/openrtm-samples.md)
+<a id="consolein-fifo-shutdown"></a>
+
+## ConsoleIn input and shutdown
+
+ConsoleIn blocks in `onExecute` while reading stdin. An empty FIFO can stall deactivation and CORBA state queries. Generate with `--fifo-input <ID>`, then run `wsl -d Ubuntu -e bash ./console_input.sh <ID> <value>` from another PowerShell in the output directory. Follow logs with `wsl -d Ubuntu -e bash ./console_output.sh <ID>`. Use component IDs from the design JSON.
+
+| Language and condition | Result for a line starting with nonnumeric text |
+| --- | --- |
+| C++ | Integer extraction fails and returns `RTC_ERROR` before writing. An input such as `12abc` can send its leading integer. |
+| Python | `int(input())` raises `ValueError` before writing. OpenRTM turns the exception into `RTC_ERROR`. |
+| Java, connected | Printed `Input number Error!` and resent `42`. Remained in `ACTIVE_STATE`. |
+| Lua, unconnected | Observed `ACTIVE_STATE` and the next prompt. A later state query timed out while waiting for input. |
+| Lua, CORBA CDR push connected | The missing `data` field caused `CORBA.MARSHAL`. A query after another execution cycle confirmed `ERROR_STATE`. ConsoleOut received only the first `42`. |
+
+Java 2.1.0 and RTM-Lua 0.5-3 were tested on WSL2 with `42` followed by `not_a_number`. Connected cases used a same-language ConsoleOut.
+
+### C++ and Python
+
+Generate with `--fifo-input <ID> --fifo-error-stop <ID>` and run `.\stop_rtcs.bat` directly. Both samples were verified on WSL2. The batch sends a line beginning with nonnumeric text, confirms Error, and calls `rtexit`.
+
+For ordinary deactivation, first ensure that one last sample is safe. Start `.\deactivate_rtcs.bat`. Once the batch starts `rtdeact`, send one valid, safe value from the second shell. Sending it during the ownership checks can leave the callback waiting for another line. Confirm deactivation before stopping. If a safe value cannot be established, report the incomplete shutdown.
+
+### Java and Lua
+
+For a dedicated process, set a Windows-reachable fixed `rtcConf.corbaEndpoints` and generate with `--fifo-input <ID> --fifo-term-stop <ID>`. Startup verifies socket ownership and the registered IOR endpoint and records the IOR in `logs/<ID>.ior`. For Lua, check the `rtact` result and the input prompt in the log.
+
+`.\stop_rtcs.bat` sends TERM without writing to stdin, verifies process exit, and removes only a remaining registration with the recorded IOR. A mismatched IOR aborts the operation. For manual shutdown, verify the PID, start time and executable before TERM, then compare the registered IOR before using `NamingContext.unbind` on that single entry. If the receiver stays running, check for a connector to the stopped sender. This procedure targets dedicated processes.
+
+Both generated stops were verified on WSL2 with no input. Java removed its registration on exit. The Lua batch removed the matching stale registration. In separate TERM tests with ConsoleOut connected, both receivers received zero samples. Deactivation callbacks were unverified.
+
+#### Verify shutdown with ConsoleOut connected on WSL2
+
+1. Test Java and Lua separately. Use the shared Windows NameService and generate the ConsoleIn batches with `--fifo-input <ID> --fifo-term-stop <ID>`. Start a same-language ConsoleOut in a separate process and connect `ConsoleIn0.out → ConsoleOut0.in` using CORBA CDR push.
+2. Activate ConsoleOut first, then ConsoleIn. Send `42` once through the FIFO. Confirm that ConsoleOut logged one sample and ConsoleIn displayed its next input prompt.
+3. Leave the FIFO open and run ConsoleIn's `.\stop_rtcs.bat` without writing another value. Keep ConsoleOut active and compare the receive log before and after shutdown. Confirm that the ConsoleIn registration is gone, then stop ConsoleOut.
+
+| Setup | Before shutdown | After shutdown | Additional samples during shutdown |
+| --- | --- | --- | --- |
+| Java | One `42` sample | The same single `42` | 0 |
+| Lua | One `42` sample | The same single `42` | 0 |
+
+Both ConsoleIn processes stopped while waiting for input. Neither sent a new value or resent the previous `42`. The Lua stop batch removed the stale registration after confirming that its IOR matched the recorded IOR.
