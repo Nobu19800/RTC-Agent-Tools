@@ -96,6 +96,8 @@ RTC-Agent-Tools やコンポーネントのリポジトリを取得する前に�
 取得前に対象シェルで `git --version` を再確認する。RTC-Agent-Tools を初めて取得する場合、この確認はこのガイドの手元のコピーがない状態で行う。
 
 <a id="openrtm-lua-rtm-lua"></a>
+<a id="rtm-lua-installation"></a>
+
 ## OpenRTM Lua（RTM-Lua）
 
 互換性のある Lua 5.1 と LuaRocks があれば再利用する。RTC を実行するインタープリターを選び、同じ Lua バージョンとアーキテクチャ向けに rock を導入する。

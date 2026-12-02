@@ -1,5 +1,7 @@
 # RTC lifecycle batch generation and operation
 
+<a id="windows-lua-rtc-deployment"></a>
+
 [日本語](ja/runtime.md) · [English](en/runtime.md)
 
 <a id="shortest-wsl2-rtc-procedure"></a>

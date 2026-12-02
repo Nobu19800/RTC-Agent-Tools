@@ -1,5 +1,7 @@
 # 実行環境のインストール
 
+<a id="rtm-lua-installation"></a>
+
 [日本語](ja/install-runtime.md) · [English](en/install-runtime.md)
 
 <a id="openrtm-aist--windows"></a>

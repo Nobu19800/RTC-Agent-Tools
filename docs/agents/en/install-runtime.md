@@ -30,6 +30,8 @@ Before cloning RTC-Agent-Tools or component repositories, run `git --version` in
 Run `git --version` again in the target shell before cloning. For the first clone of RTC-Agent-Tools, this check takes place before the local copy of this guide is available.
 
 <a id="openrtm-lua-rtm-lua"></a>
+<a id="rtm-lua-installation"></a>
+
 ## OpenRTM Lua (RTM-Lua)
 
 Reuse a compatible Lua 5.1 and LuaRocks installation when available. Choose the interpreter that will run the RTC and install rocks for that same Lua version and architecture.

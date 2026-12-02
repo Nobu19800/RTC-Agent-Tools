@@ -35,6 +35,8 @@ RTC を実行する物理マシンごとに名前サービスを 1 つ起動ま�
 
 ### Windows ネイティブで RTC を実行する
 
+[Lua RTC を含む構成は Windows Lua 配備手順を使う。](#windows-lua-rtc-deployment)
+
 [対応する構成は Windows ネイティブの最短手順を使う。](windows-rtc-shortest.md)
 
 Windows の指定では、RTC プロセスを Windows の実行ファイルまたはインストール済みの Windows インタープリターで起動する。構築・起動前に Windows PowerShell で対象環境を確認する。
@@ -43,6 +45,53 @@ Windows の指定では、RTC プロセスを Windows の実行ファイルま�
 - C++ のビルドでは Visual Studio の開発者用 PowerShell で MSVC と Windows SDK を確認する。確認例は `Get-Command cl, cmake` と `cmake --version`。
 - `Get-Command omniNames.exe` または OpenRTM のインストール先で名前サービスの実行ファイルを探す。既定ポートを使う場合は `Get-NetTCPConnection -LocalPort 2809 -State Listen` で既存リスナーの所有者を確認する。承認済みの接続先がローカルの場合は `rtls /localhost:2809/` で到達性を確認する。ほかの接続先はアドレスを置き換える。`Get-Command rtls, rtcat, rtcon, rtact, rtdeact, rtexit` と対象 Python の CORBA バインディングも確認する。
 - このフェーズのライフサイクル手順に沿って、承認済みシステム向けのネイティブバッチを作成する。WSL2 用の生成スクリプトと事前確認は WSL2 配備で使う。`generate_runtime_batches.py --legacy` は過去の特定構成専用である。カタログの Windows 起動定義はネイティブバッチの実行ファイルや引数の確認に使う。
+
+<a id="windows-lua-rtc-deployment"></a>
+
+### Windows ネイティブで Lua RTC を配備する
+
+設計承認後に [RTM-Lua の導入手順](install-runtime.md#rtm-lua-installation) に従い、配備先の Lua で `lua -v` と `lua -e 'assert(require("openrtm"))'` を確認する。Windows のライフサイクル手順に従い、設計で指定した Lua インタープリター、スクリプト、作業ディレクトリを使う。固定エンドポイントや以下の接続補助が必要な構成では、対象の `rtc.conf` と接続手順を個別に用意する。
+
+**登録 IOR のポートを照合する。** RTM-Lua 0.5.0 で `corba.endpoints: 127.0.0.1:0` を指定した結果、実際には別ポートで待ち受けても IOR にポート 0 が載る場合がある。番号を動的に割り当てる設定で症状が出たら、空いている固定ポートを RTC ごとに選び、実際に読み込む `rtc.conf` に例として `corba.endpoints: 127.0.0.1:31042` を指定する。起動前に最初のコマンドが既存リスナーを返さないことを確認する。起動後は実際の名前コンテキスト・インスタンス名と、起動記録にある PID を使い、名前サービスの IOR とそのプロセスの待受を照合する。ポート 0 や不一致があれば接続・活性化に進む前に配備設定を修正する。
+
+以下では Windows 配備生成物の `check_naming.py` を使う。個別配備では `scripts/templates/wsl-runtime/check_naming.py` を使用できる。実行には Windows 側の omniORBpy と OpenRTM の Python バインディングが必要である。
+
+```powershell
+$ns = 'localhost:2809'
+$context = 'rtcagent_example.cxt'
+$instance = 'AddOffset0.rtc'
+$port = 31042
+Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue
+
+# After startup, use the recorded RTC process ID in $rtcPid.
+$binding = python .\check_naming.py $ns --binding-ior $context $instance --ports
+if ($LASTEXITCODE -ne 0) { throw 'Cannot read the registered IOR.' }
+$advertised = @($binding | Select-Object -Skip 1)
+$listeners = @(Get-NetTCPConnection -State Listen -LocalPort $port -OwningProcess $rtcPid -ErrorAction SilentlyContinue)
+if ($advertised -notcontains [string]$port -or $advertised -contains '0' -or !$listeners) {
+    throw 'Registered IOR and the RTC listener do not match.'
+}
+```
+
+**C++ と Lua の混在接続で `rtcon` が失敗した場合。** 失敗したリンクに対応する両端の実ポートを `rtcat -l <RTCパス>:<ポート名>` で確認する。OutPort → InPort の方向、同じ IDL 型、両端で利用できる `corba_cdr`・`push`・`flush` を確認してから、承認済みの1本だけに `PortService.connect` を使う。互換性が確認できないときは原因を調べる。以下は Lua の `AddOffset0.out` から C++ の `ConsoleOut0.in` への例である。`$ns` と `$context` は上の確認と同じ値を使う。
+
+```powershell
+$properties = Join-Path (Get-Location) 'offset-to-receiver.connector.tsv'
+$tab = [char]9
+@(
+  "dataport.interface_type${tab}corba_cdr"
+  "dataport.dataflow_type${tab}push"
+  "dataport.subscription_type${tab}flush"
+) | Set-Content -LiteralPath $properties -Encoding ascii
+$edge = @($context, 'AddOffset0.rtc', 'out', 'ConsoleOut0.rtc', 'in',
+          'RTC::TimedLong', 'RTC::TimedLong', $properties)
+python .\check_naming.py $ns --connect @edge
+if ($LASTEXITCODE -ne 0) { throw 'PortService.connect failed.' }
+python .\check_naming.py $ns --connected @edge
+if ($LASTEXITCODE -ne 0) { throw 'Connector readback failed.' }
+```
+
+既存の接続を照合して、同等の接続があれば再利用する。プロパティの違う接続はエラーとして調査する。読み戻しが通ったら受信側を先に活性化し、実際に届いた値を確認する。
 
 <a id="stop-rtcs-with-a-monitoring-manager"></a>
 ## 監視用マネージャがある構成の停止

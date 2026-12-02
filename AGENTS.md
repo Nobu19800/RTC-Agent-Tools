@@ -13,6 +13,7 @@ Choose **one entry for the approved execution platform**. The shortest paths cov
 | RTC execution target | Entry and preflight | Supported tools |
 | --- | --- | --- |
 | Windows native | [Windows shortest guide](docs/agents/windows-rtc-shortest.md) · `preflight_environment.py --windows-rtc-system` | `make_session.py --platform windows`, `generate_session_rtcs.py`, `generate_runtime_batches.py --platform windows` for local RTCs |
+| Windows native with Lua RTCs | [RTM-Lua installation](docs/agents/install-runtime.md#rtm-lua-installation) and [Windows Lua deployment](docs/agents/runtime.md#windows-lua-rtc-deployment) after design approval | `make_session.py --platform windows` supports new Lua RTC designs. Follow the detailed Windows procedure for Lua implementation, fixed endpoints and mixed C++/Lua connections. |
 | WSL2, NameService hosted on Windows | [WSL2 shortest guide](docs/agents/wsl2-rtc-shortest.md) · `preflight_environment.py --wsl2-rtc-system` | WSL2 `make_session.py`, `generate_session_rtcs.py`, and the WSL2 batch generator |
 | Native Linux, Docker or multiple hosts | [Installation and deployment](docs/agents/runtime.md#phase-13-generate-rtc-lifecycle-batch-files) | Use platform-specific installation and runtime commands. Linux supports `generate_session_rtcs.py` with Builder. These targets use configuration-specific lifecycle commands. |
 

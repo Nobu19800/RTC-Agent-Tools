@@ -81,6 +81,8 @@ Shared settings and native batch subroutines may be added in the same directory 
 
 ### Windows-native RTC deployment
 
+[Use the Windows Lua deployment procedure for systems with Lua RTCs.](#windows-lua-rtc-deployment)
+
 [Use the Windows-native shortest procedure for supported configurations.](windows-rtc-shortest.md)
 
 For an explicit Windows target, run the RTC processes as Windows executables or with the installed Windows interpreter. Before building or starting, use Windows PowerShell to check the tools for this deployment:
@@ -89,6 +91,53 @@ For an explicit Windows target, run the RTC processes as Windows executables or 
 - For C++ builds, verify MSVC and the Windows SDK in a Visual Studio Developer PowerShell. Use `Get-Command cl, cmake` and `cmake --version`.
 - Locate `omniNames.exe` (`Get-Command omniNames.exe` or the installed OpenRTM directory) and confirm the owner of any existing listener with `Get-NetTCPConnection -LocalPort 2809 -State Listen` when using the default port. Verify CORBA reachability with `rtls /localhost:2809/` if the approved endpoint is local, or substitute the approved endpoint. Check `Get-Command rtls, rtcat, rtcon, rtact, rtdeact, rtexit` and the selected interpreter's CORBA bindings.
 - Prepare system-specific native batch files using the lifecycle steps in this phase. The WSL2 generators and environment probe apply to WSL2 deployments. `generate_runtime_batches.py --legacy` is tied to a historical configuration. The catalog Windows launch definitions provide executable and argument information for the native scripts.
+
+<a id="windows-lua-rtc-deployment"></a>
+
+### Deploy Lua RTCs on Windows native
+
+After design approval, follow [RTM-Lua installation](install-runtime.md#rtm-lua-installation) and check the selected Windows interpreter with `lua -v` and `lua -e 'assert(require("openrtm"))'`. Follow the Windows lifecycle procedure with the interpreter, Lua script, and working directory from the approved design. Prepare the effective `rtc.conf` and any scoped connector command explicitly when fixed endpoints or the fallback below are needed.
+
+**Verify the registered IOR port.** RTM-Lua 0.5.0 can advertise port 0 when configured with `corba.endpoints: 127.0.0.1:0`, even though the RTC listens on another port. If this occurs, assign an unused fixed port to each affected RTC and put it in the effective configuration, for example `corba.endpoints: 127.0.0.1:31042`. Run the first check before startup and confirm it returns no listener. After startup, use the deployed naming context, instance, and recorded process ID to compare the IOR and the actual listener owned by that PID. Resolve a zero port or a mismatch before connecting or activating the RTC.
+
+These commands use the Windows deployment's generated `check_naming.py`. For manual deployments, use the repository copy at `scripts/templates/wsl-runtime/check_naming.py` with Windows omniORBpy and the OpenRTM Python bindings.
+
+```powershell
+$ns = 'localhost:2809'
+$context = 'rtcagent_example.cxt'
+$instance = 'AddOffset0.rtc'
+$port = 31042
+Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue
+
+# After startup, use the recorded RTC process ID in $rtcPid.
+$binding = python .\check_naming.py $ns --binding-ior $context $instance --ports
+if ($LASTEXITCODE -ne 0) { throw 'Cannot read the registered IOR.' }
+$advertised = @($binding | Select-Object -Skip 1)
+$listeners = @(Get-NetTCPConnection -State Listen -LocalPort $port -OwningProcess $rtcPid -ErrorAction SilentlyContinue)
+if ($advertised -notcontains [string]$port -or $advertised -contains '0' -or !$listeners) {
+    throw 'Registered IOR and the RTC listener do not match.'
+}
+```
+
+**If `rtcon` rejects a mixed C++/Lua connection.** Inspect both live port profiles with `rtcat -l <rtc-path>:<port-name>`. Confirm the output-to-input direction, identical IDL types, and support on both ends for `corba_cdr`, `push`, and `flush`. Use `PortService.connect` only for that approved edge after confirming compatibility. The example connects Lua `AddOffset0.out` to C++ `ConsoleOut0.in` using the same `$ns` and `$context` as the IOR check.
+
+```powershell
+$properties = Join-Path (Get-Location) 'offset-to-receiver.connector.tsv'
+$tab = [char]9
+@(
+  "dataport.interface_type${tab}corba_cdr"
+  "dataport.dataflow_type${tab}push"
+  "dataport.subscription_type${tab}flush"
+) | Set-Content -LiteralPath $properties -Encoding ascii
+$edge = @($context, 'AddOffset0.rtc', 'out', 'ConsoleOut0.rtc', 'in',
+          'RTC::TimedLong', 'RTC::TimedLong', $properties)
+python .\check_naming.py $ns --connect @edge
+if ($LASTEXITCODE -ne 0) { throw 'PortService.connect failed.' }
+python .\check_naming.py $ns --connected @edge
+if ($LASTEXITCODE -ne 0) { throw 'Connector readback failed.' }
+```
+
+Reuse an equivalent live connector. Investigate a conflicting connector instead of adding a duplicate. After readback succeeds, activate the receiver first and verify a received value.
 
 ### Resolve runtime commands and settings
 
