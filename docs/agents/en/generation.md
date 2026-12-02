@@ -167,3 +167,8 @@ Require a successful exit status and verify the expected source/build files were
 Implement the RTC behavior in the generated skeleton using the final implementation instructions. Prefer adding new implementation files and keeping modifications to generated files minimal unless the project's local instructions say otherwise.
 
 The following C++, Python, and Lua implementation rules apply only to newly generated RTCs. Build existing RTCs as obtained from upstream, following Phase 12.
+## Windows shell and WSL2 JDK selection
+
+Run generation commands in Windows PowerShell. In Git Bash, prefix commands that pass Linux paths with `MSYS_NO_PATHCONV=1` to disable MSYS argument conversion for that command.
+
+If the default Java is 8, run `ls /usr/lib/jvm` inside the target WSL distribution and select an installed JDK 11 or later. For example, set `export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64`, verify with `"$JAVA_HOME/bin/java" -version`, and run `bash cuirtcbuilder.sh` from the same shell.

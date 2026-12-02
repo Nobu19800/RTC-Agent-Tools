@@ -46,3 +46,6 @@ These criteria apply only to work the user has requested beyond design/preparati
 - HTTP responses, process registration, and transport checks do not verify GUI rendering. Perform GUI checks only within the scope explicitly requested by the user.
 
 - Run the approved modules as separate components wherever the design specifies them. For an RTC, verify its instance and live ports through the intended NameService. A test harness that calls a component's callbacks or writes PDUs directly may verify an individual layer. Record that scope and separately verify the approved runtime before reporting it operational.
+## Verify a runtime configuration change
+
+Within the authorized runtime scope, use `rtconf <RTC-path>` to identify the active set. Record the original value with `rtconf <RTC-path> -s <set> get <parameter>`, then use `rtconf <RTC-path> -s <set> set <parameter> <test-value>` with a safe test value. Read it back and verify the actual effect through data or logs. In cleanup, even if the check fails, restore the original value with the same `set` command and verify restoration with `get`. Report restoration failures. A write to an inactive set does not demonstrate runtime behavior.

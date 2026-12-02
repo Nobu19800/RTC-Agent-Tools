@@ -187,6 +187,8 @@ If validation fails, fix the JSON before uploading.
 
 ## Phase 6: Upload the proposal to the temporary session server
 
+If the design contains confidential information, use the local Designer integration or a local JSON export. For a local file, present that file in phase 7 and report the rendering checks performed.
+
 For a local test, use [the local session client](../../local-designer.md) to upload the proposal and use its returned `designerUrl` in phase 7.
 
 Upload the generated session JSON to:
@@ -234,12 +236,12 @@ After matching API readback, one screenshot is sufficient when it shows the full
 
 Show a Markdown table with one row per instantiated component. Use the same table when presenting a revised design or a design loaded from RTSystemDesigner. Read the rows from the actual design's `components` array and verify the implementation status from the design or its provenance.
 
-| インスタンス名 | モジュール名 | 種別 | 実装区分 |
+| Instance name | Module name | Kind | Implementation status |
 | --- | --- | --- | --- |
-| ConsoleIn0 | ConsoleIn | RTC | 既存 |
-| DoubleValue0 | DoubleValue | RTC | 新規 |
+| ConsoleIn0 | ConsoleIn | RTC | existing |
+| DoubleValue0 | DoubleValue | RTC | new |
 
-Use `既存` for an available implementation that will be reused and `新規` for an implementation that the design calls for creating. Use `未確認` when there is insufficient evidence. Apply these labels to RTCs, Hakoniwa assets, and ROS 2 nodes. A newly placed instance of an existing implementation remains `既存`.
+Use `existing`, `new`, and `unverified` in English, and `既存`, `新規`, and `未確認` in Japanese. Apply these labels to RTCs, Hakoniwa assets, and ROS 2 nodes. A newly placed instance of an existing implementation counts as reuse.
 
 Prefer:
 
@@ -330,7 +332,7 @@ The design phase is complete only when all of the following are true:
 - proposed ports and connections were represented in JSON,
 - every mixed edge specifies the custom Hakoniwa interface and serializer contract, with unresolved implementation clearly identified,
 - the v2 JSON passed mechanical validation and matched the intended design before registration,
-- the registered session was read back from the API and its design contents matched the validated JSON,
-- the exact Designer URL was checked for correct rendering, or the completed checks and unverified display items were reported,
-- the user received the RTSystemDesigner link,
+- when a session server was used, API readback matched the validated JSON,
+- the design was checked for correct rendering, or the completed checks and unverified display items were reported,
+- the user received the RTSystemDesigner link or the local JSON file,
 - the agent is waiting for explicit design completion.

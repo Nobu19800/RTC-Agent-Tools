@@ -140,6 +140,8 @@ if __name__ == '__main__':
         parser.add_argument("--windows-ns", required=True, help="Shared NameService address from Windows")
         parser.add_argument("--wsl-ns", required=True, help="Same NameService address from WSL")
         parser.add_argument("--wsl-ip", required=True, help="Windows-reachable RTC publication IP")
+        parser.add_argument("--context-prefix", default="rtcagent",
+                            help="NameService context prefix (use codex for an existing legacy deployment)")
         parser.add_argument("--bind", action="append", default=[], metavar="NAME=WSL_VALUE")
         parser.add_argument("--fifo-input", action="append", default=[], metavar="COMPONENT_ID")
         parser.add_argument("--fifo-error-stop", action="append", default=[], metavar="COMPONENT_ID",

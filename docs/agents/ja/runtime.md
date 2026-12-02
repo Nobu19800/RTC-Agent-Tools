@@ -82,3 +82,21 @@ build/system/scripts/
 [詳細な原文（英語）](../en/runtime.md)
 
 WSL2 の既定値は `ORBnativeCharCodeSet=UTF-8` とし、Python RTC には `PYTHONUNBUFFERED=1` も設定する。明示された配備環境の値を優先する。PowerShell からは生成先で `.\start_rtcs.bat` のように実行する。FIFO を使う場合は [ConsoleIn の入力と停止](openrtm-samples.md#consolein-fifo-shutdown) に従う。
+
+### WSL2 の接続先と Python の配備変数
+
+Windows の PowerShell で次を実行する。Ubuntu は実際に使うディストリビューション名に置き換える。
+
+```powershell
+Get-NetIPAddress -AddressFamily IPv4 | Where-Object InterfaceAlias -Like 'vEthernet (WSL*'
+wsl -d Ubuntu -e ip -4 route show default
+wsl -d Ubuntu -e ip -4 addr show scope global
+```
+
+NAT 構成では Windows の WSL 用仮想アダプターの IPv4 と、WSL 内から見える既定ゲートウェイを照合する。WSL から到達できる Windows 側ネームサービスのアドレスを `--wsl-ns` に指定する。Windows と WSL で同じネームサービスに接続できることを確認する。 `--wsl-ip` には Windows から到達できる WSL 側の RTC 公開アドレスを指定する。ミラーモードなどでは実際に使える経路を確認して選ぶ。
+
+Python 構成の配備変数の例は `--bind "PYTHON_EXECUTABLE=/usr/bin/python3"`、`--bind "OPENRTM_PYTHON_EXAMPLES_DIR=/usr/share/openrtm-2.1/components/python3"`、`--bind "WORKSPACE_ROOT=/mnt/c/rtc-work"`。確定設計が参照する変数だけを、実際の WSL パスに置き換えて渡す。
+
+Windows では生成コマンドを PowerShell から実行する。Git Bash を使う場合は `MSYS_NO_PATHCONV=1 python scripts/generate_runtime_batches.py …` のように、コマンド単位で MSYS のパス変換を無効にする。
+
+v2 バッチの名前コンテキストは既定で `rtcagent_<セッションID>.cxt`。既存の `codex_` コンテキストで起動したシステムを扱うときは元のバッチを使うか、`--context-prefix codex` を指定して再生成する。稼働中に接頭辞を変更すると、既存の登録や PID 記録を参照できなくなる。

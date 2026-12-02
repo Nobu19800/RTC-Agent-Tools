@@ -167,3 +167,21 @@ Set `manager.shutdown_auto: NO` in the monitoring manager's dedicated configurat
 When verifying this configuration, keep the monitor running beyond the configured automatic-shutdown interval before requesting a stop. Confirm deactivation and connector removal from their results and report any cleanup failure separately from process exit.
 
 WSL2 defaults to `ORBnativeCharCodeSet=UTF-8` and sets `PYTHONUNBUFFERED=1` for Python RTCs. Explicit deployment environment values take precedence. In PowerShell, run the generated batches from their directory as `.\start_rtcs.bat` and likewise for the other operations. See [ConsoleIn input and shutdown](openrtm-samples.md#consolein-fifo-shutdown) for FIFO-based RTCs.
+
+### Find WSL2 addresses and bind Python deployment paths
+
+Run these commands in Windows PowerShell, replacing Ubuntu with the target distribution:
+
+```powershell
+Get-NetIPAddress -AddressFamily IPv4 | Where-Object InterfaceAlias -Like 'vEthernet (WSL*'
+wsl -d Ubuntu -e ip -4 route show default
+wsl -d Ubuntu -e ip -4 addr show scope global
+```
+
+With NAT, compare the Windows WSL adapter IPv4 address with the default gateway reported inside WSL. Use the Windows NameService address reachable from WSL for `--wsl-ns` and confirm that both clients reach the same NameService. For `--wsl-ip`, use the RTC publication address on WSL that Windows can reach. In mirrored mode or other network setups, select addresses using actual reachability.
+
+Typical Python bindings are `--bind "PYTHON_EXECUTABLE=/usr/bin/python3"`, `--bind "OPENRTM_PYTHON_EXAMPLES_DIR=/usr/share/openrtm-2.1/components/python3"`, and `--bind "WORKSPACE_ROOT=/mnt/c/rtc-work"`. Supply the bindings referenced by the approved design and substitute the actual WSL paths.
+
+Run the generator in Windows PowerShell. If using Git Bash, prefix the command with `MSYS_NO_PATHCONV=1` to keep MSYS from rewriting Linux paths.
+
+The v2 context defaults to `rtcagent_<session-id>.cxt`. For an existing `codex_` deployment, use its original batches or regenerate with `--context-prefix codex`. Keep the same context while the system is running to preserve access to registrations and ownership records.

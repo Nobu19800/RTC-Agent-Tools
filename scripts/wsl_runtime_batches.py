@@ -37,7 +37,8 @@ def render(args):
     design = json.loads(content)
     if design.get("version") != 2 or not design.get("components"):
         raise ValueError("Expected a confirmed v2 session with components")
-    context = "codex_" + require(TOKEN, design["id"], "session ID") + ".cxt"
+    context = (require(TOKEN, args.context_prefix, "naming context prefix") + "_"
+               + require(TOKEN, design["id"], "session ID") + ".cxt")
     distro = require(TOKEN, args.distro, "WSL distribution")
     host = require(PORT, args.host, "deployment host")
     windows_ns = require(r"[A-Za-z0-9_.-]+:[0-9]+", args.windows_ns, "Windows client NameService")

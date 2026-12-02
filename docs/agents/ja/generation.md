@@ -121,3 +121,8 @@ python .\json_to_rtc_xml.py "build/generated/<RTCName>/<RTCName>.json" "build/ge
 ```
 
 [詳細な原文（英語）](../en/generation.md)
+## Windows のシェルと WSL2 の JDK
+
+Windows では生成コマンドを PowerShell から実行する。Git Bash を使う場合は、Linux パスを渡すコマンドの前に `MSYS_NO_PATHCONV=1` を付ける。
+
+WSL2 の既定の Java が 8 の場合は、対象のディストリビューションで `ls /usr/lib/jvm` を実行し、インストール済みの JDK 11 以降を選ぶ。例えば `export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64` を設定し、`"$JAVA_HOME/bin/java" -version` を確認してから、同じシェルで `bash cuirtcbuilder.sh` を実行する。

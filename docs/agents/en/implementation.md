@@ -79,3 +79,6 @@ For existing RTCs selected in the final design, build the sources under `build/e
 The goal of this phase is to prepare a reproducible workspace, not to conceal build failures.
 
 ---
+## Python RTC build checks
+
+In phase 12, use the interpreter and dependencies selected for deployment. Run `python -m py_compile path/to/Module.py`, then import the module using that interpreter, the deployment working directory, and the same module search path. Confirm OpenRTM and generated IDL imports as applicable. If importing the entry point would start the RTC, check modules and dependencies that can be imported without starting it and report the entry-point import as unverified.
