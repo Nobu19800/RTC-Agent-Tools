@@ -1,4 +1,5 @@
 """Generate the approved local system's lifecycle batches, without running RTCs."""
+import argparse
 import hashlib
 import json
 import os
@@ -128,4 +129,22 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if len(sys.argv) == 1:
+        main()
+    else:
+        parser = argparse.ArgumentParser(description="Generate WSL2 lifecycle batches from confirmed v2 JSON")
+        parser.add_argument("--session", required=True, type=Path)
+        parser.add_argument("--output", required=True, type=Path)
+        parser.add_argument("--distro", required=True)
+        parser.add_argument("--host", required=True, help="Deployment host label in the session")
+        parser.add_argument("--windows-ns", required=True, help="Shared NameService address from Windows")
+        parser.add_argument("--wsl-ns", required=True, help="Same NameService address from WSL")
+        parser.add_argument("--wsl-ip", required=True, help="Windows-reachable RTC publication IP")
+        parser.add_argument("--bind", action="append", default=[], metavar="NAME=WSL_VALUE")
+        parser.add_argument("--fifo-input", action="append", default=[], metavar="COMPONENT_ID")
+        args = parser.parse_args()
+        from scripts.wsl_runtime_batches import render
+        try:
+            render(args)
+        except (KeyError, TypeError, ValueError, OSError) as exc:
+            parser.error(str(exc))

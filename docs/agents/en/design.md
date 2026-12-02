@@ -35,7 +35,7 @@ Use this list only as a search and design aid.
 
 ## Phase 2: Refresh/check and search all three catalogs
 
-Always refresh `catalog/rtc_catalog.json` from the canonical URL before catalog-based design.
+Check the RTC catalog once per task with the conditional refresh in [Services](services.md).
 Also search `catalog/openrtm_samples_catalog.json` with `rtc_search.py`. Prefer its entry when an installed OpenRTM sample matches the selected name and implementation language.
 
 Also check `catalog/hakoniwa_catalog.json` against its source XML using `python scripts/build_hakoniwa_catalog.py --check`. If the source is available and changed, regenerate it and repeat the check. If the source is unavailable, retain the recorded source/hash, report freshness as unverified and continue provisional design from the saved catalog; do not claim a fresh source verification or invent a remote catalog URL.
@@ -312,7 +312,7 @@ Agent:
 
 The design phase is complete only when all of the following are true:
 
-- the current RTC catalog was downloaded and the XML-derived asset catalog was checked (or its unverified freshness was reported),
+- the RTC catalog and the XML-derived asset catalog were checked for freshness, or the unverified checks were reported,
 - all three catalogs were searched and suitable module selections were made,
 - missing RTCs were explicitly marked as generated,
 - proposed ports and connections were represented in JSON,

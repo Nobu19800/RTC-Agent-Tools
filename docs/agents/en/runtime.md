@@ -4,13 +4,61 @@ Part of the mandatory repository instructions linked from [AGENTS.md](../../../A
 Read before generating, editing, or running lifecycle batches. Also read the runtime-setting format rules in [implementation.md](implementation.md) and log/completion rules in [verification.md](verification.md).
 All command examples and workspace paths are relative to the repository root unless explicitly stated otherwise.
 
+<a id="shortest-wsl2-rtc-procedure"></a>
+
+## Shortest procedure for two existing RTCs in WSL2
+
+Use this procedure by default for a confirmed v2 design with two existing RTCs, matching DataPorts, and a running shared Windows NameService. If the user asks for the detailed procedure, follow [Phase 13](#phase-13-generate-rtc-lifecycle-batch-files) and the [verification guide](verification.md), including applicable setup and recovery checks. Consult the relevant detailed sections if a configuration or blocker falls outside this checklist. Design approval and execution and GUI authorization gates apply in either case.
+
+1. Select the distribution with `wsl -l -v`. Confirm the deployment binaries, Windows rtshell/Python, and CORBA reachability to the shared NameService from both environments. Confirm that Windows can reach the address the WSL RTCs will advertise.
+2. Use the [v2 generation command](#v2-wsl-batch-generation) with the confirmed session and the verified deployment bindings. Run `start_rtcs.bat`, `connect_ports.bat`, and `activate_rtcs.bat` in order. Check the receiver's real data against the sender.
+3. When stopping is authorized, run `deactivate_rtcs.bat` and `stop_rtcs.bat`. Check that both RTC registrations and owned processes are gone and the shared NameService remains available. Apply the [verification scope](verification.md#verification-scope) when deciding which checks to repeat.
+
+## One NameService per machine
+
+Run or reuse one CORBA NameService on each participating machine that runs RTCs. Register each RTC with the NameService on its own machine. For cross-machine connections, resolve each RTC using its own machine's NameService and verify that its advertised RTC IOR is reachable. Configure management tools to query each machine as needed. Use port **2809** by default on each machine.
+
+Reserve TCP **2810** for the OpenRTM master manager. For a standalone RTC with a fixed `corba.endpoints` setting, choose an available port other than the NameService and master manager ports. Use distinct fixed ports for RTC processes listening on the same address.
+
+### Windows and WSL2 on the same machine
+
+From PowerShell, put multiline or quote-sensitive Bash commands in a script and run it with `wsl -d <distro> -e bash <WSL-path>`. If Windows and WSL use the same hostname, use a session-specific naming context and verify the actual registration paths before connecting. Tk or drawstuff GUI processes can outlive `rtexit`. Verify deregistration and owned process exit separately.
+
+For two existing RTCs in WSL2, select the distribution with `wsl -l -v`. Check the runtime and rtshell versions, `apt-cache policy openrtm2`, and `DISPLAY` if a GUI is needed. Identify listeners with `Get-NetTCPConnection -LocalPort 2809 -State Listen` on Windows and `ss -ltnp 'sport = :2809'` in WSL. Apply the reachability rules below, then use the five lifecycle batches for the confirmed design. Verify actual data transfer and follow [the verification scope](verification.md#verification-scope) for repeat runs. If rtshell 4.2.10 rejects an approved connection between different IDL types, a dedicated `PortService.connect` helper can be used after checking the live endpoints and serializer.
+
+OpenRTM or ODE built from source can be installed under a dedicated prefix such as `~/rtc-agent-deps/<name>/<revision>` in the target distribution. Record the source URL, commit, target OS and architecture, build settings, dependencies, and verification result with the installation. Reuse a verified build when those details match the deployment requirements.
+
+For isolated Python serializer checks that use omniORB CDR, initialize the ORB first and set the same endianness as the intended connection.
+
+Use one shared CORBA NameService instance across Windows and all participating WSL2 distributions. Before starting RTCs or a NameService, inspect listeners and service ownership on Windows and in the participating distributions. Reuse the existing instance if both environments can query its root naming context through its advertised IOR. If none is running, start one instance on either Windows or WSL2, using port **2809** by default. Configure all participating RTCs and clients, including rtshell and RTSystemEditor, to use the same shared endpoint. Verify CORBA access from both environments and from any additional host in the approved deployment.
+
+If multiple instances already exist, or the sole instance is reachable only from one environment, identify the owners and affected users and report the conflict. Resolve it through an authorized consolidation or reconfiguration that preserves required registrations and unrelated workloads. A failed reachability check must never trigger a second instance. Keep shared infrastructure running when stopping individual systems.
+
+For Docker deployments using bridge networking, run one dedicated CORBA NameService in each container that runs OpenRTM RTCs. Configure the RTCs in each container to register with their container's instance. Port **2809** can be reused inside each isolated container. If clients connect from outside a container, configure distinct host ports when publishing ports on the same host address, and verify that each NameService and RTC advertises an IOR reachable by the intended clients. The shared Windows/WSL2 rule still applies to native processes and containers using host networking.
+
+When launching an RTC in WSL2, if the user or approved deployment does not explicitly specify its CORBA endpoint address, configure the RTC to publish an IP address reachable from Windows. Resolve a suitable address from the current WSL2 network configuration and verify Windows-to-RTC reachability; do not rely on an automatically selected interface, wildcard, or WSL-local hostname being reachable. Preserve explicitly specified endpoints and report any reachability problem instead of silently replacing them. Apply the detailed endpoint selection and verification rules in [Runtime batches](docs/agents/runtime.md).
+
+If the shared NameService runs in WSL2 and its address is unspecified, publish a WSL2 IP reachable from Windows. If it runs in Windows, publish a Windows address reachable from WSL2. Verify the listening socket and published IOR separately. Preserve explicit endpoint choices and report any reachability conflict. Restart only the verified owning service or process when applying an authorized endpoint change, and preserve its registration data.
+
+For this deployment, restart the NameService only on the first application of the selected endpoint configuration. Record that application in durable non-JSON state; subsequent RTC starts reuse the healthy service without restarting it. Do not reset this state on RTC shutdown or enter an automatic restart loop on a later health-check failure. An endpoint/network change requires a new reviewed configuration application. Preserve registration data and unrelated bindings throughout.
+
 ## Phase 13: Generate RTC lifecycle batch files
 
 Prepare RTC DataPort to ROS 2 topic edges with [ROS2Transport preconnections](ros2-transport.md) in the RTC manager configuration. Keep these single-ended connections out of the RTC-to-RTC `rtcon` batches.
 
 After retrieving the final design and preparing the build workspace, generate Windows batch files for operating the RTCs actually instantiated in `build/system/final-session.json`. Include both existing and generated RTCs. Do not include unused templates.
 
-For version 2, select RTCs from `components` using `data.moduleKind == "rtc"` and read settings from `component.data`. Do not launch or activate Hakoniwa assets or ROS 2 nodes as RTCs based on diagram `type: "rtc"`. Run ROS 2 nodes using the [ROS 2 workflow](ros2.md). Classify RTC/Hakoniwa edges by both endpoint module kinds: mixed and asset-only edges require verified Hakoniwa PDU/transport handling, not automatic ordinary CORBA connections. Report unresolved asset startup or bridge requirements separately. The legacy `scripts/generate_runtime_batches.py` is not yet a version 2/mixed-system generator; adapt and verify it before use.
+For version 2, select RTCs from `components` using `data.moduleKind == "rtc"` and read settings from `component.data`. Do not launch or activate Hakoniwa assets or ROS 2 nodes as RTCs based on diagram `type: "rtc"`. Run ROS 2 nodes using the [ROS 2 workflow](ros2.md). Classify RTC/Hakoniwa edges by both endpoint module kinds. Mixed and asset-only edges require verified Hakoniwa PDU/transport handling. Report unresolved asset startup or bridge requirements separately.
+
+<a id="v2-wsl-batch-generation"></a>
+
+For an RTC-only WSL2 deployment with the shared Windows NameService, generate the five batches and render the settings and process templates from the confirmed v2 session:
+
+```powershell
+python scripts/generate_runtime_batches.py --session build/system/final-session.json --output build/system/scripts --distro Ubuntu --host WSL2-Ubuntu --windows-ns 127.0.0.1:2809 --wsl-ns <WindowsIP>:2809 --wsl-ip <WSL_IP> --bind "OPENRTM_CPP_EXAMPLES_DIR=<WSL-examples-directory>"
+```
+
+Use the confirmed Deployment Host label, verified endpoints, and one `--bind NAME=VALUE` per required reference. On Windows, make rtshell and its Python CORBA bindings available on PATH. The generator supports acyclic RTC graphs with same-type DataPort connections. Use the dedicated runtime procedures for service or custom transport connections and mixed systems. Run the five batches in lifecycle order, or pass `--plan` to inspect one without executing it. The process logs are under the output directory's `logs/`.
 
 Place the batch files under:
 

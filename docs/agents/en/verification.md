@@ -39,3 +39,9 @@ These criteria apply only to work the user has requested beyond design/preparati
 - For authorized runtime checks, report registration/state checks, connection checks, real data-transfer checks, and hardware behavior separately. Record the observed states and commands actually issued without inferring an unobserved lifecycle history.
 - For authorized shutdown, account for every target's registration and owned process/manager, report any unknown or remaining resources, and preserve shared infrastructure. Include failed attempts and recovery actions; distinguish a workaround from a verified permanent generator/batch fix.
 - Review and preserve the available post-exit logs with run identity, command exit codes, time bases, warnings/errors and verification scope. Do not report an error-free run based on empty pre-exit logs, a successful batch exit code, or an INACTIVE snapshot alone.
+## Verification scope
+
+- On first deployment or after changes to startup or shutdown logic, verify registration, connections and real data, deactivation and shutdown, and a restart without duplicate processes or stale registrations within the authorized scope.
+- For a settings-only change, verify the changed settings, their consumers, and affected connections and outcomes. Reuse prior evidence only where the configuration, dependencies, and environment that produced it still apply. Record checks reused and behavior that remains unverified.
+- HTTP responses, process registration, and transport checks do not verify GUI rendering. Perform GUI checks only within the scope explicitly requested by the user.
+

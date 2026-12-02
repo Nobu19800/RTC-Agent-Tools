@@ -2,6 +2,10 @@
 
 [日本語](ja/runtime.md) · [English](en/runtime.md)
 
+<a id="shortest-wsl2-rtc-procedure"></a>
+
+[最短手順](ja/runtime.md#shortest-wsl2-rtc-procedure) · [Shortest procedure](en/runtime.md#shortest-wsl2-rtc-procedure)
+
 <a id="phase-13-generate-rtc-lifecycle-batch-files"></a>
 <a id="resolve-runtime-commands-and-settings"></a>
 <a id="required-use-of-rtshell"></a>

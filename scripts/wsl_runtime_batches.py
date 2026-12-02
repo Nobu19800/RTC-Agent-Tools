@@ -1,0 +1,281 @@
+"""Render Windows lifecycle batches for a confirmed RTC-only WSL2 deployment."""
+import hashlib
+import heapq
+import ipaddress
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+
+from scripts.direct_runtime_batches import COMMON
+
+
+TEMPLATES = Path(__file__).parent / "templates" / "wsl-runtime"
+TOKEN = r"[A-Za-z0-9_-]+"
+PORT = r"[A-Za-z0-9_.-]+"
+VAR = re.compile(r"\$\{([A-Za-z_][A-Za-z_0-9]*)\}")
+
+
+def require(pattern, value, label):
+    if not isinstance(value, str) or not re.fullmatch(pattern, value):
+        raise ValueError(f"Invalid {label}: {value!r}")
+    return value
+
+
+def binding(value):
+    key, separator, result = value.partition("=")
+    require(r"[A-Za-z_][A-Za-z_0-9]*", key, "binding name")
+    if not separator or not result:
+        raise ValueError(f"Expected NAME=VALUE: {value!r}")
+    return key, result
+
+
+def render(args):
+    final = args.session.resolve()
+    content = final.read_bytes()
+    design = json.loads(content)
+    if design.get("version") != 2 or not design.get("components"):
+        raise ValueError("Expected a confirmed v2 session with components")
+    context = "codex_" + require(TOKEN, design["id"], "session ID") + ".cxt"
+    distro = require(TOKEN, args.distro, "WSL distribution")
+    host = require(PORT, args.host, "deployment host")
+    windows_ns = require(r"[A-Za-z0-9_.-]+:[0-9]+", args.windows_ns, "Windows client NameService")
+    wsl_ns = require(r"[A-Za-z0-9_.-]+:[0-9]+", args.wsl_ns, "WSL client NameService")
+    wsl_ip = require(r"[0-9.]+", args.wsl_ip, "WSL IOR address")
+    ipaddress.IPv4Address(wsl_ip)
+    bindings = dict(binding(value) for value in args.bind)
+    known_input = set(args.fifo_input)
+    components = {}
+    instances = set()
+    files = {}
+    addresses = {}
+
+    def resolve(value):
+        return VAR.sub(lambda match: bindings[match[1]], value)
+
+    for component in design["components"]:
+        node = require(TOKEN, component["id"], "component ID")
+        data = component["data"]
+        deployment = data["deployment"]
+        if data["moduleKind"] != "rtc" or deployment["host"] != host:
+            raise ValueError(f"{node} is outside the selected RTC-only WSL2 deployment")
+        name = require(TOKEN, data["name"], "module name")
+        instance = require(TOKEN, data["instanceName"], "instance name")
+        if node in components or instance in instances:
+            raise ValueError(f"Duplicate ID or instance: {node}/{instance}")
+        components[node] = data
+        instances.add(instance)
+
+        executable = resolve(deployment["executable"])
+        workdir = resolve(deployment["workingDirectory"])
+        if not executable or not workdir.startswith("/"):
+            raise ValueError(f"{node}: specify an executable and absolute WSL working directory")
+        command = [executable, *(resolve(arg) for arg in shlex.split(deployment.get("arguments", "")))]
+        if any(arg in ("-f", "-o") or arg.startswith(("-f", "-o")) for arg in command[1:]):
+            raise ValueError(f"{node}: merge Manager arguments into reviewed configuration first")
+        env = [f"{key}={resolve(value)}" for key, value in (
+            binding(line) for line in deployment.get("environment", "").splitlines() if line.strip()
+        )]
+        config = data.get("rtcConf", {})
+        if config.get("corbaNameServers") not in (None, "", "localhost", wsl_ns):
+            raise ValueError(f"{node}: NameService conflicts with the selected WSL endpoint")
+        endpoint = config.get("corbaEndpoints") or f"{wsl_ip}:0"
+        require(r"[A-Za-z0-9_.-]+:[0-9]+", endpoint, "RTC IOR endpoint")
+        if endpoint.rsplit(":", 1)[1] in ("2809", "2810"):
+            raise ValueError(f"{node}: RTC endpoint uses a reserved port")
+        addresses[node] = endpoint.rsplit(":", 1)[0]
+        auto = require(r"YES|NO", config.get("managerShutdownAuto") or "YES", "manager shutdown")
+        lines = [
+            f"corba.nameservers: {wsl_ns}",
+            f"corba.endpoints: {endpoint}",
+            f"naming.formats: {context}/%n.rtc",
+            f"manager.shutdown_auto: {auto}",
+            "manager.shutdown_on_nortcs: YES",
+            "logger.enable: NO",
+        ]
+        component_config_key = ""
+        if data.get("configuration"):
+            category = require(PORT, data.get("category"), f"{node} configuration category")
+            component_config_key = f"{category}.{instance}.config_file"
+            values = []
+            for option in data["configuration"]:
+                key = require(PORT, option["name"], "configuration key")
+                value = require(r"[^\r\n]*", resolve(option.get("value", option.get("defaultValue", ""))),
+                                "configuration value")
+                values.append(f"conf.default.{key}: {value}")
+            files[f"config/{node}.component.conf"] = "\n".join(values) + "\n"
+        files[f"config/{node}.conf"] = "\n".join(lines) + "\n"
+        files[f"config/{node}.sh"] = "\n".join([
+            f"context={shlex.quote(context)}",
+            f"workdir={shlex.quote(workdir)}",
+            f"stdin_mode={'fifo' if node in known_input else 'null'}",
+            f"component_config_key={shlex.quote(component_config_key)}",
+            f"command=({shlex.join(command)})",
+            f"environment=({shlex.join(env)})",
+        ]) + "\n"
+    if known_input - components.keys():
+        raise ValueError("FIFO input refers to an unknown component")
+
+    def endpoint_for(node):
+        return f"%RTC_NS_ROOT%/%RTC_CONTEXT%/{components[node]['instanceName']}.rtc"
+
+    links = []
+    predecessors = {node: set() for node in components}
+    edge_ids = set()
+    for edge in design["edges"]:
+        edge_id = require(TOKEN, edge["id"], "edge ID")
+        if edge_id in edge_ids:
+            raise ValueError(f"Duplicate edge: {edge_id}")
+        edge_ids.add(edge_id)
+        source, target = edge["source"], edge["target"]
+        ports = []
+        for side, node in (("source", source), ("target", target)):
+            candidates = [p for p in components[node]["ports"] if p["id"] == edge[f"{side}Handle"]]
+            if len(candidates) != 1:
+                raise ValueError(f"{edge_id}: resolve the {side} port unambiguously")
+            ports.append(candidates[0])
+        a, b = ports
+        if (edge["data"]["connectionType"] != "data" or a["direction"] != "out"
+                or b["direction"] != "in" or not a.get("dataType")
+                or a["dataType"] != b.get("dataType")
+                or any(p.get("portType") != "data" for p in ports)
+                or any(key in edge["data"] for key in ("serializer", "serializerContract", "properties"))):
+            raise ValueError(f"{edge_id}: requires a dedicated service or transport/serializer procedure")
+        data_type = require(r"[A-Za-z0-9_:/.-]+", a["dataType"], "data type")
+        ports = [f"{endpoint_for(node)}:{require(PORT, port['name'], 'port name')}"
+                 for node, port in zip((source, target), ports)]
+        links.append((edge_id, *ports, data_type))
+        predecessors[target].add(source)
+    remaining = {n: len(p) for n, p in predecessors.items()}
+    ready = [n for n in remaining if remaining[n] == 0]
+    heapq.heapify(ready)
+    order = []
+    while ready:
+        node = heapq.heappop(ready)
+        order.append(node)
+        for target, sources in predecessors.items():
+            if node in sources:
+                remaining[target] -= 1
+                if remaining[target] == 0:
+                    heapq.heappush(ready, target)
+    if len(order) != len(components):
+        raise ValueError("A cyclic graph needs an explicitly reviewed lifecycle order")
+
+    output = args.output.resolve()
+    session_path = os.path.relpath(final, output).replace("%", "%%")
+    if not session_path.isascii():
+        raise ValueError("Use ASCII path segments between the session and output directory")
+    settings = (TEMPLATES / "settings.bat").read_text(encoding="utf-8")
+    for key, value in {
+        "DISTRO": distro, "WINDOWS_NS": windows_ns, "CONTEXT": context,
+        "SESSION": "%~dp0" + session_path,
+        "DIGEST": hashlib.sha256(content).hexdigest(),
+    }.items():
+        settings = settings.replace(f"@{key}@", value)
+    files["settings.bat"] = settings
+    files["wsl_rtc_process.sh"] = (TEMPLATES / "wsl_rtc_process.sh").read_text(encoding="utf-8")
+    files["check_naming.py"] = (TEMPLATES / "check_naming.py").read_text(encoding="utf-8")
+    files["Start-WslRtc.ps1"] = (TEMPLATES / "Start-WslRtc.ps1").read_text(encoding="utf-8")
+    files["runtime_checks.bat"] = COMMON.replace(
+        'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Start-OwnedRtc.ps1" -Mode Check -Node "%~5" >>"%RTC_LOG%" 2>&1',
+        'wsl.exe -d %RTC_WSL_DISTRO% -e bash ./wsl_rtc_process.sh check %~5',
+    ).replace('%RTC_SESSION%_%~5', '%RTC_CONTEXT%_%~5').replace(
+        'call "%RTLS%" "%RTC_NS_ROOT%/"', 'python "%~dp0check_naming.py" "%RTC_NS_ROOT:~1%"',
+    )
+
+    check = 'call "%~dp0runtime_checks.bat"'
+    wsl = 'wsl.exe -d %RTC_WSL_DISTRO% -e bash ./wsl_rtc_process.sh'
+    lookup = {n: f'python "%~dp0check_naming.py" "%RTC_NS_ROOT:~1%" "%RTC_CONTEXT%" '
+                 f'"{components[n]["instanceName"]}.rtc"' for n in components}
+    owned = {n: [
+        f'python "%~dp0check_naming.py" "%RTC_NS_ROOT:~1%" --owned "%RTC_CONTEXT%" '
+        f'"{components[n]["instanceName"]}.rtc" "{components[n]["name"]}" "{addresses[n]}" >"%RTC_QUERY%" || goto failed',
+        'set "RTC_PORT="',
+        'set /p RTC_PORT=<"%RTC_QUERY%"',
+        'if not defined RTC_PORT goto failed',
+        f'{wsl} check {n} %RTC_PORT% || goto failed',
+    ] for n in components}
+    attached = []
+    for edge, a, b, data_type in links:
+        source, target = (path.rsplit("/", 1)[1].split(":") for path in (a, b))
+        assertion = (f'python "%~dp0check_naming.py" "%RTC_NS_ROOT:~1%" --connected "%RTC_CONTEXT%" '
+                     f'"{source[0]}" "{source[1]}" "{target[0]}" "{target[1]}" "{data_type}"')
+        attached.append((assertion, edge, a, b))
+    stages = {name: [] for name in ("start_rtcs", "connect_ports", "activate_rtcs", "deactivate_rtcs", "stop_rtcs")}
+    for node in order:
+        path = endpoint_for(node)
+        stages["start_rtcs"] += [
+            lookup[node],
+            "if errorlevel 2 goto failed",
+            f"if errorlevel 1 goto launch_{node}",
+            *owned[node],
+            f"goto started_{node}",
+            f":launch_{node}",
+            f'powershell.exe -NoProfile -File "%~dp0Start-WslRtc.ps1" '
+            f'-Distribution %RTC_WSL_DISTRO% -Component {node} || goto failed',
+            f'{check} wait_state "{path}" Inactive || goto failed',
+            *owned[node],
+            f':started_{node}',
+        ]
+    for stage in ("connect_ports", "activate_rtcs"):
+        for node in order:
+            stages[stage] += owned[node]
+    for assertion, edge, a, b in attached:
+        stages["connect_ports"] += [
+            assertion,
+            "if errorlevel 2 goto failed",
+            f"if not errorlevel 1 goto connected_{edge}",
+            f'call "%RTCON%" -d -n "{edge}" "{a}" "{b}" || goto failed',
+            f"{assertion} || goto failed",
+            f":connected_{edge}",
+        ]
+        stages["activate_rtcs"].append(f"{assertion} || goto failed")
+    for node in reversed(order):
+        path = endpoint_for(node)
+        stages["activate_rtcs"] += [
+            f'{check} state "{path}" || goto failed',
+            f'if "%RTC_STATE%"=="Active" goto active_{node}',
+            f'call "%RTACT%" "{path}" || goto failed',
+            f'{check} wait_state "{path}" Active || goto failed',
+            f':active_{node}',
+        ]
+    for node in order:
+        path = endpoint_for(node)
+        deactivate = [
+            *owned[node],
+            f'{check} state "{path}" || goto failed',
+            f'if "%RTC_STATE%"=="Inactive" goto inactive_{node}',
+            f'call "%RTDEACT%" "{path}" || goto failed',
+            f'{check} wait_state "{path}" Inactive || goto failed',
+            f':inactive_{node}',
+        ]
+        stages["deactivate_rtcs"] += deactivate
+        stages["stop_rtcs"] += [
+            lookup[node],
+            "if errorlevel 2 goto failed",
+            f"if errorlevel 1 goto exited_{node}",
+            *deactivate,
+            f'call "%RTEXIT%" "{path}" || goto failed',
+            f':exited_{node}',
+            f'{wsl} wait-exit "{node}" || goto failed',
+            lookup[node],
+            "if errorlevel 2 goto failed",
+            "if not errorlevel 1 goto failed",
+        ]
+    for name, commands in stages.items():
+        files[f"{name}.bat"] = "\n".join([
+            "@echo off", 'if /i "%~1"=="--plan" (type "%~f0" & exit /b 0)',
+            "setlocal DisableDelayedExpansion", 'pushd "%~dp0" || exit /b 1',
+            'call "%~dp0settings.bat"',
+            f'{check} check_design || goto failed', f'{check} wait_ns || goto failed',
+            *commands, 'del "%RTC_QUERY%" 2>nul', "popd", "exit /b 0", ":failed",
+            'if exist "%RTC_QUERY%" type "%RTC_QUERY%"',
+            f"echo {name} failed. 1>&2", "popd", "exit /b 1", "",
+        ])
+    for name, content in files.items():
+        path = output / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content.replace("\n", "\r\n").encode("utf-8") if name.endswith(".bat")
+                         else content.encode("utf-8"))
+    print(f"Generated five WSL2 lifecycle batches in {output}")

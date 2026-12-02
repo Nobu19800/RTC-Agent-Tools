@@ -1,6 +1,6 @@
 # リポジトリのツールとサービス
 
-- 一般 RTC カタログは正規 URL から更新し、`python rtc_search.py catalog/rtc_catalog.json <語> --json` で検索する。付属サンプルは `catalog/openrtm_samples_catalog.json` も検索する。コンポーネント名・言語・型・出所を照合する。
+- 一般 RTC カタログは設計タスクごとに一度だけ下記のコマンドで鮮度を確認する。検索は `python rtc_search.py catalog/rtc_catalog.json <語> --json` で行う。既定ではローカルのみ（`--offline`）。絞り込んだ候補に不足する情報がある場合に限り、同じ検索語で `--fetch-xml` を指定して候補の XML 詳細を取得する。付属サンプルも検索し、コンポーネント名・言語・型・出所を照合する。
 - 箱庭は `hakoniwa_search.py` と XML 由来カタログの確認を併用する。ROS 2 は `python scripts/ros2_system.py search` を使う。
 
 [一般 RTC カタログ](https://raw.githubusercontent.com/Nobu19800/RTC-Agent-Tools/refs/heads/main/catalog/rtc_catalog.json) · [カタログ形式](../../../catalog/README.md)
@@ -39,8 +39,10 @@ catalog/rtc_catalog.json
 ```
 
 ```bash
-curl -L "https://raw.githubusercontent.com/Nobu19800/RTC-Agent-Tools/refs/heads/main/catalog/rtc_catalog.json" -o catalog/rtc_catalog.json
+python scripts/refresh_rtc_catalog.py
 ```
+
+保存済み ETag が手元のカタログに対応する場合は条件付きで取得する。HTTP 304 の場合は手元のファイルを使う。通信や検証に失敗した場合は鮮度未確認と記録し、既存ファイルがあれば使う。
 
 ```text
 https://rt-session-server.rtsystem-designer-web.workers.dev

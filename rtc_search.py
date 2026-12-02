@@ -24,6 +24,7 @@ Usage:
     python rtc_search.py rtc_catalog.json "mobile robot"
     python rtc_search.py rtc_catalog.json --all
     python rtc_search.py rtc_catalog.json camera --json
+    python rtc_search.py rtc_catalog.json camera --fetch-xml
 """
 
 import argparse
@@ -64,10 +65,12 @@ def fetch_text(url: str) -> str:
     return data.decode("utf-8", errors="replace")
 
 
-def get_xml_text(entry: Dict[str, Any]) -> Optional[str]:
+def get_xml_text(entry: Dict[str, Any], fetch_remote: bool) -> Optional[str]:
     content = entry.get("rtcXmlContent")
     if isinstance(content, str) and content.strip():
         return content
+    if not fetch_remote:
+        return None
 
     for key in ("rawRtcXmlUrl", "rtcXmlUrl"):
         url = entry.get(key)
@@ -277,11 +280,11 @@ def parse_service_ports(root: ET.Element) -> List[Dict[str, Any]]:
     return services
 
 
-def parse_entry(entry: Dict[str, Any]) -> Dict[str, Any]:
+def parse_entry(entry: Dict[str, Any], fetch_remote: bool = False) -> Dict[str, Any]:
     source = entry.get("source")
     # Pinned sample profiles are already indexed by the catalog generator.
     indexed_sample = isinstance(source, dict) and "profilePath" in source and "upstreamProfilePath" in source
-    xml_text = None if indexed_sample else get_xml_text(entry)
+    xml_text = None if indexed_sample else get_xml_text(entry, fetch_remote)
     root = None
     parse_error = None
 
@@ -437,6 +440,11 @@ def main() -> int:
         action="store_true",
         help="Output results as JSON"
     )
+    xml_mode = parser.add_mutually_exclusive_group()
+    xml_mode.add_argument("--offline", action="store_true",
+                          help="Use only local catalog data (default)")
+    xml_mode.add_argument("--fetch-xml", action="store_true",
+                          help="Fetch XML details for entries matching the local search")
     args = parser.parse_args()
 
     catalog_path = Path(args.catalog)
@@ -461,17 +469,16 @@ def main() -> int:
         print("Error: catalog must be a JSON object or array.", file=sys.stderr)
         return 1
 
-    parsed = []
-    for entry in entries:
-        if isinstance(entry, dict):
-            parsed.append(parse_entry(entry))
+    if not args.all and not args.query.strip():
+        parser.error("Specify a search query or use --all")
 
-    if args.all:
-        results = parsed
-    else:
-        if not args.query.strip():
-            parser.error("Specify a search query or use --all")
-        results = [item for item in parsed if matches(item, args.query)]
+    results = []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        item = parse_entry(entry)
+        if args.all or matches(item, args.query):
+            results.append(parse_entry(entry, fetch_remote=True) if args.fetch_xml else item)
 
     if args.json:
         print(json.dumps(results, ensure_ascii=False, indent=2))

@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+action=${1:?operation required}
+id=${2:?RTC ID required}
+[[ $id =~ ^[a-zA-Z0-9_-]+$ ]]
+source "./config/$id.sh"
+
+state_root=$HOME/.cache/rtc-agent-tools/"$context"
+mkdir -p -m 700 -- "$state_root" ./logs
+state=$state_root/$id.pid
+input=$state_root/$id.stdin
+exec 9>"$state_root/$id.lock"
+flock -x 9
+
+identity() (
+    { read -r stat < "/proc/$1/stat"; } 2>/dev/null || exit 1
+    read -ra fields <<< "${stat##*) }"
+    [[ ${fields[0]} != Z ]] || exit 1
+    printf '%s\n' "${fields[19]}"
+)
+
+owned() {
+    [[ -f $state ]] || return 1
+    read -r pid started < "$state"
+    [[ $pid =~ ^[0-9]+$ && $started == "$(identity "$pid")" ]]
+}
+
+case $action in
+    check)
+        owned
+        if [[ $# == 3 ]]; then
+            [[ $3 =~ ^[0-9]+$ ]]
+            ss -H -ltnp "sport = :$3" | grep -F "pid=$pid," >/dev/null
+        fi
+        ;;
+    start)
+        if owned; then exit 0; fi
+        [[ -d $workdir ]]
+        command -v "${command[0]}" >/dev/null
+        rm -f -- "$state" "$input"
+        if [[ $stdin_mode == fifo ]]; then
+            mkfifo -m 600 -- "$input"
+            exec 8<>"$input"
+        else
+            exec 8</dev/null
+        fi
+        rtc_conf=$PWD/config/$id.conf
+        log=$PWD/logs/$id.log
+        options=(-f "$rtc_conf")
+        if [[ -n $component_config_key ]]; then
+            options+=(-o "$component_config_key:$PWD/config/$id.component.conf")
+        fi
+        (
+            cd -- "$workdir"
+            exec nohup env "${environment[@]}" "${command[@]}" "${options[@]}"
+        ) <&8 >>"$log" 2>&1 8<&- 9>&- &
+        pid=$!
+        started=$(identity "$pid")
+        printf '%s %s\n' "$pid" "$started" > "$state"
+        # Keep a foreground WSL invocation attached until this RTC exits.
+        flock -u 9
+        wait "$pid"
+        ;;
+    input)
+        owned
+        [[ $stdin_mode == fifo && -p $input ]]
+        printf '%s\n' "${3:?input required}" > "$input"
+        ;;
+    wait-exit)
+        for ((attempt=0; attempt<20; attempt++)); do
+            if ! owned; then
+                rm -f -- "$state" "$input"
+                exit 0
+            fi
+            sleep 0.5
+        done
+        echo "RTC $id is still running (PID $pid)." >&2
+        exit 1
+        ;;
+    *)
+        exit 2
+        ;;
+esac

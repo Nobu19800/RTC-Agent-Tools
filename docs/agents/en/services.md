@@ -22,6 +22,8 @@ python rtc_search.py catalog/openrtm_samples_catalog.json "ConsoleIn Python" --j
 
 `rtc_search.py` supports searching component metadata, descriptions, DataPorts, ServicePorts, RTC.xml URLs, repository URLs, and related fields.
 
+Searches use local catalog data by default (`--offline`). If a shortlisted module needs missing XML details, use a focused query with `--fetch-xml`. Remote XML does not participate in deciding which entries match the query.
+
 Do not replace catalog searches with guesses when a potentially reusable RTC may exist.
 
 ### Hakoniwa asset catalog
@@ -39,31 +41,11 @@ Before using it for design, run `python scripts/build_hakoniwa_catalog.py --chec
 
 ### RTC catalog
 
-Do not assume that `catalog/rtc_catalog.json` in the repository is current.
-
-Before starting a new system-design task, download the latest catalog from:
-
-```text
-https://raw.githubusercontent.com/Nobu19800/RTC-Agent-Tools/refs/heads/main/catalog/rtc_catalog.json
-```
-
-Save it as:
-
-```text
-catalog/rtc_catalog.json
-```
-
-Create the `catalog` directory if it does not exist.
-
-Prefer a normal HTTP download tool available in the environment. For example:
-
 ```bash
-curl -L "https://raw.githubusercontent.com/Nobu19800/RTC-Agent-Tools/refs/heads/main/catalog/rtc_catalog.json" -o catalog/rtc_catalog.json
+python scripts/refresh_rtc_catalog.py
 ```
 
-If `curl` is unavailable, use Python or another standard download mechanism.
-
-After download, confirm that the file is valid JSON and contains an `rtcs` array before using it.
+Check freshness once per design task. The helper uses the saved ETag when it matches the local catalog. HTTP 304 reuses the local file. If the check fails, report unverified freshness and use the existing catalog if available.
 
 ### Temporary session server
 

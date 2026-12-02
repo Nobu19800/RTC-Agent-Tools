@@ -38,7 +38,7 @@ When the user wants to design the system from scratch in RTSystemDesigner, let t
 
 ## Read the applicable instructions before acting
 
-The linked guides below are mandatory parts of this repository's instructions, not optional background documentation. Read all guides applicable to the current work before carrying it out, and read additional guides when the scope changes. Do not assume linked files are loaded automatically. All commands and workspace paths are relative to the repository root unless explicitly stated otherwise.
+Use the shortest procedure by default when the task fits its stated scope. For that task, the shortest-procedure row takes precedence over the general rows for the same operations. Follow the detailed procedure when the user requests it or when the shortest procedure does not cover the configuration or a blocker. In the latter case, consult only the detailed sections needed. All workflow gates and authorization rules still apply. Open the linked instructions in the selected language. Commands and workspace paths are relative to the repository root unless explicitly stated otherwise.
 
 | Work | Required guides |
 | --- | --- |
@@ -49,6 +49,7 @@ The linked guides below are mandatory parts of this repository's instructions, n
 | User confirms design completion; retrieve/revise approved inputs | [Approved design/workspace](docs/agents/workspace.md); also [Session format](docs/agents/session-format.md) when revising the design |
 | Profile JSON, RTC.xml, skeleton generation/update | [Generation](docs/agents/generation.md), [Implementation/build](docs/agents/implementation.md), [Verification](docs/agents/verification.md) |
 | Implement/refactor/build RTCs or change interfaces/settings | [Implementation/build](docs/agents/implementation.md), [Verification](docs/agents/verification.md); also the workspace, session-format, generation and runtime guides for affected artifacts |
+| Test two existing RTCs in WSL2 with the Windows shared NameService and matching DataPorts | [Shortest procedure](docs/agents/runtime.md#shortest-wsl2-rtc-procedure). If requested, use the [detailed Phase 13 procedure](docs/agents/runtime.md#phase-13-generate-rtc-lifecycle-batch-files) and [Verification](docs/agents/verification.md). |
 | User requests static analysis or unit tests for newly implemented C++, Python, or Lua modules | [On-request module checks](docs/agents/module-checks.md) |
 | Generate/edit lifecycle batches or launch/process settings | [Runtime batches](docs/agents/runtime.md), [Implementation/settings rules](docs/agents/implementation.md), [Verification](docs/agents/verification.md) |
 | Start/connect/activate/deactivate/stop RTCs, recover failures, inspect logs | [Runtime batches](docs/agents/runtime.md), [Verification/logs](docs/agents/verification.md) |
@@ -93,7 +94,7 @@ Set `manager.shutdown_auto: NO` in the monitoring manager's dedicated configurat
 
 When verifying this configuration, keep the monitor running beyond the configured automatic-shutdown interval before requesting a stop. Confirm deactivation and connector removal from their results and report any cleanup failure separately from process exit.
 
-The user-provided mixed-system JSON is format reference data, not authorization to implement or activate its sample system. Existing helpers such as `scripts/prepare_final_session.py` and `scripts/generate_runtime_batches.py` still expect the legacy format and example-specific metadata. Do not use them on version 2 input without adapting and verifying them, and do not rewrite an authoritative version 2 design into the old format to bypass that limitation.
+The user-provided mixed-system JSON is format reference data. Use the confirmed v2 JSON for deployment. For an RTC-only WSL2 deployment sharing the Windows NameService, use the v2 batch generator in [Runtime batches](docs/agents/runtime.md). The profile exporter `scripts/prepare_final_session.py` and the no-argument mode of `scripts/generate_runtime_batches.py` are legacy example tools.
 
 ## Portable paths in design information
 
@@ -104,6 +105,8 @@ Define each reference's meaning and target host; keep its actual local value in 
 Preserve public source URLs, component IDs and revisions as identities rather than replacing them with path variables. Actual paths in original logs and verification evidence remain valid historical facts; do not rewrite that evidence to make it portable. Include a concrete local path in reusable design information only when the user explicitly requires it or a verified external format makes it unavoidable; document the reason, host and portability limitation. Follow the detailed examples and validation rules in [Session format](docs/agents/session-format.md) and the deployment resolution procedure in [Approved design/workspace](docs/agents/workspace.md).
 
 ## Workflow gates
+
+Search RTC catalogs locally by default. Fetch upstream XML only when a shortlisted module requires details missing from the catalog. Check catalog freshness with the conditional refresh in [Services](docs/agents/services.md).
 
 Run static analysis and unit tests for newly implemented modules only when the user explicitly requests the respective check. A request to build, deploy, or run the system does not trigger these checks. Keep them out of automatic workflows and default build targets. For C++ use Clang and GoogleTest, for Python use Bandit, flake8, and pytest, and for Lua use Luacheck and LuaUnit. Display a coverage report whenever running the requested unit tests, following [On-request module checks](docs/agents/module-checks.md).
 
@@ -118,7 +121,7 @@ Whenever presenting system design information to the user, including a proposal,
 3. Design generated RTCs with typed DataPorts and non-JSON runtime settings; session/profile JSON remains required tool metadata. Export semantic profiles, convert RTC.xml, and generate initial skeletons in phase 11 before implementing the behavior. Keep algorithms in plain-data cores and OpenRTM integration directly in skeletons. Build existing RTCs unchanged as specified in phase 12.
 4. Generate the five direct-command lifecycle batches in phase 13. Generation/build success does not authorize activation or hardware operation. Perform only runtime operations within the user's requested scope, then apply the verification/log rules before reporting completion.
 5. For user-authorized changes after approval, update the affected design, IDL, profiles, sources, builds, settings and batches consistently. Preserve unrelated edits and do not regenerate over implemented skeletons.
-6. Before reporting an authorized system ready for use, verify its user-visible outcome within the authorized scope. During pre-run verification, request permission for GUI operation and perform the check only if the user explicitly requests it. General build, run, and verification requests do not authorize that check. If the user did not request GUI operation, complete available non-GUI checks first. When execution is authorized and those checks reveal no blocker, start the system without waiting for GUI verification. Tell the user which window or URL to open, what to do, what result to expect, and which GUI behavior remains unverified. HTTP, process registration, and transport checks alone do not verify rendering. Record repeat-start/stop behavior and evidence freshness.
+6. Verify the authorized user-visible outcome using the scope for a first deployment or an affected change in [Verification](docs/agents/verification.md). During pre-run verification, request permission for GUI operation only when the user explicitly requests that check. Otherwise complete the available non-GUI checks, start if authorized and unblocked, and provide the expected GUI behavior and how to verify it. Report evidence freshness and unverified behavior.
 
 The detailed guides retain their phase numbers and completion criteria. Follow numeric phase order; read the session-format guide for phase 4 and the verification guide for implementation/runtime completion. When maintaining these instructions, update the relevant guide and keep this routing table accurate rather than duplicating detailed rules here.
 
@@ -172,25 +175,9 @@ Follow [Runtime installation](docs/agents/install-runtime.md) for OpenRTM-aist, 
 
 After setting up the official APT source, check the candidate for `openrtm2` with `apt-cache policy openrtm2`. If the candidate is `2.1.0-0`, build and use the C++ runtime from the OpenRTM-aist source repository. If APT offers a newer version, use the APT package. See [Runtime installation](docs/agents/install-runtime.md).
 
-## One NameService per machine
+## CORBA NameService
 
-Run or reuse one CORBA NameService on each participating machine that runs RTCs. Register each RTC with the NameService on its own machine. For cross-machine connections, resolve each RTC using its own machine's NameService and verify that its advertised RTC IOR is reachable. Configure management tools to query each machine as needed. Use port **2809** by default on each machine.
-
-Reserve TCP **2810** for the OpenRTM master manager. For a standalone RTC with a fixed `corba.endpoints` setting, choose an available port other than the NameService and master manager ports. Use distinct fixed ports for RTC processes listening on the same address.
-
-### Windows and WSL2 on the same machine
-
-Use one shared CORBA NameService instance across Windows and all participating WSL2 distributions. Before starting RTCs or a NameService, inspect listeners and service ownership on Windows and in the participating distributions. Reuse the existing instance if both environments can query its root naming context through its advertised IOR. If none is running, start one instance on either Windows or WSL2, using port **2809** by default. Configure all participating RTCs and clients, including rtshell and RTSystemEditor, to use the same shared endpoint. Verify CORBA access from both environments and from any additional host in the approved deployment.
-
-If multiple instances already exist, or the sole instance is reachable only from one environment, identify the owners and affected users and report the conflict. Resolve it through an authorized consolidation or reconfiguration that preserves required registrations and unrelated workloads. A failed reachability check must never trigger a second instance. Keep shared infrastructure running when stopping individual systems.
-
-For Docker deployments using bridge networking, run one dedicated CORBA NameService in each container that runs OpenRTM RTCs. Configure the RTCs in each container to register with their container's instance. Port **2809** can be reused inside each isolated container. If clients connect from outside a container, configure distinct host ports when publishing ports on the same host address, and verify that each NameService and RTC advertises an IOR reachable by the intended clients. The shared Windows/WSL2 rule still applies to native processes and containers using host networking.
-
-When launching an RTC in WSL2, if the user or approved deployment does not explicitly specify its CORBA endpoint address, configure the RTC to publish an IP address reachable from Windows. Resolve a suitable address from the current WSL2 network configuration and verify Windows-to-RTC reachability; do not rely on an automatically selected interface, wildcard, or WSL-local hostname being reachable. Preserve explicitly specified endpoints and report any reachability problem instead of silently replacing them. Apply the detailed endpoint selection and verification rules in [Runtime batches](docs/agents/runtime.md).
-
-If the shared NameService runs in WSL2 and its address is unspecified, publish a WSL2 IP reachable from Windows. If it runs in Windows, publish a Windows address reachable from WSL2. Verify the listening socket and published IOR separately. Preserve explicit endpoint choices and report any reachability conflict. Restart only the verified owning service or process when applying an authorized endpoint change, and preserve its registration data.
-
-For this deployment, restart the NameService only on the first application of the selected endpoint configuration. Record that application in durable non-JSON state; subsequent RTC starts reuse the healthy service without restarting it. Do not reset this state on RTC shutdown or enter an automatic restart loop on a later health-check failure. An endpoint/network change requires a new reviewed configuration application. Preserve registration data and unrelated bindings throughout.
+Apply the [runtime naming-service rules](docs/agents/runtime.md) for each machine, Windows with WSL2, and Docker bridge networking.
 
 ## Source selection rules
 
