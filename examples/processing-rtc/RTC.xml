@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rtc:RtcProfile xmlns:rtc="http://www.openrtp.org/namespaces/rtc" xmlns:rtcDoc="http://www.openrtp.org/namespaces/rtc_doc" xmlns:rtcExt="http://www.openrtp.org/namespaces/rtc_ext" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" rtc:version="0.3" rtc:id="RTC::example:ProcessingLimiter:1.0.0">
+  <rtc:BasicInfo rtc:name="ProcessingLimiter" rtc:description="Clamp an input to the Processing display range" rtc:version="1.0.0" rtc:category="example" rtc:componentType="STATIC" rtc:activityType="PERIODIC" rtc:componentKind="DataFlowComponent" rtc:maxInstances="1" rtc:executionType="PeriodicExecutionContext" rtc:executionRate="1000.0" rtc:creationDate="2026-12-02T23:13:42+00:00" rtc:updateDate="2026-12-02T23:13:42+00:00" xsi:type="rtcExt:basic_info_ext" rtcExt:saveProject="ProcessingLimiter" />
+  <rtc:Actions>
+    <rtc:OnInitialize rtc:implemented="true" xsi:type="rtcDoc:action_status_doc" />
+    <rtc:OnExecute rtc:implemented="true" xsi:type="rtcDoc:action_status_doc" />
+  </rtc:Actions>
+  <rtc:DataPorts rtc:name="in" rtc:portType="DataInPort" rtc:type="RTC::TimedLong" xsi:type="rtcExt:dataport_ext" rtcExt:position="LEFT" rtcExt:variableName="in" />
+  <rtc:DataPorts rtc:name="out" rtc:portType="DataOutPort" rtc:type="RTC::TimedLong" xsi:type="rtcExt:dataport_ext" rtcExt:position="RIGHT" rtcExt:variableName="out" />
+  <rtc:Language rtc:kind="Processing" xsi:type="rtcExt:language_ext" />
+</rtc:RtcProfile>

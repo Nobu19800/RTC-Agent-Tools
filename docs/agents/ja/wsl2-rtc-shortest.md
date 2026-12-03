@@ -4,6 +4,8 @@
 
 Lua RTC を含む場合は [WSL2 の Lua 配備手順](runtime.md#wsl2-lua-rtc-deployment) を使う。
 
+Java RTC を含む場合は [WSL2 の Java 手順](runtime.md#wsl2-java-rtc-deployment) を使う。
+
 1. Windows PowerShell で `python scripts/preflight_environment.py --wsl2-rtc-system --distro Ubuntu --output work/preflight-inventory.json` を実行する。推奨された IP とパスを実環境で照合し、共有ネームサービスへの CORBA 到達性を Windows と WSL の両方から確認する。RTC カタログは `python scripts/refresh_rtc_catalog.py` で鮮度を確認し、一般・付属サンプルの両方を `python rtc_search.py <カタログ> <検索語> --brief` で検索する。
 2. 既存・新規の区分、配備先、ポートと接続を v2 JSON に記録し、下記のコマンドで登録前の検証と登録後の読み戻し照合を行う。設計承認の前に、配備先ホストと実行プラットフォームを含むコンポーネント一覧、および応答言語を指定した Designer リンクを提示する。JSON のみで渡す条件と表示確認もゲート1に従う。
 3. 確定設計を取得して再検証する。新規 RTC は WSL2 で `python3 scripts/generate_session_rtcs.py work/final-session.json` を実行して生成する。生成後に設計に沿って実装し、Python は配備先のインタープリターで `py_compile` と起動を伴わない import を確認する。C++ は実装後に生成済み CMake プロジェクトを再ビルドする。Builder が未準備の場合だけ [生成ガイド](generation.md) の準備節を参照する。既存 RTC は変更せず使う。

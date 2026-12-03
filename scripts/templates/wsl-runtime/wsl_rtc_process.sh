@@ -82,7 +82,11 @@ case $action in
         log=$PWD/logs/$id.log
         options=(-f "$rtc_conf")
         if [[ -n $component_config_key ]]; then
-            options+=(-o "$component_config_key:$PWD/config/$id.component.conf")
+            component_config=$PWD/config/$id.component.conf
+            if [[ ${component_config_relative:-0} == 1 ]]; then
+                component_config=$(realpath --relative-to="$workdir" -- "$component_config")
+            fi
+            options+=(-o "$component_config_key:$component_config")
         fi
         (
             cd -- "$workdir"

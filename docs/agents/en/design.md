@@ -189,7 +189,7 @@ If validation fails, fix the JSON before uploading.
 
 ## Phase 6: Upload the proposal to the temporary session server
 
-Register with the public Designer session service by default. If the user asks for local Designer or the design contains confidential information, use an available local Designer session. Use a file-only handoff only when explicitly requested or when registration or readback verification cannot be completed through an allowed service. In the latter case, report the specific blocker and link to the validated local JSON.
+Before sending JSON to the public service, obtain authorization for the data and destination unless the user already requested public registration. If automated review blocks the upload, report the action and reason and use an authorized local or file handoff. The order is public transmission authorization, registration and readback, then design approval. If the user asks for local Designer or the design contains confidential information, use an available local Designer session. Use a file-only handoff only when explicitly requested or when registration or readback verification cannot be completed through an allowed service. In the latter case, report the specific blocker and link to the validated local JSON.
 
 For a local test, use [the local session client](../../local-designer.md) to upload the proposal and use its returned `designerUrl` in phase 7.
 

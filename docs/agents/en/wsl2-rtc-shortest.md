@@ -4,6 +4,8 @@ Use this only when the user has specified or agreed to WSL2. The RTC processes r
 
 For Lua RTCs, use [WSL2 Lua deployment](runtime.md#wsl2-lua-rtc-deployment).
 
+For Java RTCs, use [the WSL2 Java procedure](runtime.md#wsl2-java-rtc-deployment).
+
 1. In Windows PowerShell, run `python scripts/preflight_environment.py --wsl2-rtc-system --distro Ubuntu --output work/preflight-inventory.json`. Confirm the suggested addresses and paths against the environment, and test CORBA reachability to the shared NameService from Windows and WSL. Check RTC catalog freshness with `python scripts/refresh_rtc_catalog.py` and search both RTC catalogs with `python rtc_search.py <catalog> <query> --brief`.
 2. Record the existing and new modules, deployment, ports and edges in v2 JSON. Register with the command below, which validates the proposal and compares API readback. Present the component table with each deployment host and execution platform, and the language-specific Designer link before requesting approval. Apply the file-only fallback and rendering rules in gate 1.
 3. Retrieve and validate the approved design. For new RTCs, run `python3 scripts/generate_session_rtcs.py work/final-session.json` in WSL2. Implement the approved behavior and check Python with `py_compile` and a non-starting import using its deployment interpreter. For C++, rebuild the generated CMake project after implementing the behavior. Consult the [generation guide](generation.md) setup section if Builder is unavailable. Preserve reused component sources.

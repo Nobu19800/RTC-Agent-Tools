@@ -202,6 +202,16 @@ build/system/scripts/
 
 WSL2 の既定値は `ORBnativeCharCodeSet=UTF-8` とし、Python RTC には `PYTHONUNBUFFERED=1` も設定する。明示された配備環境の値を優先する。PowerShell からは生成先で `.\start_rtcs.bat` のように実行する。FIFO を使う場合は [ConsoleIn の入力と停止](openrtm-samples.md#consolein-fifo-shutdown) に従う。
 
+<a id="wsl2-java-rtc-deployment"></a>
+
+### WSL2 で Java RTC を生成・配備する
+
+1. `make_session.py --platform wsl2 --language Java` で v2 を組み立て、`validate_session_v2.py` で検証する。承認済み設計から `language.kind: Java` のプロファイル JSON と RTC.xml を用意する。`generate_session_rtcs.py` は Python・C++ 向けである。
+2. WSL2 内で Builder 用の `JAVA_HOME` を JDK 11 以上に設定し、`"$JAVA_HOME/bin/java" -version`、OpenRTP プラグイン、Builder の依存 JAR を確認する。`bash cuirtcbuilder.sh -d "$rtcDir" -f "$rtcXml"` でひな形を生成する。[Builder の準備](generation.md)
+3. [Java RTC の環境選択](generation.md#java-rtc-toolchain) に従い、WSL2 内のビルド用 JDK・実行用 Java と OpenRTM Java の JAR を確認する。 対象 JDK の `javac -encoding UTF-8 -cp "$openRtmClassPath" -d classes` にソースファイルを渡す。クラスパスは `:` で区切る。
+4. 配備には実行用 Java とクラスパスの参照を設定し、実値をバッチ生成の `--bind` で渡す。付属サンプルは `JAVA_EXECUTABLE`、`OPENRTM_JAVA_CLASSPATH`、`OPENRTM_JAVA_EXAMPLES_DIR` を解決する。Windows と WSL2 の [名前サービス疎通](#wsl2-corba-nameservice-check) を確認する。
+5. Java のコンポーネント設定は、生成バッチが RTC の作業ディレクトリからの相対パスで渡す。日本語入りのパスで CORBA の文字コードエラーが出る場合は、相対パス自体と解決先を確認する。起動時は、登録 IOR が通知する WSL のアドレスとポートを取得し、記録された Java プロセスが同じポートを待ち受けていることを確認する。ポート 0 や曖昧な候補を所有確認に使わない。接続・活性化・停止には生成バッチを使う。Java ConsoleIn を FIFO で起動する場合は [専用プロセスの停止手順](openrtm-samples.md#consolein-fifo-shutdown) に従う。
+
 <a id="wsl2-lua-rtc-deployment"></a>
 
 ### WSL2 で Lua RTC を配備する

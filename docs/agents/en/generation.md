@@ -184,15 +184,29 @@ If the default Java is 8, run `ls /usr/lib/jvm` inside the target WSL distributi
 
 The preparation script records the OpenRTP commit, pinned Maven versions, and JAR SHA-256 hashes in `MANIFEST.txt`. A matching cache is reused without downloads. If `JAVA_HOME` is unset and the default Java is older than 11, `cuirtcbuilder.sh` selects an installed JDK under `/usr/lib/jvm`.
 
+<a id="java-rtc-toolchain"></a>
+
+## Choose the Java RTC toolchain
+
+In the deployment environment, check `java -version` and, when compiling, `javac -version`. Identify the actual executables on Windows, Ubuntu, WSL2, or in the Docker container.
+
+- **Java 17 or later is installed.** Reuse the installed JDK or JRE. If compilation is required and only a JRE is installed, use a compatible JDK for compilation. Add `org.jboss.openjdk-orb:openjdk-orb:10.2.0.Final` and `jakarta.transaction:jakarta.transaction-api:2.0.1` to the OpenRTM Java classpath. When generating Java from IDL, use Eclipse `org.glassfish.corba:idlj:4.2.1`. Put the JVM options below before the entry class. Java RTC communication and shutdown were verified with this setup on Windows JDK 26.
+- **Java 17 or later is unavailable.** Reuse or install Java 8 with built-in CORBA. Compile with JDK 8 and run with a Java 8 JDK or JRE. On Windows, the JRE 8 bundled with OpenRTM-aist 2.1.0 can run compiled RTCs. On Ubuntu and WSL2, check the target release's official repository for `openjdk-8-jdk` before installing it. Select the build and deployment executables explicitly and retain the system-wide Java default.
+
+```text
+-Dorg.omg.CORBA.ORBClass=com.sun.corba.se.impl.orb.ORBImpl
+-Dorg.omg.CORBA.ORBSingletonClass=com.sun.corba.se.impl.orb.ORBSingleton
+```
+
+The CuiRtcBuilder bridge requires JDK 11 or later. Use a separate compatible JDK for Builder when the RTC uses Java 8.
+
 <a id="windows-java-rtc-generation"></a>
 
 ## Generate and build Windows-native Java RTCs
 
 Save the composition JSON as UTF-8 and set `$env:PYTHONUTF8 = "1"` in PowerShell if needed. Assemble it with `python scripts/make_session.py <composition.json> work/session-proposal.json --platform windows --language Java` and validate it with `python scripts/validate_session_v2.py work/session-proposal.json`. Prepare the Java profile JSON and RTC.xml from the approved design, then pass the XML to CuiRtcBuilder.
 
-The JRE 8 bundled with OpenRTM-aist 2.1.0 can run the RTC. Compilation requires a separately installed JDK 8 with `javac.exe`. Preflight applies `--java` to Builder. Set Builder’s `JAVA_HOME` in the shell that actually runs generation as well.
-
-Use separate JDKs. The CuiRtcBuilder bridge requires JDK 11 or later. Compile and run the RTC with a JDK compatible with the installed OpenRTM Java and its CORBA runtime. The tested setup used JDK 26 for Builder and JDK 8 to compile and run the RTC. Set `$builderJdk`, `$runtimeJdk`, `$rtcDir`, `$rtcXml` and `$openRtmClassPath` for the target. Use the Builder dependency setup in this guide. Join the installed OpenRTM Java JAR and required dependencies with semicolons in the classpath. Implement the approved behavior in the generated skeleton before compiling.
+Select the Builder and RTC Java executables using the [Java RTC toolchain rules](#java-rtc-toolchain). Set the example variables for the target and implement the approved behavior before compiling. Use the same Builder Java for preflight `--java` and generation `JAVA_HOME`.
 
 ```powershell
 $env:JAVA_HOME = $builderJdk

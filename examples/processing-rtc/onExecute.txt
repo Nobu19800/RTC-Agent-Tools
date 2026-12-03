@@ -1,0 +1,5 @@
+    if (m_inIn.isNew() && m_inIn.read()) {
+        m_out.v = new TimedLong(m_in.v.tm, PApplet.constrain(m_in.v.data, -100, 100));
+        m_outOut.write();
+    }
+    return ReturnCode_t.RTC_OK;

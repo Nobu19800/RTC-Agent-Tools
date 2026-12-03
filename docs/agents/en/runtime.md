@@ -288,6 +288,16 @@ When verifying this configuration, keep the monitor running beyond the configure
 
 WSL2 defaults to `ORBnativeCharCodeSet=UTF-8` and sets `PYTHONUNBUFFERED=1` for Python RTCs. Explicit deployment environment values take precedence. In PowerShell, run the generated batches from their directory as `.\start_rtcs.bat` and likewise for the other operations. See [ConsoleIn input and shutdown](openrtm-samples.md#consolein-fifo-shutdown) for FIFO-based RTCs.
 
+<a id="wsl2-java-rtc-deployment"></a>
+
+### Generate and deploy Java RTCs in WSL2
+
+1. Assemble v2 with `make_session.py --platform wsl2 --language Java` and validate it with `validate_session_v2.py`. Prepare the profile JSON with `language.kind: Java` and RTC.xml from the approved design. `generate_session_rtcs.py` covers Python and C++.
+2. In WSL2, select JDK 11 or later in Builder's `JAVA_HOME`. Check `"$JAVA_HOME/bin/java" -version`, the OpenRTP plugins and Builder JARs. Run `bash cuirtcbuilder.sh -d "$rtcDir" -f "$rtcXml"`. [Builder setup](generation.md)
+3. Follow the [Java RTC toolchain rules](generation.md#java-rtc-toolchain) and verify the selected build JDK, runtime Java, and OpenRTM Java JARs in WSL2. Pass the source files to the selected JDK’s `javac -encoding UTF-8 -cp "$openRtmClassPath" -d classes`. Separate classpath entries with `:`.
+4. Use named references for the runtime Java and classpath and pass the real values with `--bind` when generating batches. For installed samples resolve `JAVA_EXECUTABLE`, `OPENRTM_JAVA_CLASSPATH`, and `OPENRTM_JAVA_EXAMPLES_DIR`. Verify [NameService reachability](#wsl2-corba-nameservice-check) from Windows and WSL2.
+5. The launcher passes Java component configuration as a path relative to the RTC working directory. If a Japanese path causes a CORBA character conversion error, inspect the relative path and the file it resolves to. Startup reads the registered IOR and checks that the recorded Java process owns the advertised WSL listener. A zero port or ambiguous candidates fail ownership verification. Use the generated batches for connection, activation and shutdown. For Java ConsoleIn using FIFO input, follow the [dedicated process shutdown procedure](openrtm-samples.md#consolein-fifo-shutdown).
+
 <a id="wsl2-lua-rtc-deployment"></a>
 
 ### Deploy Lua RTCs in WSL2

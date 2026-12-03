@@ -81,7 +81,7 @@ def render(args):
     instances = set()
     files = {}
     addresses = {}
-    lua_ports = {}
+    ior_ports = {}
     term_ports = {}
 
     def resolve(value):
@@ -137,8 +137,11 @@ def render(args):
             raise ValueError(f"{node}: RTC endpoint uses a reserved port")
         addresses[node] = endpoint.rsplit(":", 1)[0]
         endpoint_port = int(endpoint.rsplit(":", 1)[1])
-        if str(data.get("language", "")).lower() == "lua" and 0 < endpoint_port < 65536:
-            lua_ports[node] = endpoint_port
+        language = str(data.get("language") or ((data.get("rtcBuilder") or {}).get("basic") or {}).get("Language") or "").strip().lower()
+        if not 0 <= endpoint_port < 65536:
+            raise ValueError(f"{node}: invalid RTC IOR port")
+        if language == "java" or (language == "lua" and endpoint_port > 0):
+            ior_ports[node] = endpoint_port
         if node in term_stop:
             port = int(endpoint.rsplit(":", 1)[1])
             if not 0 < port < 65536 or port in (2809, 2810) or port in term_ports.values():
@@ -174,6 +177,7 @@ def render(args):
             f"base_config={shlex.quote(base_config)}",
             f"preloads=({shlex.join(modules)})",
             f"stdin_mode={'fifo' if node in known_input else 'null'}",
+            f"component_config_relative={1 if language == 'java' else 0}",
             f"component_config_key={shlex.quote(component_config_key)}",
             f"command=({shlex.join(command)})",
             f"environment=({shlex.join(f'{key}={resolve(value)}' for key, value in env.items())})",
@@ -274,12 +278,15 @@ def render(args):
         'if not defined RTC_PORT goto failed',
         f'{wsl} check {n} %RTC_PORT% || goto failed',
     ] for n in components}
-    for node, port in lua_ports.items():
+    for node, port in ior_ports.items():
         instance = components[node]["instanceName"]
         owned[node] = [
             f'python "%~dp0check_naming.py" "%RTC_NS_ROOT:~1%" --owned-ior-endpoint "%RTC_CONTEXT%" '
             f'"{instance}.rtc" "{addresses[node]}" {port} >"%RTC_QUERY%" || goto failed',
-            f'{wsl} check {node} {port} || goto failed',
+            'set "RTC_PORT="',
+            'set /p RTC_PORT=<"%RTC_QUERY%"',
+            'if not defined RTC_PORT goto failed',
+            f'{wsl} check {node} %RTC_PORT% || goto failed',
         ]
     ior_commands = {}
     for node, port in term_ports.items():

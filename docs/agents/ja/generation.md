@@ -125,15 +125,29 @@ WSL2 の既定の Java が 8 の場合は、対象のディストリビューシ
 
 準備スクリプトは OpenRTP のコミット、Maven の固定版、JAR の SHA-256 を `MANIFEST.txt` に記録する。一致するライブラリは再取得しない。WSL2 の `cuirtcbuilder.sh` は `JAVA_HOME` が未指定で既定 Java が古いとき、`/usr/lib/jvm` の JDK 11 以降から選ぶ。
 
+<a id="java-rtc-toolchain"></a>
+
+## Java RTC のビルド・実行環境を選ぶ
+
+配備先で `java -version` と、コンパイルする場合は `javac -version` を確認し、実際に使う実行ファイルを特定する。Windows、Ubuntu、WSL2、Docker の対象環境で個別に選ぶ。
+
+- **Java 17 以上が導入済み**なら、その JDK または JRE を再利用する。コンパイルが必要で `javac` がなければ互換の JDK を用意する。OpenRTM Java のクラスパスに `org.jboss.openjdk-orb:openjdk-orb:10.2.0.Final` と `jakarta.transaction:jakarta.transaction-api:2.0.1` を加える。IDL から Java の生成が必要な場合は Eclipse `org.glassfish.corba:idlj:4.2.1` を使う。起動時は次の JVM オプションをエントリークラスより前に置く。Windows の JDK 26 ではこの構成で Java RTC 間の通信と停止を確認した。
+- **Java 17 以上がない場合**は、CORBA を内蔵する Java 8 を再利用し、なければ対象環境へ導入する。ビルドには JDK 8 を使う。コンパイル済み RTC の実行には Java 8 の JRE または JDK を使い、Windows では OpenRTM-aist 2.1.0 同梱の JRE 8 も利用できる。Ubuntu／WSL2 では対象リリースの公式リポジトリで `openjdk-8-jdk` の提供を確認して導入する。システム全体の既定 Java は切り替えず、ビルドと配備で使う実行ファイルを指定する。
+
+```text
+-Dorg.omg.CORBA.ORBClass=com.sun.corba.se.impl.orb.ORBImpl
+-Dorg.omg.CORBA.ORBSingletonClass=com.sun.corba.se.impl.orb.ORBSingleton
+```
+
+CuiRtcBuilder のブリッジには JDK 11 以上が必要である。Java 8 で RTC をビルド・実行する場合も、Builder の起動には別の対応 JDK を使う。
+
 <a id="windows-java-rtc-generation"></a>
 
 ## Windows ネイティブの Java RTC を生成・ビルドする
 
 構成 JSON を UTF-8 で保存し、`$env:PYTHONUTF8 = "1"` を必要に応じて PowerShell に設定する。`python scripts/make_session.py <構成JSON> work/session-proposal.json --platform windows --language Java` で設計を組み立て、`python scripts/validate_session_v2.py work/session-proposal.json` で検証する。承認済みの設計から Java 指定のプロファイル JSON と RTC.xml を作り、CuiRtcBuilder に渡す。
 
-OpenRTM-aist 2.1.0 の同梱 JRE 8 は実行に使える。コンパイルには `javac.exe` を含む別途導入済みの JDK 8 を使う。事前確認の `--java` は Builder に適用される。実際の生成を行うシェルでも Builder 用の `JAVA_HOME` を設定する。
-
-Builder と RTC で JDK を分ける。CuiRtcBuilder のブリッジは JDK 11 以上を使う。Java RTC のコンパイルと起動は、対象の OpenRTM Java が使う CORBA に対応する JDK を使う。検証時は Builder に JDK 26、RTC のビルド・実行に JDK 8 を使った。以下の `$builderJdk`、`$runtimeJdk`、`$rtcDir`、`$rtcXml` と `$openRtmClassPath` は実環境に合わせる。Builder 依存はこのガイドの導入手順で準備する。クラスパスには導入済み OpenRTM Java の JAR と必要な依存 JAR をセミコロンで連結する。ひな形は承認済みの要件に沿って実装してからコンパイルする。
+[Java RTC の環境選択](#java-rtc-toolchain) に従い、Builder と RTC の Java を選ぶ。 下の変数を実環境に合わせ、承認済みの要件に沿ってひな形を実装してからコンパイルする。Builder の `--java` と、実際に生成するシェルの `JAVA_HOME` を揃える。
 
 ```powershell
 $env:JAVA_HOME = $builderJdk

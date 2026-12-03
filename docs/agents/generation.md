@@ -1,6 +1,7 @@
 # Generated RTC profiles and skeletons
 
 <a id="windows-java-rtc-generation"></a>
+<a id="java-rtc-toolchain"></a>
 
 [日本語](ja/generation.md) · [English](en/generation.md)
 

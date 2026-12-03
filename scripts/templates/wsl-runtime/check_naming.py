@@ -133,10 +133,13 @@ def main():
         if mode == "--owned-ior-endpoint":
             address, port = checks
             endpoints = set(ior_endpoints(orb.object_to_string(reference)))
-            if (address, int(port)) not in endpoints or any(number == 0 for _, number in endpoints):
-                print("Registered IOR differs from the fixed RTC endpoint", file=sys.stderr)
+            expected_port = int(port)
+            candidates = {number for host, number in endpoints if host == address
+                          and (expected_port == 0 or number == expected_port)}
+            if len(candidates) != 1 or 0 in candidates or any(number == 0 for _, number in endpoints):
+                print("Registered IOR has no unambiguous matching RTC endpoint", file=sys.stderr)
                 return 2
-            print(port)
+            print(candidates.pop())
             return 0
         rtc = reference._narrow(RTC.RTObject)
         if rtc is None:
