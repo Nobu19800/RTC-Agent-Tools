@@ -70,3 +70,13 @@ bash examples/local-designer/verify-hakoniwa-ros2.sh "$APPROVED_SESSION" \
 > テストを終了して。
 
 セッション作成時に `--lang ja` または `--lang en` を指定すると、返される Designer リンクに表示言語が入ります。
+
+## GitHub Pages 版からローカルセッションを開く
+
+この機能を含むビルドが GitHub Pages に配信された後は、上と同じローカル連携サーバーを起動し、登録時に `--pages` を指定すると GitHub Pages 版で開くリンクを取得できます。
+
+```powershell
+python .\scripts\local_designer_session.py create .\examples\local-designer\session.json --pages --lang ja
+```
+
+返された `designerUrl` をサーバーと同じ PC のブラウザで開きます。画面に「ローカルセッション」と表示されます。ブラウザがローカル接続の許可を求めた場合は許可してください。編集後に「保存」を押し、通常の `get <sessionId>` でローカル API から読み戻せます。リンクには `sessionServer=local` と接続ポートが含まれます。

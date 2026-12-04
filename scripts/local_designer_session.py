@@ -13,6 +13,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     create = commands.add_parser("create")
     create.add_argument("proposal", type=Path)
+    create.add_argument("--pages", action="store_true", help="Return a GitHub Pages link using this local API")
     create.add_argument("--lang", choices=("ja", "en"), help="Language of the returned Designer link")
     download = commands.add_parser("get")
     download.add_argument("session_id")
@@ -35,6 +36,11 @@ def main():
         opener = build_opener(ProxyHandler({}))
         with opener.open(request, timeout=10) as response:
             result = json.load(response)
+        if args.command == "create" and args.pages:
+            pages_url = result.get("pagesDesignerUrl")
+            if not pages_url:
+                raise ValueError("The running local server does not provide GitHub Pages links")
+            result["designerUrl"] = pages_url
         if args.command == "create" and args.lang and result.get("designerUrl"):
             designer_url = urlsplit(result["designerUrl"])
             query = [(key, value) for key, value in parse_qsl(designer_url.query, keep_blank_values=True)

@@ -48,11 +48,21 @@ When the request specifies one or more module technologies, search and check fre
 | Request clues | Search first |
 | --- | --- |
 | GUI joystick, graphical RTC, or an OpenRTM sample | RTC and OpenRTM samples |
-| Physics simulator without a named stack | RTC for an existing simulator RTC, or Hakoniwa when the request mentions assets or PDU |
+| Physics simulator without a named stack | RTC and OpenRTM samples. Apply the order below. |
 | ROS topics, messages, or packages | ROS 2 |
 | No useful clue | Start with the capability that constrains the design most. Expand if the first catalog cannot cover it. |
 
 GUI alone does not identify middleware. An explicit technology choice overrides these hints. Use focused searches and combine the selected modules in one design.
+
+Apply the following order to every system design that requires choosing a physics simulator. Follow any simulator or stack the user explicitly specifies.
+
+1. An existing OpenRTM-compatible physics simulator other than Choreonoid, such as [RaspberryPiMouseSimulator](rtm-tutorial.md#start-and-stop-raspberrypimousesimulator) for a mobile robot.
+2. An existing Choreonoid configuration.
+3. An existing Hakoniwa-compatible simulator.
+4. An existing ROS 2-compatible simulator.
+5. Develop a new simulator.
+
+Select the first suitable category based on the execution environment, required physics behavior, and control inputs and outputs. Consider existing candidates whose ports can be connected through type conversion. Skip Choreonoid when a suitable simulator exists in the higher category. When moving down the order, record the specific reason an earlier option could not meet the requirements.
 
 Use multiple focused searches when useful. For example:
 

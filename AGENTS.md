@@ -10,6 +10,8 @@ Read the Japanese or English guide requested by the user, or use the task langua
 
 Choose **one entry for the approved execution platform**. The shortest paths cover single-target, acyclic RTC systems with matching CORBA DataPorts. Read only the applicable detailed sections when needed. Commands use repository-relative paths.
 
+Apply the [simulator selection order](docs/agents/design.md#catalog-search-scope) to every system design that requires choosing a physical simulator. Follow any simulator or stack the user explicitly specifies.
+
 | RTC execution target | Entry and preflight | Supported tools |
 | --- | --- | --- |
 | Windows native | [Windows shortest guide](docs/agents/windows-rtc-shortest.md) · `preflight_environment.py --windows-rtc-system` | `make_session.py --platform windows`, `generate_session_rtcs.py`, `generate_runtime_batches.py --platform windows` for local RTCs |

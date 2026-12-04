@@ -72,3 +72,13 @@ The agent adds `--keep-running` as the sixth argument to keep the system running
 [Three.js viewer](http://127.0.0.1:8000/index.html?viewerConfigPath=/config/viewer-config-fleets.json&wsUri=ws://127.0.0.1:8765&wireVersion=v2)
 
 Pass `--lang en` or `--lang ja` when creating a session to set the display language in the returned Designer link.
+
+## Use the GitHub Pages UI with the local API
+
+Start the local integration server as above. Once the updated frontend is deployed to GitHub Pages, request its link when registering a session.
+
+```powershell
+python .\scripts\local_designer_session.py create .\examples\local-designer\session.json --pages --lang en
+```
+
+Open the returned `designerUrl` in a browser on the same PC as the local server. The Designer displays **Local session**. Grant loopback access if the browser prompts for it. Edit and save the session, then use `get <sessionId>` as above to read it back from the local API. The link carries `sessionServer=local` and the API port.
