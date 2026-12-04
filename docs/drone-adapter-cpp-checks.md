@@ -31,7 +31,7 @@ cmake --build "$build"
 clang++-18 --analyze -std=c++17 -I/usr/include/openrtm-2.1 \
   -I/usr/include/coil-2.1 -I/usr/include/openrtm-2.1/rtm/idl \
   -I"$foundation/include/hakoniwa" -I"$foundation/include/hakoniwa/pdu" \
-  "$src/DroneJoystickAdapter.cpp" -o "$build/analysis.plist"
+  "$src/DroneJoystickAdapterDirect.cpp" -o "$build/analysis.plist"
 
 LLVM_PROFILE_FILE="$build/adapter.profraw" "$build/drone_adapter_tests"
 llvm-profdata-18 merge -sparse "$build/adapter.profraw" -o "$build/adapter.profdata"

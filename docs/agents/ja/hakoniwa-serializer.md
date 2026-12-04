@@ -13,6 +13,10 @@ WSL2／Ubuntu の C++ RTC では `manager.modules.load_path` をビルド出力�
 
 ドローンの離陸・移動・着陸は成功応答と座標変化を PDU で確認する。WebSocket ブリッジはシミュレーション開始前に登録する。`Drone/pos` と `Drone/motor` を送る構成では、Three.js ビューアに `viewer-config-legacy.json` を指定する。`DroneVisualStateArray` を送る構成には `viewer-config-fleets.json` を指定する。HTTP 応答と WebSocket 接続に加え、ビューア設定に対応する位置フレームをデコードして座標を確認する。
 
+起動スクリプトが表示する URL の `viewerConfigPath` は、実際に起動したブリッジ設定の配信 PDU と照合する。WebSocket の接続表示だけで機体の位置更新を判断しない。移動応答と `Drone/pos` の座標が変化しているのに表示が止まって見える場合は、リンクの `viewerConfigPath` と `wireVersion`、配信 PDU 名を先に確認する。
+
+自動離陸をユーザーが指定した場合は、シミュレーターの稼働と RTC・PDU 接続、位置の取得を確認してから離陸要求を送り、成功応答を確認する。標準 TkJoyStick の GUI にボタンを追加する必要はない。
+
 モジュール登録とコネクタ生成は RTC のライフサイクルコールバックに組み込まない。実際の接続と転送を確認してから稼働を報告する。
 
 このガイドは [AGENTS.md](../../../AGENTS.md) の必須手順の一部です。箱庭用の転送プラグイン、型変換、シリアライザを作成・変更するときに読みます。

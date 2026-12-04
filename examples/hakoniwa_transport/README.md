@@ -48,3 +48,30 @@ python3 examples/hakoniwa_transport/verify_native.py --native-library build/wsl-
 
 スクリプトは検証専用mmap領域とログを一意の `build/system/logs/hakoniwa-wsl-*` に作成し、空の箱庭シミュレーションをstart/stopします。全体30秒、peer10秒、コマンド3秒、受信3秒のタイムアウトを設けています。
 上流の `conductor_start` / `pdu_create` に成功時Falseを返す不整合があるため、戻り値と実際の動作を分けて判定します。詳細、失敗履歴、未検証のstep同期・別プロセスRTC接続はガイドを参照してください。
+
+## C++ のドローン操作構成
+
+Ubuntu／WSL2 では、OpenRTM-aist と箱庭 Foundation の開発環境で
+次のコマンドをリポジトリルートから実行します。
+
+```bash
+cmake -S examples/hakoniwa_transport/cpp -B build/drone-pdu \
+  -DHAKONIWA_ROOT=/path/to/foundation/install -DBUILD_TESTING=OFF
+cmake --build build/drone-pdu --target DroneJoystickAdapter DronePduSerializers HakoniwaTransport
+(cd build/drone-pdu && ./DroneJoystickAdapter -f ../../examples/hakoniwa_transport/cpp/rtc.conf)
+```
+
+`DroneJoystickAdapter` の `joystick` InPort に TkJoyStick を通常の
+CORBA DataPort で接続します。箱庭側で Drone の PDU 領域が利用可能に
+なってから、活性化前に次を実行します。`<RTCパス>` は名前サービス上の
+`DroneJoystickAdapter0` のパスに置き換えます。
+
+```bash
+python3 scripts/single_port_connections.py --rtc '<RTCパス>' \
+  --config examples/hakoniwa_transport/cpp/native-connections.ini --action connect
+```
+
+接続設定は位置の読み出し、離陸・移動・着陸の書き込みと各応答の
+読み出しを定義します。コマンドと応答は同じ PDU チャンネルを共有します。
+通信は `HakoniwaTransport.so`、型変換は `DronePduSerializers.so` が担当します。
+`DroneJoystickAdapterCpp` は箱庭 API を直接呼ぶ比較用の実行ファイルです。

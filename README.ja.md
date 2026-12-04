@@ -34,6 +34,7 @@ Codex で作業フォルダを開くか、そのフォルダの端末で Claude 
 | --- | --- |
 | [クイックスタート](docs/quickstart.md) | Codex または Claude Code でサンプルシステムを構築し、画面で動作を確認する |
 | [環境構築手順書](docs/setup.md) | 実行環境と依存ツールを準備する |
+| [システムのパッケージング](docs/packaging.md) | Windows・Ubuntu・WSL2・Docker 向け配布フォルダの作成と検証 |
 | [動作マニュアル](docs/operation-manual.md) | 設計、構築、起動、停止の操作手順を確認する |
 | [詳細な動作仕様書](docs/operation-specification.md) | 設計情報、カタログ、構築・実行時の処理を確認する |
 | [ローカル版 RTSystemDesigner の連携手順](docs/local-designer.md) | ローカルの Designer とセッションサーバーを使う |
@@ -63,6 +64,7 @@ Codex で作業フォルダを開くか、そのフォルダの端末で Claude 
 
 | ガイド | 内容 |
 | --- | --- |
+| [パッケージング作業ガイド](docs/agents/ja/distribution.md) | 配布成果物の収集と検証 |
 | [作業ガイド索引](docs/agents/ja/README.md) | 日英の作業指示の入口 |
 | [サービス](docs/agents/ja/services.md) | セッション API とカタログ取得 |
 | [設計](docs/agents/ja/design.md) | 候補選定と設計確定 |

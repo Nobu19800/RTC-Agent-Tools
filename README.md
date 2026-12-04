@@ -34,6 +34,7 @@ Open a working folder in Codex or start Claude Code from a terminal in that fold
 | --- | --- |
 | [Quickstart](docs/en/quickstart.md) | Build and try the joystick-controlled simulator |
 | [Environment setup](docs/en/setup.md) | Prepare runtimes and dependencies |
+| [Package a system](docs/en/packaging.md) | Create and verify a distribution folder for Windows, Ubuntu, WSL2, or Docker |
 | [Operation manual](docs/en/operation-manual.md) | Design, build, start, verify, and stop systems |
 | [Detailed operating specification](docs/en/operation-specification.md) | Session data, catalogs, and build and runtime behavior |
 | [Local RTSystemDesigner integration](docs/en/local-designer.md) | Run the Designer and session server locally |
@@ -63,6 +64,7 @@ Open a working folder in Codex or start Claude Code from a terminal in that fold
 
 | Guide | What it covers |
 | --- | --- |
+| [Packaging instructions](docs/agents/en/distribution.md) | Assemble and verify deployment bundles |
 | [Agent guide index](docs/agents/en/README.md) | Find the language-specific instructions |
 | [Services](docs/agents/en/services.md) | Session API and catalog access |
 | [Design](docs/agents/en/design.md) | Select modules and approve a design |

@@ -24,11 +24,14 @@ Choose **one entry for the approved execution platform**. The shortest paths cov
 | --- | --- |
 | Catalogs, design, sessions | [Design](docs/agents/design.md), [services](docs/agents/services.md), [format](docs/agents/session-format.md), [catalogs](catalog/README.md) |
 | Designer-first mode or load the approved design | [Workspace](docs/agents/workspace.md) |
+| Use RTM_Tutorial workshop examples | [JA](docs/agents/ja/rtm-tutorial.md), [EN](docs/agents/en/rtm-tutorial.md) |
 | Select or stop sample RTCs | [OpenRTM samples](docs/agents/openrtm-samples.md) |
 | Install Processing or generate a Processing RTC | [日本語](docs/agents/ja/processing-rtc.md) · [English](docs/agents/en/processing-rtc.md) |
 | Generate profiles/IDL or build RTCs | [Generation](docs/agents/generation.md), [implementation](docs/agents/implementation.md) |
+| Package a system for another environment | [JA](docs/agents/ja/distribution.md), [EN](docs/agents/en/distribution.md) |
 | Runtime batches, name service, type conversion, start/stop | [Runtime](docs/agents/runtime.md), [verification](docs/agents/verification.md), [design](docs/agents/design.md) |
 | RTCs with dynamically created ports | [Dynamic ports](docs/agents/dynamic-rtc-ports.md), [runtime](docs/agents/runtime.md) |
+| Choreonoid simulation with OpenRTM (Windows, WSL2, Ubuntu) | [Japanese](docs/agents/ja/choreonoid.md), [English](docs/agents/en/choreonoid.md). Use both OpenRTM plugins and launch the Python simulator I/O RTC as a PyRTC item inside Choreonoid. On Windows, try the workshop bundle and its native example project first. |
 | RTC with Hakoniwa | [Hakoniwa transport](docs/agents/hakoniwa-serializer.md) |
 | ROS 2, RTC–ROS 2 or Hakoniwa–ROS 2 | [ROS 2](docs/agents/ros2.md), [ROS2Transport](docs/agents/ros2-transport.md), [Hakoniwa–ROS 2](docs/agents/hakoniwa-ros2.md) |
 | Dependencies, runtimes and viewer setup | [Installation](docs/agents/install-runtime.md), [environment](docs/agents/environment.md) |
@@ -52,6 +55,7 @@ For Java RTCs, check the execution environment first. Reuse the installed Java 1
 
 - Public registration sends design data externally. Never put secrets in session JSON or commits. Do not overwrite a session on ID conflict. For a replacement proposal, verify and present the new link and report any superseded session ID; leave its deletion to a separate authorized action.
 - Preserve existing components. Before any change other than a bug fix, show the effect and obtain explicit approval, including for wrapper/UI/behavior/interface changes.
+- Keep new RTCs independent of ROS 2 and Hakoniwa by default. Use typed RTC DataPorts, the corresponding ROS 2 or Hakoniwa communication interface, and serializers and deserializers for the required data types and directions. If a matching serializer or deserializer is unavailable, implement it separately from the RTC and verify the connection through the communication interface. Allow direct ROS 2 or Hakoniwa dependencies in a new RTC only when the required behavior cannot be implemented through the communication interface and type conversion. Explain the limitation in the design proposal before approval. When verifying the implementation, check the RTC source and build dependencies as well as the deployed connection path.
 - Inspect build/install commands and obtain dependencies from documented sources. For CuiRtcBuilder, use the guided OpenRTP-aist source or installation and version-pinned Maven Central dependencies. Record provenance and avoid executables of unverified origin.
 - Use the approved design and catalog provenance; keep paths portable, reuse evidence only while inputs match, recheck volatile prerequisites before startup, and read detailed output only for diagnosis.
 - Use the permitted network path from the first Designer request when a restriction is known. Keep registration and readback checks. Repeat a failure only after the cause or route changes. For long commands, collect exit status, elapsed time and log paths before reading details.

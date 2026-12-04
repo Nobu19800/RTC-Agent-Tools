@@ -2,6 +2,8 @@
 
 [日本語](../operation-manual.md)
 
+[Package a system for another environment](packaging.md)
+
 ## 1. Prepare a design
 
 Send the quoted messages to the agent. The command blocks show examples the agent runs from the RTC-Agent-Tools repository root. If you ask an agent to design the system, specify the required behavior, inputs and outputs, deployment environment, and expected verification results. You can search the catalogs directly.
