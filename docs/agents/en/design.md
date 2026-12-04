@@ -203,6 +203,8 @@ Before sending JSON to the public service, obtain authorization for the data and
 
 For a local test, use [the local session client](../../local-designer.md) to upload the proposal and use its returned `designerUrl` in phase 7.
 
+When Codex connects to a local session API hosted on Windows, run registration and readback from Windows with network access permitted from the first request. Use the same route when the RTCs run in WSL2. Obtain any required tool approval before connecting.
+
 Upload the generated session JSON to:
 
 ```text
