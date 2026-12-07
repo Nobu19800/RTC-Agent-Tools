@@ -34,7 +34,7 @@ Codex を使う場合は、サイドバーにある「プロジェクト」横�
 
 <a href="images/quickstart/codex-message-2.png"><img src="images/quickstart/codex-message-2.png" alt="Codex が設計リンクとコンポーネント一覧を提示した例" width="600"></a>
 
-返信のセッションリンクから公開版 RTSystemDesigner を開き、コンポーネント、ポートの型と方向、接続を確認します。修正する場合は、Codex に伝えるか、画面で編集して「保存」を押します。設計は公開サービスに登録されるため、機密情報を入力しないでください。[公開版 RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/?lang=ja)
+返信のセッションリンクから公開版 RTSystemDesigner を開き、コンポーネント、ポートの型と方向、接続を確認します。修正する場合は、Codex に伝えるか、画面で編集して「保存」を押します。 [公開版 RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/?lang=ja)
 
 <a href="images/quickstart/rtsystemdesigner.png"><img src="images/quickstart/rtsystemdesigner.png" alt="公開版 RTSystemDesigner に表示されたジョイスティックとシミュレータの設計例" width="600"></a>
 

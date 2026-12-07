@@ -6,8 +6,6 @@
 
 RTC-Agent-Tools は、Codex などのエージェントと一緒にロボットシステムを設計・構築・実行するためのツール群です。エージェントに作りたいシステムを伝えると、設計案を RTSystemDesigner で確認し、モジュールや接続を手動で変更できます。設計を確定した後は、その内容に沿って構築と起動を依頼できます。[公開版 RTSystemDesigner](https://nobu19800.github.io/RTSystemDesigner/?lang=ja)
 
-通常は設計案を確認してから構築します。最初の依頼に「設計確認不要・起動まで」と明記すると、設計承認のやり取りを省けます。実機の操作や GUI の操作には別途指示が必要です。
-
 ## できること
 
 RTC-Agent-Tools が提供するカタログには、既存の RTC、ROS 2 ノード、箱庭アセットの検索・設計用情報を掲載しています。掲載コンポーネントのソースコードや実行ファイルは、各出典のリポジトリや配布パッケージから入手してください。[カタログの出典と入手先](docs/catalog-profiles.md#出典と入手先)
@@ -83,6 +81,10 @@ Codex で作業フォルダを開くか、そのフォルダの端末で Claude 
 | [ROS2Transport](docs/agents/ja/ros2-transport.md) | RTC と ROS 2 の接続設定 |
 | [箱庭のシリアライザ](docs/agents/ja/hakoniwa-serializer.md) | RTC 型と箱庭 PDU の変換 |
 | [箱庭と ROS 2](docs/agents/ja/hakoniwa-ros2.md) | PDU ブリッジとビューアの構成 |
+
+## 設計承認と操作の指示
+
+通常は設計案を確認してから構築します。最初の依頼に「設計確認不要・起動まで」と明記すると、設計承認のやり取りを省けます。実機の操作や GUI の操作には別途指示が必要です。
 
 ## ライセンス
 
