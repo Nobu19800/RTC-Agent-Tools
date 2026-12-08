@@ -198,7 +198,30 @@
       <value>true</value>
     </property>
   </properties>
-  <ioVariables />
+  <ioVariables>
+    <variable>
+      <name>client_count</name>
+      <type>std_msgs/msg/Int32</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>connected_clients</name>
+      <type>rosbridge_msgs/msg/ConnectedClients</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
   <status />
   <services>
     <NoOfBasicService>0</NoOfBasicService>
@@ -220,7 +243,7 @@
   <additionalInfo>
     <nv>
       <name>rtc-agent-tools</name>
-      <value>{"catalogId":"ros2:rosbridge_server/rosbridge_websocket","moduleKind":"ros2","package":"rosbridge_server","category":"Web communication","interfaceSummary":"Bridges WebSocket clients to ROS topics, services, and actions.","distributionNote":"The report lists this entry for ROS 2 Jazzy.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":82,"urls":["https://github.com/RobotWebTools/rosbridge_suite"],"upstreamSource":{"url":"https://github.com/RobotWebTools/rosbridge_suite/blob/jazzy/rosbridge_server/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/RobotWebTools/rosbridge_suite/blob/cb33a16b890e4b8d9def531326409f3ee6c12537/rosbridge_server/scripts/rosbridge_websocket.py","reviewNote":"ROS topics and services are selected dynamically by WebSocket clients; the WebSocket itself is not a ROS topic."}}</value>
+      <value>{"catalogId":"ros2:rosbridge_server/rosbridge_websocket","moduleKind":"ros2","package":"rosbridge_server","category":"Web communication","interfaceSummary":"Bridges WebSocket clients to ROS topics, services, and actions.","distributionNote":"The report lists this entry for ROS 2 Jazzy.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":82,"urls":["https://github.com/RobotWebTools/rosbridge_suite"],"upstreamSource":{"url":"https://github.com/RobotWebTools/rosbridge_suite/blob/jazzy/rosbridge_server/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/RobotWebTools/rosbridge_suite/blob/cb33a16b890e4b8d9def531326409f3ee6c12537/rosbridge_server/scripts/rosbridge_websocket.py","reviewNote":"Clients choose bridged topics, services and actions dynamically. The server also publishes client status.","additionalImplementationUrls":["https://github.com/RobotWebTools/rosbridge_suite/blob/707bbb4e30e3fac51db77a09b3ecdfdc7f104161/rosbridge_server/scripts/rosbridge_websocket.py","https://github.com/RobotWebTools/rosbridge_suite/blob/707bbb4e30e3fac51db77a09b3ecdfdc7f104161/rosbridge_server/src/rosbridge_server/client_manager.py"]}}</value>
     </nv>
   </additionalInfo>
 </SIM>

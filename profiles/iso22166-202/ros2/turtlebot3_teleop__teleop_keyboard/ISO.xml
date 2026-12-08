@@ -41,7 +41,19 @@
     <informationModelVersion>1.0.0</informationModelVersion>
   </idnType>
   <properties />
-  <ioVariables />
+  <ioVariables>
+    <variable>
+      <name>cmd_vel</name>
+      <type>geometry_msgs/msg/TwistStamped</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
   <status />
   <services>
     <NoOfBasicService>0</NoOfBasicService>
@@ -63,7 +75,7 @@
   <additionalInfo>
     <nv>
       <name>rtc-agent-tools</name>
-      <value>{"catalogId":"ros2:turtlebot3_teleop/teleop_keyboard","moduleKind":"ros2","package":"turtlebot3_teleop","category":"Teleoperation","interfaceSummary":"Reads keyboard input for TurtleBot3 velocity control.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-turtlebot3-teleop (2.3.6-1noble.20260902.055105).","source":{"urls":["https://github.com/ROBOTIS-GIT/turtlebot3","https://github.com/ros2-gbp/turtlebot3-release/tree/release/jazzy/turtlebot3_teleop/2.3.6-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/turtlebot3-release/tree/release/jazzy/turtlebot3_teleop/2.3.6-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ROBOTIS-GIT/turtlebot3","binaryPackage":{"name":"ros-jazzy-turtlebot3-teleop","version":"2.3.6-1noble.20260902.055105","architecture":"amd64","path":"/opt/ros/jazzy/lib/turtlebot3_teleop/teleop_keyboard","evidence":"installed-executable"},"reviewNote":"Requires an interactive terminal. No fixed interfaces are listed for this entry; inspect the runtime configuration."}}</value>
+      <value>{"catalogId":"ros2:turtlebot3_teleop/teleop_keyboard","moduleKind":"ros2","package":"turtlebot3_teleop","category":"Teleoperation","interfaceSummary":"Reads keyboard input for TurtleBot3 velocity control.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-turtlebot3-teleop (2.3.6-1noble.20260902.055105).","source":{"urls":["https://github.com/ROBOTIS-GIT/turtlebot3","https://github.com/ros2-gbp/turtlebot3-release/tree/release/jazzy/turtlebot3_teleop/2.3.6-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/turtlebot3-release/tree/release/jazzy/turtlebot3_teleop/2.3.6-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ROBOTIS-GIT/turtlebot3","binaryPackage":{"name":"ros-jazzy-turtlebot3-teleop","version":"2.3.6-1noble.20260902.055105","architecture":"amd64","path":"/opt/ros/jazzy/lib/turtlebot3_teleop/teleop_keyboard","evidence":"installed-executable"},"reviewNote":"Requires a terminal. Jazzy publishes TwistStamped on cmd_vel; the Humble branch of the same script publishes Twist.","additionalImplementationUrls":["https://github.com/ROBOTIS-GIT/turtlebot3/blob/0c0be84e3f5c3194fb2adea8426a58a96060eab5/turtlebot3_teleop/turtlebot3_teleop/script/teleop_keyboard.py"]}}</value>
     </nv>
   </additionalInfo>
 </SIM>

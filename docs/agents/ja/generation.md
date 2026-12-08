@@ -11,7 +11,7 @@ Lua の新規 RTC は CuiRtcBuilder の生成対象外である。[Lua の実装
 
 ### 外部の CuiRtcBuilder を準備する
 
-RTC-Agent-Tools は JAR を同梱しない。Windows では OpenRTM-aist の MSI で OpenRTP を、Ubuntu／WSL2 では Linux 版の `openrtp2` を導入する。ランチャーは `CuiRtcBuilderServiceBridge.java` から OpenRTP のジェネレーターを呼び出すため、JDK 11 以降を `JAVA_HOME` または `PATH` で選ぶ。準備スクリプトは OpenRTP-aist と Maven Central から依存 JAR を集める。準備済みなら、外部ディレクトリを `CUIRTCBUILDER_LIB_DIR` に設定して再利用する。[OpenRTP-aist ソース](https://github.com/OpenRTM/OpenRTP-aist)
+RTC-Agent-Tools は JAR を同梱しない。Windows では OpenRTM-aist の MSI で OpenRTP を、Ubuntu／WSL2 では Linux 版の `openrtp2` を導入する。ランチャーは `CuiRtcBuilderServiceBridge.java` から OpenRTP のジェネレーターを呼び出すため、通常は JDK 11 以降を `JAVA_HOME` または `PATH` で選ぶ。JDK 8 しかない環境では下記の `--java8` を使う。準備スクリプトは OpenRTP-aist と Maven Central から依存 JAR を集める。準備済みなら、外部ディレクトリを `CUIRTCBUILDER_LIB_DIR` に設定して再利用する。[OpenRTP-aist ソース](https://github.com/OpenRTM/OpenRTP-aist)
 
 Windows の PowerShell で、RTC-Agent-Tools のルートから実行する。
 
@@ -40,7 +40,7 @@ cmake --build "build/サービス付き RTC" --config Release
 
 ### Ubuntu／WSL2 での生成と C++ ビルド
 
-Ubuntu／WSL2 では Linux 版の `openrtp2` パッケージを使用する。ランチャーは `/usr/lib/<multiarch>/openrtm-<version>/openrtp/plugins` を自動検出する。独自の場所にインストールした場合や複数のバージョンがある場合は、`OPENRTP_PLUGIN_DIR` に使用する Linux 側の `plugins` ディレクトリを指定する。サービス付きの生成では Java ソースを起動するため、JDK 11 以降を使用する。`JAVA_HOME` を指定して JDK を選択できる。[OpenRTM-aist の Linux インストール手順](https://openrtm.org/ja/doc/installation/install_2_1/install_linux_2_1/install_2_1/)
+Ubuntu／WSL2 では Linux 版の `openrtp2` パッケージを使用する。ランチャーは `/usr/lib/<multiarch>/openrtm-<version>/openrtp/plugins` を自動検出する。独自の場所にインストールした場合や複数のバージョンがある場合は、`OPENRTP_PLUGIN_DIR` に使用する Linux 側の `plugins` ディレクトリを指定する。通常モードでは Java ソースを直接起動するため、JDK 11 以降を使用する。`JAVA_HOME` を指定して JDK を選択できる。[OpenRTM-aist の Linux インストール手順](https://openrtm.org/ja/doc/installation/install_2_1/install_linux_2_1/install_2_1/)
 
 ```bash
 export JAVA_HOME=/path/to/jdk-21
@@ -139,7 +139,7 @@ WSL2 の既定の Java が 8 の場合は、対象のディストリビューシ
 -Dorg.omg.CORBA.ORBSingletonClass=com.sun.corba.se.impl.orb.ORBSingleton
 ```
 
-CuiRtcBuilder のブリッジには JDK 11 以上が必要である。Java 8 で RTC をビルド・実行する場合も、Builder の起動には別の対応 JDK を使う。
+Builder と RTC の実行用 Java は個別に選べる。Builder の通常モードは JDK 11 以降を使用し、Java 8 専用環境では `--java8` を使う。
 
 <a id="windows-java-rtc-generation"></a>
 
@@ -165,3 +165,15 @@ if ($LASTEXITCODE -ne 0) { throw 'Java RTC build failed.' }
 ```
 
 実行用 JDK または互換 JRE の `java.exe` を絶対パスで指定し、コンパイル済みクラスと OpenRTM Java の依存をクラスパスに入れる。[Windows Java 配備手順](runtime.md#windows-java-rtc-deployment)
+
+### JDK 8 専用モード
+
+OpenRTP 2.1.0 の Java 8 対応プラグインと外部依存 JAR を用意し、`JAVA_HOME` を `java` と `javac` の両方を含む JDK 8 に設定する。専用モードはブリッジを一時ディレクトリへコンパイルし、生成後にクラスを片付ける。
+
+```powershell
+.\cuirtcbuilder.bat --java8 -d build/generated/MyRTC -f work/RTC.xml
+```
+
+```bash
+bash cuirtcbuilder.sh --java8 -d build/generated/MyRTC -f work/RTC.xml
+```

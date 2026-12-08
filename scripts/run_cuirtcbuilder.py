@@ -15,15 +15,17 @@ from configure_generated_idl import configure_generated_idl
 from prepare_cuirtcbuilder import EXTERNAL_JARS, cached_libraries
 
 
-def require_supported_java(parser):
+def require_supported_java(parser, java8):
     java_home = os.environ.get('JAVA_HOME')
     java = str(Path(java_home) / 'bin' / ('java.exe' if os.name == 'nt' else 'java')) if java_home else 'java'
     try:
         result = subprocess.run([java, '-version'], capture_output=True, text=True, timeout=10, check=True)
     except (OSError, subprocess.SubprocessError) as exc:
-        parser.error(f'Cannot check Java at {java}: {exc}. Set JAVA_HOME to a JDK 11 or later.')
+        parser.error(f'Cannot check Java at {java}: {exc}. Check JAVA_HOME.')
     version = re.search(r'\bversion\s+"(?:1\.)?(\d+)', result.stderr + result.stdout)
-    if not version or int(version[1]) < 11:
+    if java8 and (not version or int(version[1]) != 8):
+        parser.error('--java8 requires a JDK 8. Set JAVA_HOME to that JDK.')
+    if not java8 and (not version or int(version[1]) < 11):
         parser.error(f'CuiRtcBuilder requires JDK 11 or later. Check {java} or set JAVA_HOME.')
     return java
 
@@ -85,8 +87,20 @@ def main():
     parser.add_argument('--fingerprint', action='store_true', help='Print a digest of the resolved Builder inputs')
     parser.add_argument('--check-dependencies', action='store_true', help='Check dependency locations without hashing')
     parser.add_argument('--rehash', action='store_true', help='Read all Builder inputs for this fingerprint')
+    parser.add_argument('--java8', action='store_true', help='Compile and run the bridge with JDK 8')
     args = parser.parse_args()
-    java = require_supported_java(parser)
+    java = require_supported_java(parser, args.java8)
+    if args.java8:
+        java_home = os.environ.get('JAVA_HOME')
+        javac = (str(Path(java_home) / 'bin' / ('javac.exe' if os.name == 'nt' else 'javac'))
+                 if java_home else 'javac')
+        try:
+            compiler = subprocess.run([javac, '-version'], capture_output=True,
+                                      text=True, timeout=10, check=True)
+        except (OSError, subprocess.SubprocessError) as exc:
+            parser.error(f'Cannot check javac: {exc}. Set JAVA_HOME to a JDK 8.')
+        if not re.search(r'\bjavac 1\.8\.', compiler.stdout + compiler.stderr):
+            parser.error('--java8 requires javac from a JDK 8.')
     root = Path(__file__).resolve().parents[1]
     rtm_root = os.environ.get('RTM_ROOT')
     rtm_idl = os.environ.get('RTM_IDL_DIR')
@@ -145,6 +159,8 @@ def main():
         inputs = [Path(__file__), java_path, java_path.parent.parent / 'release',
                   root / 'cuirtcbuilder.sh', root / 'scripts/configure_generated_idl.py',
                   root / 'tool/cuirtcbuilder/CuiRtcBuilderServiceBridge.java', Path(args.f)]
+        if args.java8:
+            inputs.append(Path(shutil.which(javac) or javac))
         for directory in (Path(lib_dir), plugins):
             inputs.extend(sorted(directory.glob('*.jar')))
         for directory in search_paths:
@@ -162,9 +178,20 @@ def main():
     if (profile.findall('.//{http://www.openrtp.org/namespaces/rtc}ServiceInterface')
             and not rtm_root):
         parser.error('RTM_ROOT must identify the OpenRTM development prefix for service IDL generation')
-    command = [java, '-cp', classpath, str(root / 'tool/cuirtcbuilder/CuiRtcBuilderServiceBridge.java'),
-               str(Path(args.d).resolve()), str(Path(args.f).resolve()), *search_paths]
-    result = subprocess.run(command)
+    bridge = root / 'tool/cuirtcbuilder/CuiRtcBuilderServiceBridge.java'
+    operands = [str(Path(args.d).resolve()), str(Path(args.f).resolve()), *search_paths]
+    if args.java8:
+        # Java 8 cannot launch Java source files. The installed Builder plug-ins
+        # provide the generator; the standalone CuiRtcBuilder.jar is not used.
+        with tempfile.TemporaryDirectory(prefix='cuirtcbuilder-java8-') as classes:
+            compilation = subprocess.run([javac, '-proc:none', '-encoding', 'UTF-8', '-cp',
+                                          classpath, '-d', classes, str(bridge)])
+            if compilation.returncode:
+                return compilation.returncode
+            result = subprocess.run([java, '-cp', classes + os.pathsep + classpath,
+                                     bridge.stem, *operands])
+    else:
+        result = subprocess.run([java, '-cp', classpath, str(bridge), *operands])
     if result.returncode == 0:
         configure_generated_idl(Path(args.d))
     return result.returncode

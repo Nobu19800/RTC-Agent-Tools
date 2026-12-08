@@ -4852,7 +4852,7 @@
     "url": "https://github.com/ros-perception/perception_pcl/blob/ros2/pcl_ros/CMakeLists.txt",
     "status": "other-ref-registration",
     "distributionNote": "Registered on the upstream ros2 branch. The Jazzy CMake file does not enable this executable.",
-    "note": "The Jazzy build file leaves this executable disabled: https://github.com/ros-perception/perception_pcl/blob/jazzy/pcl_ros/CMakeLists.txt Reads a bag and writes files; topic_name selects a topic inside the bag, not a live ROS subscription.",
+    "note": "Reads the selected topic from a bag and writes PCD files; the topic argument is a bag filter, not a live subscription.",
     "implementationUrl": "https://github.com/ros-perception/perception_pcl/blob/562ada6b200ae7e44c41aea1fd4cf0da879ed376/pcl_ros/tools/bag_to_pcd.cpp",
     "interfaces": [],
     "parameters": [
@@ -4871,6 +4871,10 @@
         "type": "string",
         "default": ""
       }
+    ],
+    "additionalImplementationUrls": [
+      "https://github.com/ros-perception/perception_pcl/blob/cb084b00ee0211a94d576011cf63f161c703b9d4/pcl_ros/tools/bag_to_pcd.cpp",
+      "https://github.com/ros-perception/perception_pcl/blob/cb084b00ee0211a94d576011cf63f161c703b9d4/pcl_ros/CMakeLists.txt"
     ]
   },
   "73": {
@@ -4879,10 +4883,11 @@
     "implementationUrl": "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/relay.cpp",
     "additionalImplementationUrls": [
       "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/tool_base_node.cpp",
-      "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/relay_node.cpp"
+      "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/relay_node.cpp",
+      "https://github.com/ros-tooling/topic_tools/blob/17089fbc06989aba8e736ea078ec6836b5b1b7de/topic_tools/src/relay_node.cpp"
     ],
     "interfaces": [],
-    "note": "Relay topic names and message types are selected by arguments and runtime discovery.",
+    "note": "Input/output topic names and types depend on arguments or parameters and, where applicable, discovery of the input message type.",
     "parameters": [
       {
         "name": "input_topic",
@@ -4904,14 +4909,20 @@
     "status": "jazzy-registration",
     "implementationUrl": "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/topic_tools/relay_field.py",
     "interfaces": [],
-    "note": "Source and destination topic/type are configuration-driven. No static parameter declaration with a confirmed type or literal default was captured by this review."
+    "note": "Input/output topic names and types depend on arguments or parameters and, where applicable, discovery of the input message type.",
+    "additionalImplementationUrls": [
+      "https://github.com/ros-tooling/topic_tools/blob/17089fbc06989aba8e736ea078ec6836b5b1b7de/topic_tools/topic_tools/relay_field.py"
+    ]
   },
   "75": {
     "url": "https://github.com/ros-tooling/topic_tools/blob/jazzy/topic_tools/topic_tools/setup.cfg",
     "status": "jazzy-registration",
     "implementationUrl": "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/topic_tools/transform.py",
     "interfaces": [],
-    "note": "Source and destination topic/type are configuration-driven. No static parameter declaration with a confirmed type or literal default was captured by this review."
+    "note": "Input/output topic names and types depend on arguments or parameters and, where applicable, discovery of the input message type.",
+    "additionalImplementationUrls": [
+      "https://github.com/ros-tooling/topic_tools/blob/17089fbc06989aba8e736ea078ec6836b5b1b7de/topic_tools/topic_tools/transform.py"
+    ]
   },
   "76": {
     "url": "https://github.com/ros-tooling/topic_tools/blob/jazzy/topic_tools/CMakeLists.txt",
@@ -4919,10 +4930,11 @@
     "implementationUrl": "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/throttle.cpp",
     "additionalImplementationUrls": [
       "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/tool_base_node.cpp",
-      "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/throttle_node.cpp"
+      "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/throttle_node.cpp",
+      "https://github.com/ros-tooling/topic_tools/blob/17089fbc06989aba8e736ea078ec6836b5b1b7de/topic_tools/src/throttle_node.cpp"
     ],
     "interfaces": [],
-    "note": "Input/output topic names and message types are derived from arguments and discovery.",
+    "note": "Input/output topic names and types depend on arguments or parameters and, where applicable, discovery of the input message type.",
     "parameters": [
       {
         "name": "input_topic",
@@ -4966,10 +4978,11 @@
     "implementationUrl": "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/drop.cpp",
     "additionalImplementationUrls": [
       "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/tool_base_node.cpp",
-      "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/drop_node.cpp"
+      "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/drop_node.cpp",
+      "https://github.com/ros-tooling/topic_tools/blob/17089fbc06989aba8e736ea078ec6836b5b1b7de/topic_tools/src/drop_node.cpp"
     ],
     "interfaces": [],
-    "note": "Input/output topic names and message types are derived from arguments and discovery.",
+    "note": "Input/output topic names and types depend on arguments or parameters and, where applicable, discovery of the input message type.",
     "parameters": [
       {
         "name": "input_topic",
@@ -5099,10 +5112,11 @@
     "implementationUrl": "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/delay.cpp",
     "additionalImplementationUrls": [
       "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/tool_base_node.cpp",
-      "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/delay_node.cpp"
+      "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/delay_node.cpp",
+      "https://github.com/ros-tooling/topic_tools/blob/17089fbc06989aba8e736ea078ec6836b5b1b7de/topic_tools/src/delay_node.cpp"
     ],
     "interfaces": [],
-    "note": "Input/output topic names and message types are configuration-driven.",
+    "note": "Input/output topic names and types depend on arguments or parameters and, where applicable, discovery of the input message type.",
     "parameters": [
       {
         "name": "input_topic",
@@ -5132,14 +5146,25 @@
       "https://github.com/ros2/domain_bridge/blob/75cdfae6d920a6b62284c22413344b42d06f14f2/src/domain_bridge.cpp"
     ],
     "interfaces": [],
-    "note": "Bridge topics and types are defined by configuration for each pair of ROS domains. No static parameter declaration with a confirmed type or literal default was captured by this review."
+    "note": "Configuration determines bridged topic and service names, ROS types, directions and source/target domains."
   },
   "82": {
     "url": "https://github.com/RobotWebTools/rosbridge_suite/blob/jazzy/rosbridge_server/CMakeLists.txt",
     "status": "jazzy-registration",
     "implementationUrl": "https://github.com/RobotWebTools/rosbridge_suite/blob/cb33a16b890e4b8d9def531326409f3ee6c12537/rosbridge_server/scripts/rosbridge_websocket.py",
-    "interfaces": [],
-    "note": "ROS topics and services are selected dynamically by WebSocket clients; the WebSocket itself is not a ROS topic.",
+    "interfaces": [
+      [
+        "publish",
+        "client_count",
+        "std_msgs/msg/Int32"
+      ],
+      [
+        "publish",
+        "connected_clients",
+        "rosbridge_msgs/msg/ConnectedClients"
+      ]
+    ],
+    "note": "Clients choose bridged topics, services and actions dynamically. The server also publishes client status.",
     "parameters": [
       {
         "name": "port",
@@ -5271,6 +5296,10 @@
         "type": "bool",
         "default": true
       }
+    ],
+    "additionalImplementationUrls": [
+      "https://github.com/RobotWebTools/rosbridge_suite/blob/707bbb4e30e3fac51db77a09b3ecdfdc7f104161/rosbridge_server/scripts/rosbridge_websocket.py",
+      "https://github.com/RobotWebTools/rosbridge_suite/blob/707bbb4e30e3fac51db77a09b3ecdfdc7f104161/rosbridge_server/src/rosbridge_server/client_manager.py"
     ]
   },
   "83": {
@@ -5460,8 +5489,12 @@
   "84": {
     "url": "https://github.com/RobotWebTools/rosbridge_suite/blob/jazzy/rosbridge_server/CMakeLists.txt",
     "status": "not-registered",
-    "note": "The Jazzy build installs the WebSocket entry point. The standalone TCP executable listed in the report is absent from the install rules. The standalone TCP executable is not installed by the reviewed Jazzy package.",
-    "distributionNote": "No standalone rosbridge_tcp executable was found in the reviewed Jazzy package."
+    "note": "The standalone TCP executable is not installed by the reviewed Jazzy package. The supported WebSocket executable is cataloged separately.",
+    "distributionNote": "No standalone rosbridge_tcp executable was found in the reviewed Jazzy package.",
+    "additionalImplementationUrls": [
+      "https://github.com/RobotWebTools/rosbridge_suite/blob/707bbb4e30e3fac51db77a09b3ecdfdc7f104161/rosbridge_server/CMakeLists.txt"
+    ],
+    "interfaces": []
   },
   "85": {
     "url": "https://github.com/foxglove/foxglove-sdk/blob/main/ros/src/foxglove_bridge/CMakeLists.txt",
@@ -5940,7 +5973,8 @@
     "implementationUrl": "https://github.com/gazebosim/ros_gz/blob/98b83c5a075f350c143b3b403fc4482ebed180c0/ros_gz_bridge/ros_gz_bridge/actions/ros_gz_bridge.py",
     "additionalImplementationUrls": [
       "https://github.com/gazebosim/ros_gz/blob/98b83c5a075f350c143b3b403fc4482ebed180c0/ros_gz_bridge/src/parameter_bridge.cpp",
-      "https://github.com/gazebosim/ros_gz/blob/98b83c5a075f350c143b3b403fc4482ebed180c0/ros_gz_bridge/src/ros_gz_bridge.cpp"
+      "https://github.com/gazebosim/ros_gz/blob/98b83c5a075f350c143b3b403fc4482ebed180c0/ros_gz_bridge/src/ros_gz_bridge.cpp",
+      "https://github.com/gazebosim/ros_gz/blob/018ed089f94383b03c5de13913ab133a927e7796/ros_gz_bridge/src/parameter_bridge.cpp"
     ],
     "interfaces": [],
     "parameters": [
@@ -5975,7 +6009,7 @@
         "default": ""
       }
     ],
-    "note": "ROS and Gazebo topic/service names and types come from bridge arguments or configuration."
+    "note": "Bridge arguments or YAML define the ROS topic and service names, types and directions."
   },
   "89": {
     "url": "https://github.com/gazebosim/ros_gz/blob/jazzy/ros_gz_image/CMakeLists.txt",
@@ -5989,7 +6023,10 @@
         "default": "default"
       }
     ],
-    "note": "ROS image topics are selected by bridge arguments."
+    "note": "Arguments supply Gazebo image topic names; output ROS image topics use those names and configured image transports.",
+    "additionalImplementationUrls": [
+      "https://github.com/gazebosim/ros_gz/blob/018ed089f94383b03c5de13913ab133a927e7796/ros_gz_image/src/image_bridge.cpp"
+    ]
   },
   "90": {
     "url": "https://github.com/ros/diagnostics/blob/33029d0f04430dc0473a6890f1228e0000d2b9d1/diagnostic_aggregator/CMakeLists.txt",

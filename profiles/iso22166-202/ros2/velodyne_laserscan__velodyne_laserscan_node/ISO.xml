@@ -41,7 +41,30 @@
     <informationModelVersion>1.0.0</informationModelVersion>
   </idnType>
   <properties />
-  <ioVariables />
+  <ioVariables>
+    <variable>
+      <name>velodyne_points</name>
+      <type>sensor_msgs/msg/PointCloud2</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>scan</name>
+      <type>sensor_msgs/msg/LaserScan</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
   <status />
   <services>
     <NoOfBasicService>0</NoOfBasicService>
@@ -63,7 +86,7 @@
   <additionalInfo>
     <nv>
       <name>rtc-agent-tools</name>
-      <value>{"catalogId":"ros2:velodyne_laserscan/velodyne_laserscan_node","moduleKind":"ros2","package":"velodyne_laserscan","category":"Laser processing","interfaceSummary":"Extracts a planar laser scan from a Velodyne point cloud.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-velodyne-laserscan (2.5.1-1noble.20260902.080538).","source":{"urls":["https://github.com/ros-drivers/velodyne","https://github.com/ros2-gbp/velodyne-release/tree/release/jazzy/velodyne_laserscan/2.5.1-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/velodyne-release/tree/release/jazzy/velodyne_laserscan/2.5.1-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ros-drivers/velodyne","binaryPackage":{"name":"ros-jazzy-velodyne-laserscan","version":"2.5.1-1noble.20260902.080538","architecture":"amd64","path":"/opt/ros/jazzy/lib/velodyne_laserscan/velodyne_laserscan_node","evidence":"installed-executable"},"reviewNote":"No fixed interfaces are listed for this entry; inspect the runtime configuration."}}</value>
+      <value>{"catalogId":"ros2:velodyne_laserscan/velodyne_laserscan_node","moduleKind":"ros2","package":"velodyne_laserscan","category":"Laser processing","interfaceSummary":"Extracts a planar laser scan from a Velodyne point cloud.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-velodyne-laserscan (2.5.1-1noble.20260902.080538).","source":{"urls":["https://github.com/ros-drivers/velodyne","https://github.com/ros2-gbp/velodyne-release/tree/release/jazzy/velodyne_laserscan/2.5.1-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/velodyne-release/tree/release/jazzy/velodyne_laserscan/2.5.1-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ros-drivers/velodyne","binaryPackage":{"name":"ros-jazzy-velodyne-laserscan","version":"2.5.1-1noble.20260902.080538","architecture":"amd64","path":"/opt/ros/jazzy/lib/velodyne_laserscan/velodyne_laserscan_node","evidence":"installed-executable"},"reviewNote":"Laser ring and output resolution are configurable.","additionalImplementationUrls":["https://github.com/ros-drivers/velodyne/blob/8cdc0f37c8d6df1614bdbc424dd09f40a3c29251/velodyne_laserscan/src/velodyne_laserscan.cpp"]}}</value>
     </nv>
   </additionalInfo>
 </SIM>

@@ -120,7 +120,7 @@ For an RTC requiring an IDL file:
 
 Replace the example IDL path with the actual file path. Omit `-i` when no IDL is required. If several IDL files are required, inspect the local builder's documented handling of multiple files before invoking it; do not guess a separator or assume repeated `-i` options work.
 
-RTC-Agent-Tools distributes no Builder JARs. Both launchers run `CuiRtcBuilderServiceBridge.java` with JDK 11 or later and call the installed OpenRTP generator. Set `CUIRTCBUILDER_LIB_DIR` to an external directory containing the runtime dependency JARs. The setup script gathers them from the upstream checkout and Maven Central. Report missing prerequisites or generator failures and preserve the JSON and XML for retry. [OpenRTP-aist source](https://github.com/OpenRTM/OpenRTP-aist)
+RTC-Agent-Tools distributes no Builder JARs. Both launchers call the installed OpenRTP generator. The default mode launches `CuiRtcBuilderServiceBridge.java` with JDK 11 or later. Use `--java8` in a JDK 8-only environment. Set `CUIRTCBUILDER_LIB_DIR` to an external directory containing the runtime dependency JARs. The setup script gathers them from the upstream checkout and Maven Central. Report missing prerequisites or generator failures and preserve the JSON and XML for retry. [OpenRTP-aist source](https://github.com/OpenRTM/OpenRTP-aist)
 
 On Windows, install OpenRTP using the OpenRTM-aist MSI. Run the following from the RTC-Agent-Tools root in PowerShell. For service generation, check that `RTM_ROOT` points to the OpenRTM-aist installation. For a custom plugin directory, set `OPENRTP_PLUGIN_DIR`.
 
@@ -198,7 +198,7 @@ In the deployment environment, check `java -version` and, when compiling, `javac
 -Dorg.omg.CORBA.ORBSingletonClass=com.sun.corba.se.impl.orb.ORBSingleton
 ```
 
-The CuiRtcBuilder bridge requires JDK 11 or later. Use a separate compatible JDK for Builder when the RTC uses Java 8.
+Select the Builder and RTC Java runtimes independently. Builder uses JDK 11 or later by default and supports the documented `--java8` mode.
 
 <a id="windows-java-rtc-generation"></a>
 
@@ -224,3 +224,15 @@ if ($LASTEXITCODE -ne 0) { throw 'Java RTC build failed.' }
 ```
 
 Use the absolute `java.exe` path from the selected runtime JDK or compatible JRE for deployment, with the compiled classes and OpenRTM Java dependencies in the classpath. [Windows Java deployment](runtime.md#windows-java-rtc-deployment)
+
+### JDK 8 mode
+
+Prepare Java 8-compatible OpenRTP 2.1.0 plug-ins and the external dependency JARs. Set `JAVA_HOME` to a JDK 8 containing both `java` and `javac`. The launcher compiles the bridge into a temporary directory and removes the class files after generation.
+
+```powershell
+.\cuirtcbuilder.bat --java8 -d build/generated/MyRTC -f work/RTC.xml
+```
+
+```bash
+bash cuirtcbuilder.sh --java8 -d build/generated/MyRTC -f work/RTC.xml
+```

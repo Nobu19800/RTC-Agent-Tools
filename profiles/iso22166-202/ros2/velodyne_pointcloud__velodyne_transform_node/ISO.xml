@@ -41,7 +41,30 @@
     <informationModelVersion>1.0.0</informationModelVersion>
   </idnType>
   <properties />
-  <ioVariables />
+  <ioVariables>
+    <variable>
+      <name>velodyne_packets</name>
+      <type>velodyne_msgs/msg/VelodyneScan</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>velodyne_points</name>
+      <type>sensor_msgs/msg/PointCloud2</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
   <status />
   <services>
     <NoOfBasicService>0</NoOfBasicService>
@@ -63,7 +86,7 @@
   <additionalInfo>
     <nv>
       <name>rtc-agent-tools</name>
-      <value>{"catalogId":"ros2:velodyne_pointcloud/velodyne_transform_node","moduleKind":"ros2","package":"velodyne_pointcloud","category":"Laser processing","interfaceSummary":"Converts Velodyne packets into transformed point clouds.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-velodyne-pointcloud (2.5.1-1noble.20260903.022247).","source":{"urls":["https://github.com/ros-drivers/velodyne","https://github.com/ros2-gbp/velodyne-release/tree/release/jazzy/velodyne_pointcloud/2.5.1-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/velodyne-release/tree/release/jazzy/velodyne_pointcloud/2.5.1-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ros-drivers/velodyne","binaryPackage":{"name":"ros-jazzy-velodyne-pointcloud","version":"2.5.1-1noble.20260903.022247","architecture":"amd64","path":"/opt/ros/jazzy/lib/velodyne_pointcloud/velodyne_transform_node","evidence":"installed-executable"},"reviewNote":"Configure sensor calibration and frame transforms. No fixed interfaces are listed for this entry; inspect the runtime configuration."}}</value>
+      <value>{"catalogId":"ros2:velodyne_pointcloud/velodyne_transform_node","moduleKind":"ros2","package":"velodyne_pointcloud","category":"Laser processing","interfaceSummary":"Converts Velodyne packets into transformed point clouds.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-velodyne-pointcloud (2.5.1-1noble.20260903.022247).","source":{"urls":["https://github.com/ros-drivers/velodyne","https://github.com/ros2-gbp/velodyne-release/tree/release/jazzy/velodyne_pointcloud/2.5.1-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/velodyne-release/tree/release/jazzy/velodyne_pointcloud/2.5.1-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ros-drivers/velodyne","binaryPackage":{"name":"ros-jazzy-velodyne-pointcloud","version":"2.5.1-1noble.20260903.022247","architecture":"amd64","path":"/opt/ros/jazzy/lib/velodyne_pointcloud/velodyne_transform_node","evidence":"installed-executable"},"reviewNote":"Calibration and target/fixed frames are configured at runtime.","additionalImplementationUrls":["https://github.com/ros-drivers/velodyne/blob/8cdc0f37c8d6df1614bdbc424dd09f40a3c29251/velodyne_pointcloud/src/conversions/transform.cpp"]}}</value>
     </nv>
   </additionalInfo>
 </SIM>

@@ -4,6 +4,7 @@
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
+import java.util.stream.Stream;
 import jp.go.aist.rtm.rtcbuilder.Generator;
 import jp.go.aist.rtm.rtcbuilder.generator.*;
 import jp.go.aist.rtm.rtcbuilder.generator.param.*;
@@ -40,7 +41,7 @@ class CuiRtcBuilderServiceBridge {
         List<DataTypeParam> dataTypes = new ArrayList<>();
         for (Path directory : directories) {
             search.add(new IdlPathParam(directory.toString(), false));
-            try (var files = Files.list(directory)) {
+            try (Stream<Path> files = Files.list(directory)) {
                 for (Path file : files.filter(Files::isRegularFile)
                         .filter(path -> path.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".idl"))
                         .sorted().toArray(Path[]::new)) {
@@ -70,7 +71,7 @@ class CuiRtcBuilderServiceBridge {
             Path target = output.resolve(result.getName()).normalize();
             if (!target.startsWith(output)) throw new IllegalArgumentException("Output escapes folder: " + target);
             Files.createDirectories(target.getParent());
-            Files.writeString(target, result.getCode(), StandardCharsets.UTF_8);
+            Files.write(target, result.getCode().getBytes(StandardCharsets.UTF_8));
         }
         for (IdlFileParam idl : rtc.getProviderIdlPathes()) copyIdl(output, Paths.get(idl.getIdlPath()));
         for (IdlFileParam idl : rtc.getConsumerIdlPathes()) copyIdl(output, Paths.get(idl.getIdlPath()));

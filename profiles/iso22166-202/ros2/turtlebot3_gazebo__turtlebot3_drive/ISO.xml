@@ -41,7 +41,41 @@
     <informationModelVersion>1.0.0</informationModelVersion>
   </idnType>
   <properties />
-  <ioVariables />
+  <ioVariables>
+    <variable>
+      <name>scan</name>
+      <type>sensor_msgs/msg/LaserScan</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>odom</name>
+      <type>nav_msgs/msg/Odometry</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>cmd_vel</name>
+      <type>geometry_msgs/msg/Twist</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
   <status />
   <services>
     <NoOfBasicService>0</NoOfBasicService>
@@ -63,7 +97,7 @@
   <additionalInfo>
     <nv>
       <name>rtc-agent-tools</name>
-      <value>{"catalogId":"ros2:turtlebot3_gazebo/turtlebot3_drive","moduleKind":"ros2","package":"turtlebot3_gazebo","category":"Simulation","interfaceSummary":"Runs the TurtleBot3 obstacle-aware drive example in Gazebo.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-turtlebot3-gazebo (2.3.7-1noble.20260905.085915).","source":{"urls":["https://github.com/ROBOTIS-GIT/turtlebot3_simulations","https://github.com/ros2-gbp/turtlebot3_simulations-release/tree/release/jazzy/turtlebot3_gazebo/2.3.7-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/turtlebot3_simulations-release/tree/release/jazzy/turtlebot3_gazebo/2.3.7-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ROBOTIS-GIT/turtlebot3_simulations","binaryPackage":{"name":"ros-jazzy-turtlebot3-gazebo","version":"2.3.7-1noble.20260905.085915","architecture":"amd64","path":"/opt/ros/jazzy/lib/turtlebot3_gazebo/turtlebot3_drive","evidence":"installed-executable"},"reviewNote":"Requires the matching Gazebo simulation. No fixed interfaces are listed for this entry; inspect the runtime configuration."}}</value>
+      <value>{"catalogId":"ros2:turtlebot3_gazebo/turtlebot3_drive","moduleKind":"ros2","package":"turtlebot3_gazebo","category":"Simulation","interfaceSummary":"Runs the TurtleBot3 obstacle-aware drive example in Gazebo.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-turtlebot3-gazebo (2.3.7-1noble.20260905.085915).","source":{"urls":["https://github.com/ROBOTIS-GIT/turtlebot3_simulations","https://github.com/ros2-gbp/turtlebot3_simulations-release/tree/release/jazzy/turtlebot3_gazebo/2.3.7-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/turtlebot3_simulations-release/tree/release/jazzy/turtlebot3_gazebo/2.3.7-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ROBOTIS-GIT/turtlebot3_simulations","binaryPackage":{"name":"ros-jazzy-turtlebot3-gazebo","version":"2.3.7-1noble.20260905.085915","architecture":"amd64","path":"/opt/ros/jazzy/lib/turtlebot3_gazebo/turtlebot3_drive","evidence":"installed-executable"},"reviewNote":"Requires matching Gazebo simulation and topic remaps.","additionalImplementationUrls":["https://github.com/ROBOTIS-GIT/turtlebot3_simulations/blob/45633014a14e8f438495b532a723e4ad45cbbd31/turtlebot3_gazebo/src/turtlebot3_drive.cpp"]}}</value>
     </nv>
   </additionalInfo>
 </SIM>

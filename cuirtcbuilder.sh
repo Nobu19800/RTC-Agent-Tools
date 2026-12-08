@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+for argument in "$@"; do
+    if [[ $argument == --java8 ]]; then
+        exec "${PYTHON:-python3}" "$root/scripts/run_cuirtcbuilder.py" "$@"
+    fi
+done
 if [[ -z ${JAVA_HOME:-} ]]; then
     major() {
         "$1" -version 2>&1 | sed -nE 's/.*version "(1\.)?([0-9]+).*/\2/p' | head -n 1

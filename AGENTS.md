@@ -41,7 +41,7 @@ Apply the [simulator selection order](docs/agents/design.md#catalog-search-scope
 
 `make_session.py --platform windows` selects native launch definitions. Use `generate_runtime_batches.py --platform windows` for supported local Windows v2 systems. It dispatches to `generate_windows_runtime.py`. Without a platform flag the v2 workflow targets WSL2. The separate `--legacy` option targets a historical configuration.
 
-For Java RTCs, check the execution environment first. Reuse the installed Java 17+ JDK/JRE with the [external CORBA setup](docs/agents/generation.md#java-rtc-toolchain). If only older Java is available, reuse or install CORBA-enabled Java 8 for the RTC. Use a JDK for compilation and a compatible JRE or JDK for launch. CuiRtcBuilder separately requires JDK 11+.
+For Java RTCs, check the execution environment first. Reuse the installed Java 17+ JDK/JRE with the [external CORBA setup](docs/agents/generation.md#java-rtc-toolchain). If only older Java is available, reuse or install CORBA-enabled Java 8 for the RTC. Use a JDK for compilation and a compatible JRE or JDK for launch. CuiRtcBuilder defaults to JDK 11+. For a JDK 8-only environment, use the documented `--java8` mode with Java 8-compatible OpenRTP plug-ins.
 
 ## Workflow gates
 

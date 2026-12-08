@@ -41,11 +41,162 @@
     <informationModelVersion>1.0.0</informationModelVersion>
   </idnType>
   <properties />
-  <ioVariables />
+  <ioVariables>
+    <variable>
+      <name>footprint</name>
+      <type>geometry_msgs/msg/Polygon</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>published_footprint</name>
+      <type>geometry_msgs/msg/PolygonStamped</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>costmap</name>
+      <type>nav_msgs/msg/OccupancyGrid</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>costmap_raw</name>
+      <type>nav2_msgs/msg/Costmap</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>costmap_updates</name>
+      <type>map_msgs/msg/OccupancyGridUpdate</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>costmap_raw_updates</name>
+      <type>nav2_msgs/msg/CostmapUpdate</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
   <status />
   <services>
-    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfBasicService>6</NoOfBasicService>
     <NoOfOptionalService>0</NoOfOptionalService>
+    <serviceProfile>
+      <id>get_costmap</id>
+      <methodList>
+        <methodName>get_costmap</methodName>
+        <retType>nav2_msgs/srv/GetCostmap</retType>
+        <reqProvType>PROVIDED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+    <serviceProfile>
+      <id>get_cost_costmap</id>
+      <methodList>
+        <methodName>get_cost_costmap</methodName>
+        <retType>nav2_msgs/srv/GetCost</retType>
+        <reqProvType>PROVIDED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+    <serviceProfile>
+      <id>clear_except_costmap</id>
+      <methodList>
+        <methodName>clear_except_costmap</methodName>
+        <retType>nav2_msgs/srv/ClearCostmapExceptRegion</retType>
+        <reqProvType>PROVIDED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+    <serviceProfile>
+      <id>clear_around_costmap</id>
+      <methodList>
+        <methodName>clear_around_costmap</methodName>
+        <retType>nav2_msgs/srv/ClearCostmapAroundRobot</retType>
+        <reqProvType>PROVIDED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+    <serviceProfile>
+      <id>clear_around_pose_costmap</id>
+      <methodList>
+        <methodName>clear_around_pose_costmap</methodName>
+        <retType>nav2_msgs/srv/ClearCostmapAroundPose</retType>
+        <reqProvType>PROVIDED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+    <serviceProfile>
+      <id>clear_entirely_costmap</id>
+      <methodList>
+        <methodName>clear_entirely_costmap</methodName>
+        <retType>nav2_msgs/srv/ClearEntireCostmap</retType>
+        <reqProvType>PROVIDED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
   </services>
   <infra />
   <exeForm>
@@ -63,7 +214,7 @@
   <additionalInfo>
     <nv>
       <name>rtc-agent-tools</name>
-      <value>{"catalogId":"ros2:nav2_costmap_2d/nav2_costmap_2d","moduleKind":"ros2","package":"nav2_costmap_2d","category":"Navigation","interfaceSummary":"Runs a standalone Nav2 costmap lifecycle node.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-nav2-costmap-2d (1.3.13-1noble.20260903.024922).","source":{"urls":["https://github.com/ros-planning/navigation2","https://github.com/SteveMacenski/navigation2-release/tree/release/jazzy/nav2_costmap_2d/1.3.13-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/SteveMacenski/navigation2-release/tree/release/jazzy/nav2_costmap_2d/1.3.13-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ros-planning/navigation2","binaryPackage":{"name":"ros-jazzy-nav2-costmap-2d","version":"1.3.13-1noble.20260903.024922","architecture":"amd64","path":"/opt/ros/jazzy/lib/nav2_costmap_2d/nav2_costmap_2d","evidence":"installed-executable"},"reviewNote":"Layer plugins and sensor subscriptions depend on the costmap YAML. No fixed interfaces are listed for this entry; inspect the runtime configuration."}}</value>
+      <value>{"catalogId":"ros2:nav2_costmap_2d/nav2_costmap_2d","moduleKind":"ros2","package":"nav2_costmap_2d","category":"Navigation","interfaceSummary":"Runs a standalone Nav2 costmap lifecycle node.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-nav2-costmap-2d (1.3.13-1noble.20260903.024922).","source":{"urls":["https://github.com/ros-planning/navigation2","https://github.com/SteveMacenski/navigation2-release/tree/release/jazzy/nav2_costmap_2d/1.3.13-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/SteveMacenski/navigation2-release/tree/release/jazzy/nav2_costmap_2d/1.3.13-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ros-planning/navigation2","binaryPackage":{"name":"ros-jazzy-nav2-costmap-2d","version":"1.3.13-1noble.20260903.024922","architecture":"amd64","path":"/opt/ros/jazzy/lib/nav2_costmap_2d/nav2_costmap_2d","evidence":"installed-executable"},"reviewNote":"Layer plugins and YAML determine additional topics; lifecycle configuration and activation control availability.","additionalImplementationUrls":["https://github.com/ros-navigation/navigation2/blob/c7046550547d382a5186d106b0895eda02485d7c/nav2_costmap_2d/src/costmap_2d_ros.cpp","https://github.com/ros-navigation/navigation2/blob/c7046550547d382a5186d106b0895eda02485d7c/nav2_costmap_2d/src/costmap_2d_publisher.cpp","https://github.com/ros-navigation/navigation2/blob/c7046550547d382a5186d106b0895eda02485d7c/nav2_costmap_2d/src/clear_costmap_service.cpp"]}}</value>
     </nv>
   </additionalInfo>
 </SIM>

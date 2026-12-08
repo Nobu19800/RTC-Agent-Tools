@@ -41,7 +41,30 @@
     <informationModelVersion>1.0.0</informationModelVersion>
   </idnType>
   <properties />
-  <ioVariables />
+  <ioVariables>
+    <variable>
+      <name>/tf</name>
+      <type>tf2_msgs/msg/TFMessage</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>clock</name>
+      <type>rosgraph_msgs/msg/Clock</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
   <status />
   <services>
     <NoOfBasicService>0</NoOfBasicService>
@@ -63,7 +86,7 @@
   <additionalInfo>
     <nv>
       <name>rtc-agent-tools</name>
-      <value>{"catalogId":"ros2:cartographer_ros/cartographer_offline_node","moduleKind":"ros2","package":"cartographer_ros","category":"SLAM","interfaceSummary":"Processes bag recordings with offline Cartographer SLAM.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-cartographer-ros (2.0.9003-2noble.20260903.085256).","source":{"urls":["https://github.com/ros2/cartographer_ros/blob/743345256b43a7fd95765d40c7332b6f31ab66bb/cartographer_ros/src/offline_node_main.cpp","https://github.com/ros2/cartographer_ros/blob/743345256b43a7fd95765d40c7332b6f31ab66bb/cartographer_ros/src/node.cpp","https://github.com/ros2-gbp/cartographer_ros-release/tree/release/jazzy/cartographer_ros/2.0.9003-2","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/cartographer_ros-release/tree/release/jazzy/cartographer_ros/2.0.9003-2","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ros2/cartographer_ros/blob/743345256b43a7fd95765d40c7332b6f31ab66bb/cartographer_ros/src/offline_node_main.cpp","binaryPackage":{"name":"ros-jazzy-cartographer-ros","version":"2.0.9003-2noble.20260903.085256","architecture":"amd64","path":"/opt/ros/jazzy/lib/cartographer_ros/cartographer_offline_node","evidence":"installed-executable"},"reviewNote":"Supply bag and Lua configuration flags. No fixed interfaces are listed for this entry; inspect the runtime configuration."}}</value>
+      <value>{"catalogId":"ros2:cartographer_ros/cartographer_offline_node","moduleKind":"ros2","package":"cartographer_ros","category":"SLAM","interfaceSummary":"Processes bag recordings with offline Cartographer SLAM.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-cartographer-ros (2.0.9003-2noble.20260903.085256).","source":{"urls":["https://github.com/ros2/cartographer_ros/blob/743345256b43a7fd95765d40c7332b6f31ab66bb/cartographer_ros/src/offline_node_main.cpp","https://github.com/ros2/cartographer_ros/blob/743345256b43a7fd95765d40c7332b6f31ab66bb/cartographer_ros/src/node.cpp","https://github.com/ros2-gbp/cartographer_ros-release/tree/release/jazzy/cartographer_ros/2.0.9003-2","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/cartographer_ros-release/tree/release/jazzy/cartographer_ros/2.0.9003-2","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ros2/cartographer_ros/blob/743345256b43a7fd95765d40c7332b6f31ab66bb/cartographer_ros/src/offline_node_main.cpp","binaryPackage":{"name":"ros-jazzy-cartographer-ros","version":"2.0.9003-2noble.20260903.085256","architecture":"amd64","path":"/opt/ros/jazzy/lib/cartographer_ros/cartographer_offline_node","evidence":"installed-executable"},"reviewNote":"Sensor inputs come from bag files and Lua configuration; replayed TF and map data depend on the recording and flags.","additionalImplementationUrls":["https://github.com/ros2/cartographer_ros/blob/743345256b43a7fd95765d40c7332b6f31ab66bb/cartographer_ros/src/offline_node.cpp"]}}</value>
     </nv>
   </additionalInfo>
 </SIM>

@@ -41,7 +41,63 @@
     <informationModelVersion>1.0.0</informationModelVersion>
   </idnType>
   <properties />
-  <ioVariables />
+  <ioVariables>
+    <variable>
+      <name>rgb/image</name>
+      <type>sensor_msgs/msg/Image</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>depth/image</name>
+      <type>sensor_msgs/msg/Image</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>rgb/camera_info</name>
+      <type>sensor_msgs/msg/CameraInfo</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>rgbd_image</name>
+      <type>rtabmap_msgs/msg/RGBDImage</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>rgbd_image/compressed</name>
+      <type>rtabmap_msgs/msg/RGBDImage</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
   <status />
   <services>
     <NoOfBasicService>0</NoOfBasicService>
@@ -63,7 +119,7 @@
   <additionalInfo>
     <nv>
       <name>rtc-agent-tools</name>
-      <value>{"catalogId":"ros2:rtabmap_sync/rgbd_sync","moduleKind":"ros2","package":"rtabmap_sync","category":"SLAM","interfaceSummary":"Synchronizes RGB, depth, and camera calibration.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-rtabmap-sync (0.23.7-1noble.20260903.084451).","source":{"urls":["https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_sync/src/RGBDSyncNode.cpp","https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_sync/0.23.7-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_sync/0.23.7-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_sync/src/RGBDSyncNode.cpp","binaryPackage":{"name":"ros-jazzy-rtabmap-sync","version":"0.23.7-1noble.20260903.084451","architecture":"amd64","path":"/opt/ros/jazzy/lib/rtabmap_sync/rgbd_sync","evidence":"installed-executable"},"reviewNote":"Input topics may be remapped. No fixed interfaces are listed for this entry; inspect the runtime configuration."}}</value>
+      <value>{"catalogId":"ros2:rtabmap_sync/rgbd_sync","moduleKind":"ros2","package":"rtabmap_sync","category":"SLAM","interfaceSummary":"Synchronizes RGB, depth, and camera calibration.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-rtabmap-sync (0.23.7-1noble.20260903.084451).","source":{"urls":["https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_sync/src/RGBDSyncNode.cpp","https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_sync/0.23.7-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_sync/0.23.7-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_sync/src/RGBDSyncNode.cpp","binaryPackage":{"name":"ros-jazzy-rtabmap-sync","version":"0.23.7-1noble.20260903.084451","architecture":"amd64","path":"/opt/ros/jazzy/lib/rtabmap_sync/rgbd_sync","evidence":"installed-executable"},"reviewNote":"Listed inputs are the raw transport base names; image transport, remapping and demand can change active subscriptions.","additionalImplementationUrls":["https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_sync/src/nodelets/rgbd_sync.cpp"]}}</value>
     </nv>
   </additionalInfo>
 </SIM>

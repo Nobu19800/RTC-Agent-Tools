@@ -41,11 +41,134 @@
     <informationModelVersion>1.0.0</informationModelVersion>
   </idnType>
   <properties />
-  <ioVariables />
+  <ioVariables>
+    <variable>
+      <name>battery_state</name>
+      <type>sensor_msgs/msg/BatteryState</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>imu</name>
+      <type>sensor_msgs/msg/Imu</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>magnetic_field</name>
+      <type>sensor_msgs/msg/MagneticField</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>joint_states</name>
+      <type>sensor_msgs/msg/JointState</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>sensor_state</name>
+      <type>turtlebot3_msgs/msg/SensorState</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>odom</name>
+      <type>nav_msgs/msg/Odometry</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
   <status />
   <services>
-    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfBasicService>4</NoOfBasicService>
     <NoOfOptionalService>0</NoOfOptionalService>
+    <serviceProfile>
+      <id>motor_power</id>
+      <methodList>
+        <methodName>motor_power</methodName>
+        <retType>std_srvs/srv/SetBool</retType>
+        <reqProvType>PROVIDED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+    <serviceProfile>
+      <id>reset</id>
+      <methodList>
+        <methodName>reset</methodName>
+        <retType>std_srvs/srv/Trigger</retType>
+        <reqProvType>PROVIDED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+    <serviceProfile>
+      <id>sound</id>
+      <methodList>
+        <methodName>sound</methodName>
+        <retType>turtlebot3_msgs/srv/Sound</retType>
+        <reqProvType>PROVIDED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+    <serviceProfile>
+      <id>reset_odometry</id>
+      <methodList>
+        <methodName>reset_odometry</methodName>
+        <retType>std_srvs/srv/Trigger</retType>
+        <reqProvType>PROVIDED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
   </services>
   <infra />
   <exeForm>
@@ -63,7 +186,7 @@
   <additionalInfo>
     <nv>
       <name>rtc-agent-tools</name>
-      <value>{"catalogId":"ros2:turtlebot3_node/turtlebot3_ros","moduleKind":"ros2","package":"turtlebot3_node","category":"Mobile robot drivers","interfaceSummary":"Runs the TurtleBot3 robot base interface.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-turtlebot3-node (2.3.6-1noble.20260903.022248).","source":{"urls":["https://github.com/ROBOTIS-GIT/turtlebot3","https://github.com/ros2-gbp/turtlebot3-release/tree/release/jazzy/turtlebot3_node/2.3.6-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/turtlebot3-release/tree/release/jazzy/turtlebot3_node/2.3.6-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ROBOTIS-GIT/turtlebot3","binaryPackage":{"name":"ros-jazzy-turtlebot3-node","version":"2.3.6-1noble.20260903.022248","architecture":"amd64","path":"/opt/ros/jazzy/lib/turtlebot3_node/turtlebot3_ros","evidence":"installed-executable"},"reviewNote":"Requires compatible hardware and model configuration. No fixed interfaces are listed for this entry; inspect the runtime configuration."}}</value>
+      <value>{"catalogId":"ros2:turtlebot3_node/turtlebot3_ros","moduleKind":"ros2","package":"turtlebot3_node","category":"Mobile robot drivers","interfaceSummary":"Runs the TurtleBot3 robot base interface.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-turtlebot3-node (2.3.6-1noble.20260903.022248).","source":{"urls":["https://github.com/ROBOTIS-GIT/turtlebot3","https://github.com/ros2-gbp/turtlebot3-release/tree/release/jazzy/turtlebot3_node/2.3.6-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/turtlebot3-release/tree/release/jazzy/turtlebot3_node/2.3.6-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ROBOTIS-GIT/turtlebot3","binaryPackage":{"name":"ros-jazzy-turtlebot3-node","version":"2.3.6-1noble.20260903.022248","architecture":"amd64","path":"/opt/ros/jazzy/lib/turtlebot3_node/turtlebot3_ros","evidence":"installed-executable"},"reviewNote":"Requires compatible hardware. cmd_vel uses Twist with the code default and TwistStamped when enable_stamped_cmd_vel is true; the Jazzy bringup YAML enables it.","additionalImplementationUrls":["https://github.com/ROBOTIS-GIT/turtlebot3/blob/0c0be84e3f5c3194fb2adea8426a58a96060eab5/turtlebot3_node/src/turtlebot3.cpp","https://github.com/ROBOTIS-GIT/turtlebot3/blob/0c0be84e3f5c3194fb2adea8426a58a96060eab5/turtlebot3_node/src/odometry.cpp","https://github.com/ROBOTIS-GIT/turtlebot3/blob/0c0be84e3f5c3194fb2adea8426a58a96060eab5/turtlebot3_node/include/turtlebot3_node/twist_subscriber.hpp","https://github.com/ROBOTIS-GIT/turtlebot3/blob/0c0be84e3f5c3194fb2adea8426a58a96060eab5/turtlebot3_node/src/devices/motor_power.cpp","https://github.com/ROBOTIS-GIT/turtlebot3/blob/0c0be84e3f5c3194fb2adea8426a58a96060eab5/turtlebot3_node/src/devices/reset.cpp","https://github.com/ROBOTIS-GIT/turtlebot3/blob/0c0be84e3f5c3194fb2adea8426a58a96060eab5/turtlebot3_node/src/devices/sound.cpp"]}}</value>
     </nv>
   </additionalInfo>
 </SIM>

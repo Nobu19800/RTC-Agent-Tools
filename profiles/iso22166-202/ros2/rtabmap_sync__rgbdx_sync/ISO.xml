@@ -41,7 +41,19 @@
     <informationModelVersion>1.0.0</informationModelVersion>
   </idnType>
   <properties />
-  <ioVariables />
+  <ioVariables>
+    <variable>
+      <name>rgbd_images</name>
+      <type>rtabmap_msgs/msg/RGBDImages</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
   <status />
   <services>
     <NoOfBasicService>0</NoOfBasicService>
@@ -63,7 +75,7 @@
   <additionalInfo>
     <nv>
       <name>rtc-agent-tools</name>
-      <value>{"catalogId":"ros2:rtabmap_sync/rgbdx_sync","moduleKind":"ros2","package":"rtabmap_sync","category":"SLAM","interfaceSummary":"Synchronizes multiple RGB-D streams.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-rtabmap-sync (0.23.7-1noble.20260903.084451).","source":{"urls":["https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_sync/src/RGBDXSyncNode.cpp","https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_sync/0.23.7-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_sync/0.23.7-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_sync/src/RGBDXSyncNode.cpp","binaryPackage":{"name":"ros-jazzy-rtabmap-sync","version":"0.23.7-1noble.20260903.084451","architecture":"amd64","path":"/opt/ros/jazzy/lib/rtabmap_sync/rgbdx_sync","evidence":"installed-executable"},"reviewNote":"Input count and topic names depend on configuration. No fixed interfaces are listed for this entry; inspect the runtime configuration."}}</value>
+      <value>{"catalogId":"ros2:rtabmap_sync/rgbdx_sync","moduleKind":"ros2","package":"rtabmap_sync","category":"SLAM","interfaceSummary":"Synchronizes multiple RGB-D streams.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-rtabmap-sync (0.23.7-1noble.20260903.084451).","source":{"urls":["https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_sync/src/RGBDXSyncNode.cpp","https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_sync/0.23.7-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_sync/0.23.7-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_sync/src/RGBDXSyncNode.cpp","binaryPackage":{"name":"ros-jazzy-rtabmap-sync","version":"0.23.7-1noble.20260903.084451","architecture":"amd64","path":"/opt/ros/jazzy/lib/rtabmap_sync/rgbdx_sync","evidence":"installed-executable"},"reviewNote":"rgbd_cameras sets the count of RGBDImage subscriptions named rgbd_image0, rgbd_image1, etc.","additionalImplementationUrls":["https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_sync/src/nodelets/rgbdx_sync.cpp"]}}</value>
     </nv>
   </additionalInfo>
 </SIM>

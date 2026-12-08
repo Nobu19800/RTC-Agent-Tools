@@ -41,11 +41,135 @@
     <informationModelVersion>1.0.0</informationModelVersion>
   </idnType>
   <properties />
-  <ioVariables />
+  <ioVariables>
+    <variable>
+      <name>rtabmap/republish_node_data</name>
+      <type>std_msgs/msg/Int32MultiArray</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
   <status />
   <services>
-    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfBasicService>8</NoOfBasicService>
     <NoOfOptionalService>0</NoOfOptionalService>
+    <serviceProfile>
+      <id>rtabmap/get_map_data</id>
+      <methodList>
+        <methodName>rtabmap/get_map_data</methodName>
+        <retType>rtabmap_msgs/srv/GetMap</retType>
+        <reqProvType>REQUIRED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service","role":"client"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+    <serviceProfile>
+      <id>rtabmap/reset</id>
+      <methodList>
+        <methodName>rtabmap/reset</methodName>
+        <retType>std_srvs/srv/Empty</retType>
+        <reqProvType>REQUIRED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service","role":"client"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+    <serviceProfile>
+      <id>rtabmap/pause</id>
+      <methodList>
+        <methodName>rtabmap/pause</methodName>
+        <retType>std_srvs/srv/Empty</retType>
+        <reqProvType>REQUIRED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service","role":"client"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+    <serviceProfile>
+      <id>rtabmap/resume</id>
+      <methodList>
+        <methodName>rtabmap/resume</methodName>
+        <retType>std_srvs/srv/Empty</retType>
+        <reqProvType>REQUIRED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service","role":"client"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+    <serviceProfile>
+      <id>rtabmap/trigger_new_map</id>
+      <methodList>
+        <methodName>rtabmap/trigger_new_map</methodName>
+        <retType>std_srvs/srv/Empty</retType>
+        <reqProvType>REQUIRED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service","role":"client"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+    <serviceProfile>
+      <id>rtabmap/set_goal</id>
+      <methodList>
+        <methodName>rtabmap/set_goal</methodName>
+        <retType>rtabmap_msgs/srv/SetGoal</retType>
+        <reqProvType>REQUIRED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service","role":"client"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+    <serviceProfile>
+      <id>rtabmap/set_label</id>
+      <methodList>
+        <methodName>rtabmap/set_label</methodName>
+        <retType>rtabmap_msgs/srv/SetLabel</retType>
+        <reqProvType>REQUIRED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service","role":"client"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+    <serviceProfile>
+      <id>rtabmap/remove_label</id>
+      <methodList>
+        <methodName>rtabmap/remove_label</methodName>
+        <retType>rtabmap_msgs/srv/RemoveLabel</retType>
+        <reqProvType>REQUIRED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service","role":"client"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
   </services>
   <infra />
   <exeForm>
@@ -63,7 +187,7 @@
   <additionalInfo>
     <nv>
       <name>rtc-agent-tools</name>
-      <value>{"catalogId":"ros2:rtabmap_viz/rtabmap_viz","moduleKind":"ros2","package":"rtabmap_viz","category":"Visualization","interfaceSummary":"Displays RTAB-Map state and mapping results.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-rtabmap-viz (0.23.7-1noble.20260903.095818).","source":{"urls":["https://github.com/introlab/rtabmap_ros","https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_viz/0.23.7-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_viz/0.23.7-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/introlab/rtabmap_ros","binaryPackage":{"name":"ros-jazzy-rtabmap-viz","version":"0.23.7-1noble.20260903.095818","architecture":"amd64","path":"/opt/ros/jazzy/lib/rtabmap_viz/rtabmap_viz","evidence":"installed-executable"},"reviewNote":"Requires a graphical session. No fixed interfaces are listed for this entry; inspect the runtime configuration."}}</value>
+      <value>{"catalogId":"ros2:rtabmap_viz/rtabmap_viz","moduleKind":"ros2","package":"rtabmap_viz","category":"Visualization","interfaceSummary":"Displays RTAB-Map state and mapping results.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-rtabmap-viz (0.23.7-1noble.20260903.095818).","source":{"urls":["https://github.com/introlab/rtabmap_ros","https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_viz/0.23.7-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_viz/0.23.7-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/introlab/rtabmap_ros","binaryPackage":{"name":"ros-jazzy-rtabmap-viz","version":"0.23.7-1noble.20260903.095818","architecture":"amd64","path":"/opt/ros/jazzy/lib/rtabmap_viz/rtabmap_viz","evidence":"installed-executable"},"reviewNote":"GUI calls on demand. rtabmap_node_name changes the rtabmap/ prefix; synchronized inputs depend on subscribe_* settings.","additionalImplementationUrls":["https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_viz/src/GuiWrapper.cpp"]}}</value>
     </nv>
   </additionalInfo>
 </SIM>

@@ -41,7 +41,30 @@
     <informationModelVersion>1.0.0</informationModelVersion>
   </idnType>
   <properties />
-  <ioVariables />
+  <ioVariables>
+    <variable>
+      <name>image_raw</name>
+      <type>sensor_msgs/msg/Image</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>camera_info</name>
+      <type>sensor_msgs/msg/CameraInfo</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
   <status />
   <services>
     <NoOfBasicService>0</NoOfBasicService>
@@ -63,7 +86,7 @@
   <additionalInfo>
     <nv>
       <name>rtc-agent-tools</name>
-      <value>{"catalogId":"ros2:v4l2_camera/v4l2_camera_node","moduleKind":"ros2","package":"v4l2_camera","category":"Camera drivers","interfaceSummary":"Captures images using Video4Linux2.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-v4l2-camera (0.7.3-1noble.20261105.094849).","source":{"urls":["https://gitlab.com/boldhearts/ros2_v4l2_camera","https://github.com/ros2-gbp/ros2_v4l2_camera-release/tree/release/jazzy/v4l2_camera/0.7.3-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/ros2_v4l2_camera-release/tree/release/jazzy/v4l2_camera/0.7.3-1","status":"verified-jazzy-binary"},"implementationUrl":"https://gitlab.com/boldhearts/ros2_v4l2_camera","binaryPackage":{"name":"ros-jazzy-v4l2-camera","version":"0.7.3-1noble.20261105.094849","architecture":"amd64","path":"/opt/ros/jazzy/lib/v4l2_camera/v4l2_camera_node","evidence":"deb-archive"},"reviewNote":"Requires a V4L2 device. Consult the package configuration for transport and camera settings. No fixed interfaces are listed for this entry; inspect the runtime configuration."}}</value>
+      <value>{"catalogId":"ros2:v4l2_camera/v4l2_camera_node","moduleKind":"ros2","package":"v4l2_camera","category":"Camera drivers","interfaceSummary":"Captures images using Video4Linux2.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-v4l2-camera (0.7.3-1noble.20261105.094849).","source":{"urls":["https://gitlab.com/boldhearts/ros2_v4l2_camera","https://github.com/ros2-gbp/ros2_v4l2_camera-release/tree/release/jazzy/v4l2_camera/0.7.3-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/ros2_v4l2_camera-release/tree/release/jazzy/v4l2_camera/0.7.3-1","status":"verified-jazzy-binary"},"implementationUrl":"https://gitlab.com/boldhearts/ros2_v4l2_camera","binaryPackage":{"name":"ros-jazzy-v4l2-camera","version":"0.7.3-1noble.20261105.094849","architecture":"amd64","path":"/opt/ros/jazzy/lib/v4l2_camera/v4l2_camera_node","evidence":"deb-archive"},"reviewNote":"Requires a V4L2 device. Additional encoded image topics depend on installed image_transport plugins.","additionalImplementationUrls":["https://gitlab.com/boldhearts/ros2_v4l2_camera/-/blob/844bb907f43557826be5e9c4afb94cb8ab751c92/src/v4l2_camera.cpp"]}}</value>
     </nv>
   </additionalInfo>
 </SIM>
