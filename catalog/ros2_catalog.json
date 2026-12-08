@@ -7703,9 +7703,13 @@
           "status": "other-ref-registration"
         },
         "implementationUrl": "https://github.com/ros-perception/perception_pcl/blob/562ada6b200ae7e44c41aea1fd4cf0da879ed376/pcl_ros/tools/bag_to_pcd.cpp",
-        "reviewNote": "The Jazzy build file leaves this executable disabled: https://github.com/ros-perception/perception_pcl/blob/jazzy/pcl_ros/CMakeLists.txt Reads a bag and writes files; topic_name selects a topic inside the bag, not a live ROS subscription.",
+        "reviewNote": "Reads the selected topic from a bag and writes PCD files; the topic argument is a bag filter, not a live subscription.",
+        "additionalImplementationUrls": [
+          "https://github.com/ros-perception/perception_pcl/blob/cb084b00ee0211a94d576011cf63f161c703b9d4/pcl_ros/tools/bag_to_pcd.cpp",
+          "https://github.com/ros-perception/perception_pcl/blob/cb084b00ee0211a94d576011cf63f161c703b9d4/pcl_ros/CMakeLists.txt"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/pcl_ros__bag_to_pcd/ISO.xml",
-        "profileSha256": "d7ffa72729ede030758e2648083e8b5e7f3ce6f60fedd8d198c633b5a4eafd58"
+        "profileSha256": "69f9909dbc7a1c87b51634e328722c5c27aac72031c051301ec57095d55e5e74"
       },
       "description": "Extracts point clouds from a recorded bag into PCD files.",
       "executable": "bag_to_pcd",
@@ -7766,11 +7770,12 @@
         "implementationUrl": "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/relay.cpp",
         "additionalImplementationUrls": [
           "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/tool_base_node.cpp",
-          "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/relay_node.cpp"
+          "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/relay_node.cpp",
+          "https://github.com/ros-tooling/topic_tools/blob/17089fbc06989aba8e736ea078ec6836b5b1b7de/topic_tools/src/relay_node.cpp"
         ],
-        "reviewNote": "Relay topic names and message types are selected by arguments and runtime discovery.",
+        "reviewNote": "Input/output topic names and types depend on arguments or parameters and, where applicable, discovery of the input message type.",
         "profilePath": "profiles/iso22166-202/ros2/topic_tools__relay/ISO.xml",
-        "profileSha256": "3a6795dd6219af32c48b085215899a151727a596cfbec0a666bbf2805e5d06d6"
+        "profileSha256": "8855eee9d2cfe4814575ca8a4a1c4021900fdd78f09e5d305f9857c55c4dff54"
       },
       "description": "Republishes messages from one topic to another without a fixed message type.",
       "executable": "relay",
@@ -7827,9 +7832,12 @@
           "status": "jazzy-registration"
         },
         "implementationUrl": "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/topic_tools/relay_field.py",
-        "reviewNote": "Source and destination topic/type are configuration-driven. No static parameter declaration with a confirmed type or literal default was captured by this review.",
+        "reviewNote": "Input/output topic names and types depend on arguments or parameters and, where applicable, discovery of the input message type.",
+        "additionalImplementationUrls": [
+          "https://github.com/ros-tooling/topic_tools/blob/17089fbc06989aba8e736ea078ec6836b5b1b7de/topic_tools/topic_tools/relay_field.py"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/topic_tools__relay_field/ISO.xml",
-        "profileSha256": "29acd6802a133389abc4ebd05e8da645b893a16578f23df20bd1e68a0be95c8a"
+        "profileSha256": "9442db7a36940657a285fdcb5bd8417956020e11fc08cbcb2ee0503fd9e2d3b4"
       },
       "description": "Republishes a selected field from messages on an input topic.",
       "executable": "relay_field",
@@ -7872,9 +7880,12 @@
           "status": "jazzy-registration"
         },
         "implementationUrl": "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/topic_tools/transform.py",
-        "reviewNote": "Source and destination topic/type are configuration-driven. No static parameter declaration with a confirmed type or literal default was captured by this review.",
+        "reviewNote": "Input/output topic names and types depend on arguments or parameters and, where applicable, discovery of the input message type.",
+        "additionalImplementationUrls": [
+          "https://github.com/ros-tooling/topic_tools/blob/17089fbc06989aba8e736ea078ec6836b5b1b7de/topic_tools/topic_tools/transform.py"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/topic_tools__transform/ISO.xml",
-        "profileSha256": "5c73a12a4ab02a451216b1fd11803dfe59c64ec40dcaa14433cebc52201c29be"
+        "profileSha256": "f036a0cbd6188f780d995f6d6c85120ed51e055ba4125d49122c04eaf03c0d9f"
       },
       "description": "Computes and republishes transformed values from an input topic.",
       "executable": "transform",
@@ -7919,11 +7930,12 @@
         "implementationUrl": "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/throttle.cpp",
         "additionalImplementationUrls": [
           "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/tool_base_node.cpp",
-          "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/throttle_node.cpp"
+          "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/throttle_node.cpp",
+          "https://github.com/ros-tooling/topic_tools/blob/17089fbc06989aba8e736ea078ec6836b5b1b7de/topic_tools/src/throttle_node.cpp"
         ],
-        "reviewNote": "Input/output topic names and message types are derived from arguments and discovery.",
+        "reviewNote": "Input/output topic names and types depend on arguments or parameters and, where applicable, discovery of the input message type.",
         "profilePath": "profiles/iso22166-202/ros2/topic_tools__throttle/ISO.xml",
-        "profileSha256": "86f8c916d12db86f8ea2f2fcdc93721c652d00092d1e524e0514e233255b029c"
+        "profileSha256": "d29baa9be17ac8789d060aab733246272a0d2414b180ff8b0ce7fb1022120593"
       },
       "description": "Limits the message rate or bandwidth of a topic.",
       "executable": "throttle",
@@ -8003,11 +8015,12 @@
         "implementationUrl": "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/drop.cpp",
         "additionalImplementationUrls": [
           "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/tool_base_node.cpp",
-          "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/drop_node.cpp"
+          "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/drop_node.cpp",
+          "https://github.com/ros-tooling/topic_tools/blob/17089fbc06989aba8e736ea078ec6836b5b1b7de/topic_tools/src/drop_node.cpp"
         ],
-        "reviewNote": "Input/output topic names and message types are derived from arguments and discovery.",
+        "reviewNote": "Input/output topic names and types depend on arguments or parameters and, where applicable, discovery of the input message type.",
         "profilePath": "profiles/iso22166-202/ros2/topic_tools__drop/ISO.xml",
-        "profileSha256": "1f2d97cb32bd6f168104f67c1fff2a85c55d19487e49f0041287ad8e0eafb5e5"
+        "profileSha256": "759a8cb4586e29cbf6acb5dc50f34a81c5c4026ce2fdf8a79a11379aa970192d"
       },
       "description": "Drops messages according to a configurable pattern.",
       "executable": "drop",
@@ -8247,11 +8260,12 @@
         "implementationUrl": "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/delay.cpp",
         "additionalImplementationUrls": [
           "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/tool_base_node.cpp",
-          "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/delay_node.cpp"
+          "https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/delay_node.cpp",
+          "https://github.com/ros-tooling/topic_tools/blob/17089fbc06989aba8e736ea078ec6836b5b1b7de/topic_tools/src/delay_node.cpp"
         ],
-        "reviewNote": "Input/output topic names and message types are configuration-driven.",
+        "reviewNote": "Input/output topic names and types depend on arguments or parameters and, where applicable, discovery of the input message type.",
         "profilePath": "profiles/iso22166-202/ros2/topic_tools__delay/ISO.xml",
-        "profileSha256": "5a356e67356c19b35c23c75bc32e3c5396cfaa3f6a1bb51819337546162d7ef1"
+        "profileSha256": "a2f08f1c48fa1dca3eb08077a4813abf76405042b282dcb0f2dc7674ef65368a"
       },
       "description": "Delays messages before republishing them.",
       "executable": "delay",
@@ -8316,9 +8330,9 @@
         "additionalImplementationUrls": [
           "https://github.com/ros2/domain_bridge/blob/75cdfae6d920a6b62284c22413344b42d06f14f2/src/domain_bridge.cpp"
         ],
-        "reviewNote": "Bridge topics and types are defined by configuration for each pair of ROS domains. No static parameter declaration with a confirmed type or literal default was captured by this review.",
+        "reviewNote": "Configuration determines bridged topic and service names, ROS types, directions and source/target domains.",
         "profilePath": "profiles/iso22166-202/ros2/domain_bridge__domain_bridge/ISO.xml",
-        "profileSha256": "cde0ed618a7897e58484c3b5a2a653cece1da659436cfa50a02f114a60a28389"
+        "profileSha256": "2a1c2930f48f161484f7ca6e4278ee9d76e0c07cb5a1bf63780f65a4b6258df1"
       },
       "description": "Bridges selected topics across ROS domain IDs.",
       "executable": "domain_bridge",
@@ -8361,9 +8375,13 @@
           "status": "jazzy-registration"
         },
         "implementationUrl": "https://github.com/RobotWebTools/rosbridge_suite/blob/cb33a16b890e4b8d9def531326409f3ee6c12537/rosbridge_server/scripts/rosbridge_websocket.py",
-        "reviewNote": "ROS topics and services are selected dynamically by WebSocket clients; the WebSocket itself is not a ROS topic.",
+        "reviewNote": "Clients choose bridged topics, services and actions dynamically. The server also publishes client status.",
+        "additionalImplementationUrls": [
+          "https://github.com/RobotWebTools/rosbridge_suite/blob/707bbb4e30e3fac51db77a09b3ecdfdc7f104161/rosbridge_server/scripts/rosbridge_websocket.py",
+          "https://github.com/RobotWebTools/rosbridge_suite/blob/707bbb4e30e3fac51db77a09b3ecdfdc7f104161/rosbridge_server/src/rosbridge_server/client_manager.py"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/rosbridge_server__rosbridge_websocket/ISO.xml",
-        "profileSha256": "08271166afbca2207a119667b36750eb39dd2f74308fbeb5ced461845fe638ec"
+        "profileSha256": "925fcaaaac753882a000073d99cc3d5d256c341340c7db3f12c551a50ea0f80f"
       },
       "description": "Exposes ROS graph operations over a WebSocket connection.",
       "executable": "rosbridge_websocket",
@@ -8507,7 +8525,20 @@
           "default": true
         }
       ],
-      "topics": [],
+      "topics": [
+        {
+          "transport": "ROS 2 topic",
+          "name": "client_count",
+          "direction": "output",
+          "dataType": "std_msgs/msg/Int32"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "connected_clients",
+          "direction": "output",
+          "dataType": "rosbridge_msgs/msg/ConnectedClients"
+        }
+      ],
       "servicesAndActions": [],
       "launch": {
         "arguments": [
@@ -8757,9 +8788,12 @@
           "url": "https://github.com/RobotWebTools/rosbridge_suite/blob/jazzy/rosbridge_server/CMakeLists.txt",
           "status": "not-registered"
         },
-        "reviewNote": "The Jazzy build installs the WebSocket entry point. The standalone TCP executable listed in the report is absent from the install rules. The standalone TCP executable is not installed by the reviewed Jazzy package.",
+        "reviewNote": "The standalone TCP executable is not installed by the reviewed Jazzy package. The supported WebSocket executable is cataloged separately.",
+        "additionalImplementationUrls": [
+          "https://github.com/RobotWebTools/rosbridge_suite/blob/707bbb4e30e3fac51db77a09b3ecdfdc7f104161/rosbridge_server/CMakeLists.txt"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/rosbridge_server__rosbridge_tcp/ISO.xml",
-        "profileSha256": "1066f1cb3c357d113e3b56cc30fc1ba187f6984318eca7fcd50df4096b5a3466"
+        "profileSha256": "87f4046512c2ea804fefbf81407bd4e5f47105e657357c81cb0c80b570732670"
       },
       "description": "The report lists a standalone TCP transport for rosbridge.",
       "executable": "rosbridge_tcp",
@@ -9382,11 +9416,12 @@
         "implementationUrl": "https://github.com/gazebosim/ros_gz/blob/98b83c5a075f350c143b3b403fc4482ebed180c0/ros_gz_bridge/ros_gz_bridge/actions/ros_gz_bridge.py",
         "additionalImplementationUrls": [
           "https://github.com/gazebosim/ros_gz/blob/98b83c5a075f350c143b3b403fc4482ebed180c0/ros_gz_bridge/src/parameter_bridge.cpp",
-          "https://github.com/gazebosim/ros_gz/blob/98b83c5a075f350c143b3b403fc4482ebed180c0/ros_gz_bridge/src/ros_gz_bridge.cpp"
+          "https://github.com/gazebosim/ros_gz/blob/98b83c5a075f350c143b3b403fc4482ebed180c0/ros_gz_bridge/src/ros_gz_bridge.cpp",
+          "https://github.com/gazebosim/ros_gz/blob/018ed089f94383b03c5de13913ab133a927e7796/ros_gz_bridge/src/parameter_bridge.cpp"
         ],
-        "reviewNote": "ROS and Gazebo topic/service names and types come from bridge arguments or configuration.",
+        "reviewNote": "Bridge arguments or YAML define the ROS topic and service names, types and directions.",
         "profilePath": "profiles/iso22166-202/ros2/ros_gz_bridge__parameter_bridge/ISO.xml",
-        "profileSha256": "bbccbcd822848bde943b9a167d2eb7fb0edd9215b6e9b549748b09e2995f8c51"
+        "profileSha256": "c5c81a39ee3a2ab835ef72c3e6feb824320dc5d193896b5af5fe1a7b557ac075"
       },
       "description": "Bridges configured topics and services between Gazebo Transport and ROS 2.",
       "executable": "parameter_bridge",
@@ -9460,9 +9495,12 @@
           "status": "jazzy-registration"
         },
         "implementationUrl": "https://github.com/gazebosim/ros_gz/blob/98b83c5a075f350c143b3b403fc4482ebed180c0/ros_gz_image/src/image_bridge.cpp",
-        "reviewNote": "ROS image topics are selected by bridge arguments.",
+        "reviewNote": "Arguments supply Gazebo image topic names; output ROS image topics use those names and configured image transports.",
+        "additionalImplementationUrls": [
+          "https://github.com/gazebosim/ros_gz/blob/018ed089f94383b03c5de13913ab133a927e7796/ros_gz_image/src/image_bridge.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/ros_gz_image__image_bridge/ISO.xml",
-        "profileSha256": "3b63ac027043b4024101bf88dd19ad2a2cd679f9750ee06e9d1d9add14245c32"
+        "profileSha256": "fb377ec79ce59cf5dcd295bfdd5cc2758dab8eb75adb33ff776c39d1162c2796"
       },
       "description": "Bridges Gazebo image streams into ROS image_transport.",
       "executable": "image_bridge",
@@ -10772,9 +10810,12 @@
           "path": "/opt/ros/jazzy/lib/cartographer_ros/cartographer_offline_node",
           "evidence": "installed-executable"
         },
-        "reviewNote": "Supply bag and Lua configuration flags. No fixed interfaces are listed for this entry; inspect the runtime configuration.",
+        "reviewNote": "Sensor inputs come from bag files and Lua configuration; replayed TF and map data depend on the recording and flags.",
+        "additionalImplementationUrls": [
+          "https://github.com/ros2/cartographer_ros/blob/743345256b43a7fd95765d40c7332b6f31ab66bb/cartographer_ros/src/offline_node.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/cartographer_ros__cartographer_offline_node/ISO.xml",
-        "profileSha256": "e76e162c700ac221dd2a0c600722567c01b4182d7d2d35c670c0fbb9502fe61f"
+        "profileSha256": "2749e0add648e7e940a66ff39605e9afaf7a9a631060c2bdb59351a19228fa71"
       },
       "description": "Processes bag recordings with offline Cartographer SLAM.",
       "executable": "cartographer_offline_node",
@@ -10787,7 +10828,20 @@
         "conformanceStatus": "not-assessed"
       },
       "parameters": [],
-      "topics": [],
+      "topics": [
+        {
+          "transport": "ROS 2 topic",
+          "name": "/tf",
+          "direction": "output",
+          "dataType": "tf2_msgs/msg/TFMessage"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "clock",
+          "direction": "output",
+          "dataType": "rosgraph_msgs/msg/Clock"
+        }
+      ],
       "servicesAndActions": [],
       "launch": {
         "arguments": [
@@ -10824,9 +10878,12 @@
           "path": "/opt/ros/jazzy/lib/cartographer_ros/cartographer_pbstream_map_publisher",
           "evidence": "installed-executable"
         },
-        "reviewNote": "Supply the pbstream filename. The output topic is configurable. No fixed interfaces are listed for this entry; inspect the runtime configuration.",
+        "reviewNote": "Requires a pbstream filename; map is the default and -map_topic can override it.",
+        "additionalImplementationUrls": [
+          "https://github.com/ros2/cartographer_ros/blob/743345256b43a7fd95765d40c7332b6f31ab66bb/cartographer_ros/src/pbstream_map_publisher_main.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/cartographer_ros__cartographer_pbstream_map_publisher/ISO.xml",
-        "profileSha256": "44e1861dbfe17be21bdc60eb0886f61f8114986a6513db1bcc04f52f2c80f512"
+        "profileSha256": "c55efc1d0b12a6df6ff72ac217962bee0efd448f2ea3ad3c72902e37682085cc"
       },
       "description": "Publishes an occupancy grid from a Cartographer state file.",
       "executable": "cartographer_pbstream_map_publisher",
@@ -10839,7 +10896,14 @@
         "conformanceStatus": "not-assessed"
       },
       "parameters": [],
-      "topics": [],
+      "topics": [
+        {
+          "transport": "ROS 2 topic",
+          "name": "map",
+          "direction": "output",
+          "dataType": "nav_msgs/msg/OccupancyGrid"
+        }
+      ],
       "servicesAndActions": [],
       "launch": {
         "arguments": [
@@ -11229,8 +11293,12 @@
           "status": "verified-jazzy"
         },
         "implementationUrl": "https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/parameters/list_parameters.cpp",
+        "reviewNote": "Uses standard ROS parameter services or local parameter APIs; no application-specific interface is declared.",
+        "additionalImplementationUrls": [
+          "https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/parameters/list_parameters.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/demo_nodes_cpp__list_parameters/ISO.xml",
-        "profileSha256": "ff645f3b28ece10cd0d25e4ea9bd237e3995ac496dd2fd92b2e1e4bb4df5e9cf"
+        "profileSha256": "c2865854007a2de9a329edebc3305d6d41c9c4f3b116ba9e5763bc1175ea517a"
       },
       "description": "Demonstrates listing ROS parameters.",
       "executable": "list_parameters",
@@ -11302,8 +11370,12 @@
           "status": "verified-jazzy"
         },
         "implementationUrl": "https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/parameters/list_parameters_async.cpp",
+        "reviewNote": "Uses standard ROS parameter services or local parameter APIs; no application-specific interface is declared.",
+        "additionalImplementationUrls": [
+          "https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/parameters/list_parameters_async.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/demo_nodes_cpp__list_parameters_async/ISO.xml",
-        "profileSha256": "4b4be54e4750262a62f88490555f89f457c4d7652ff89b7e1bb555fa44d08063"
+        "profileSha256": "8e76313c03c36f429b83aa030524d9aeb101d3b9389605c1f3765a81b0bbd964"
       },
       "description": "Demonstrates listing ROS parameters.",
       "executable": "list_parameters_async",
@@ -11522,8 +11594,12 @@
           "status": "verified-jazzy"
         },
         "implementationUrl": "https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/timers/one_off_timer.cpp",
+        "reviewNote": "Timer demonstration without application-level ROS ports.",
+        "additionalImplementationUrls": [
+          "https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/timers/one_off_timer.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/demo_nodes_cpp__one_off_timer/ISO.xml",
-        "profileSha256": "94c4addfd8a2db8d7df36c15e42900df0cb1ce6f2be9aadc34fdeae8dc6add83"
+        "profileSha256": "e87a7b3c93d574ffd205e327edac8ad8a2f58940febb5bb88f0b6b8380cdbc70"
       },
       "description": "Demonstrates a one-off ROS timer.",
       "executable": "one_off_timer",
@@ -11564,9 +11640,12 @@
           "status": "verified-jazzy"
         },
         "implementationUrl": "https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/parameters/parameter_blackboard.cpp",
-        "reviewNote": "Parameters are declared from overrides. It uses the standard ROS parameter services.",
+        "reviewNote": "Uses standard ROS parameter services or local parameter APIs; no application-specific interface is declared.",
+        "additionalImplementationUrls": [
+          "https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/parameters/parameter_blackboard.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/demo_nodes_cpp__parameter_blackboard/ISO.xml",
-        "profileSha256": "f6c4930e03635cc71844712a8d520402bd641880ea1884e36d9d66a27031f3e6"
+        "profileSha256": "e90fd783cbde0a64046dc9baebe74ba8dad492cd643bfc48f19b93ed4a97517d"
       },
       "description": "Provides a node for shared ROS parameter storage.",
       "executable": "parameter_blackboard",
@@ -11607,8 +11686,12 @@
           "status": "verified-jazzy"
         },
         "implementationUrl": "https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/timers/reuse_timer.cpp",
+        "reviewNote": "Timer demonstration without application-level ROS ports.",
+        "additionalImplementationUrls": [
+          "https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/timers/reuse_timer.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/demo_nodes_cpp__reuse_timer/ISO.xml",
-        "profileSha256": "a035c0f347d0ed2a94eb133018712990407fe290d071cbc8879dbd331647bd8f"
+        "profileSha256": "10899e126c86ba34e38712115ee969646d29b1f8cbf8cf1aa9b86145efc96f6c"
       },
       "description": "Demonstrates reusing a ROS timer.",
       "executable": "reuse_timer",
@@ -11649,8 +11732,12 @@
           "status": "verified-jazzy"
         },
         "implementationUrl": "https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/parameters/set_parameters_callback.cpp",
+        "reviewNote": "Uses standard ROS parameter services or local parameter APIs; no application-specific interface is declared.",
+        "additionalImplementationUrls": [
+          "https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/parameters/set_parameters_callback.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/demo_nodes_cpp__set_parameters_callback/ISO.xml",
-        "profileSha256": "5c0bedd08921ec8e2923bf6abd8187d5e5f4657b43bd3253d58d1d22a1433ab1"
+        "profileSha256": "b9e151dfeb75c11e47ab152cd2c7d96495790fd63dd61535c313ecb6283fddb3"
       },
       "description": "Demonstrates callbacks on parameter changes.",
       "executable": "set_parameters_callback",
@@ -12214,8 +12301,12 @@
           "status": "verified-jazzy"
         },
         "implementationUrl": "https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_py/demo_nodes_py/parameters/set_parameters_callback.py",
+        "reviewNote": "Uses standard ROS parameter services; no application-specific interface is declared.",
+        "additionalImplementationUrls": [
+          "https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_py/demo_nodes_py/parameters/set_parameters_callback.py"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/demo_nodes_py__set_parameters_callback/ISO.xml",
-        "profileSha256": "dfc1cebb7c0e970220cfc351d5c9fa429920d5bea2255dd55881498e2734cf36"
+        "profileSha256": "b1a9fb9e037e2dd2f209f7d802212838c3664bb74689c86e80557c5147dc7ae2"
       },
       "description": "Demonstrates callbacks on parameter changes.",
       "executable": "set_parameters_callback",
@@ -12977,9 +13068,14 @@
           "path": "/opt/ros/jazzy/lib/nav2_costmap_2d/nav2_costmap_2d",
           "evidence": "installed-executable"
         },
-        "reviewNote": "Layer plugins and sensor subscriptions depend on the costmap YAML. No fixed interfaces are listed for this entry; inspect the runtime configuration.",
+        "reviewNote": "Layer plugins and YAML determine additional topics; lifecycle configuration and activation control availability.",
+        "additionalImplementationUrls": [
+          "https://github.com/ros-navigation/navigation2/blob/c7046550547d382a5186d106b0895eda02485d7c/nav2_costmap_2d/src/costmap_2d_ros.cpp",
+          "https://github.com/ros-navigation/navigation2/blob/c7046550547d382a5186d106b0895eda02485d7c/nav2_costmap_2d/src/costmap_2d_publisher.cpp",
+          "https://github.com/ros-navigation/navigation2/blob/c7046550547d382a5186d106b0895eda02485d7c/nav2_costmap_2d/src/clear_costmap_service.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/nav2_costmap_2d__nav2_costmap_2d/ISO.xml",
-        "profileSha256": "621e61086e0d57d1fee5e08b54886e1d7ba94a13349e2ea87ac3848093cf2841"
+        "profileSha256": "340b5b52cabd6552302c40f90b31eb605be070b21391c039082acd3f85f1ff1a"
       },
       "description": "Runs a standalone Nav2 costmap lifecycle node.",
       "executable": "nav2_costmap_2d",
@@ -12992,8 +13088,76 @@
         "conformanceStatus": "not-assessed"
       },
       "parameters": [],
-      "topics": [],
-      "servicesAndActions": [],
+      "topics": [
+        {
+          "transport": "ROS 2 topic",
+          "name": "footprint",
+          "direction": "input",
+          "dataType": "geometry_msgs/msg/Polygon"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "published_footprint",
+          "direction": "output",
+          "dataType": "geometry_msgs/msg/PolygonStamped"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "costmap",
+          "direction": "output",
+          "dataType": "nav_msgs/msg/OccupancyGrid"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "costmap_raw",
+          "direction": "output",
+          "dataType": "nav2_msgs/msg/Costmap"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "costmap_updates",
+          "direction": "output",
+          "dataType": "map_msgs/msg/OccupancyGridUpdate"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "costmap_raw_updates",
+          "direction": "output",
+          "dataType": "nav2_msgs/msg/CostmapUpdate"
+        }
+      ],
+      "servicesAndActions": [
+        {
+          "kind": "service",
+          "name": "get_costmap",
+          "dataType": "nav2_msgs/srv/GetCostmap"
+        },
+        {
+          "kind": "service",
+          "name": "get_cost_costmap",
+          "dataType": "nav2_msgs/srv/GetCost"
+        },
+        {
+          "kind": "service",
+          "name": "clear_except_costmap",
+          "dataType": "nav2_msgs/srv/ClearCostmapExceptRegion"
+        },
+        {
+          "kind": "service",
+          "name": "clear_around_costmap",
+          "dataType": "nav2_msgs/srv/ClearCostmapAroundRobot"
+        },
+        {
+          "kind": "service",
+          "name": "clear_around_pose_costmap",
+          "dataType": "nav2_msgs/srv/ClearCostmapAroundPose"
+        },
+        {
+          "kind": "service",
+          "name": "clear_entirely_costmap",
+          "dataType": "nav2_msgs/srv/ClearEntireCostmap"
+        }
+      ],
       "launch": {
         "arguments": [
           "run",
@@ -13420,9 +13584,13 @@
           "path": "/opt/ros/jazzy/lib/ros_gz_bridge/static_bridge",
           "evidence": "installed-executable"
         },
-        "reviewNote": "Requires a compatible Gazebo system. No fixed interfaces are listed for this entry; inspect the runtime configuration.",
+        "reviewNote": "Fixed bidirectional chatter bridge; lazy mode delays subscriptions until needed.",
+        "additionalImplementationUrls": [
+          "https://github.com/gazebosim/ros_gz/blob/018ed089f94383b03c5de13913ab133a927e7796/ros_gz_bridge/src/static_bridge.cpp",
+          "https://github.com/gazebosim/ros_gz/blob/018ed089f94383b03c5de13913ab133a927e7796/ros_gz_bridge/include/ros_gz_bridge/bridge_config.hpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/ros_gz_bridge__static_bridge/ISO.xml",
-        "profileSha256": "b230354fe82f9492b58f57d52fccea577ed6a7b0cfada2f741ede75dd56a76c9"
+        "profileSha256": "238e1c1ceafd015e5c62191a664839798d17e44cd8a48fd2ac5f7300468f19ca"
       },
       "description": "Bridges a predefined set of Gazebo Transport and ROS 2 topics.",
       "executable": "static_bridge",
@@ -13435,7 +13603,20 @@
         "conformanceStatus": "not-assessed"
       },
       "parameters": [],
-      "topics": [],
+      "topics": [
+        {
+          "transport": "ROS 2 topic",
+          "name": "chatter",
+          "direction": "input",
+          "dataType": "std_msgs/msg/String"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "chatter",
+          "direction": "output",
+          "dataType": "std_msgs/msg/String"
+        }
+      ],
       "servicesAndActions": [],
       "launch": {
         "arguments": [
@@ -13657,9 +13838,12 @@
           "path": "/opt/ros/jazzy/lib/rtabmap_slam/rtabmap",
           "evidence": "installed-executable"
         },
-        "reviewNote": "Sensor inputs and map outputs depend on subscriptions and configuration. No fixed interfaces are listed for this entry; inspect the runtime configuration.",
+        "reviewNote": "Synchronized sensor inputs depend on subscribe_* settings. Some interfaces depend on build options; service prefixes follow the node name; navigate_to_pose is created when Nav2 action integration is used.",
+        "additionalImplementationUrls": [
+          "https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_slam/src/CoreWrapper.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/rtabmap_slam__rtabmap/ISO.xml",
-        "profileSha256": "880e222da3d7b159bf0aa5c46a99a8bd15bbbc4974950341dba4d98f4f6f7e7b"
+        "profileSha256": "907ad70a9d8b1cbc1031d3376bf4677f24061000ac6ea30b8db1e116cdb2a619"
       },
       "description": "Runs RTAB-Map graph-based SLAM.",
       "executable": "rtabmap",
@@ -13672,8 +13856,391 @@
         "conformanceStatus": "not-assessed"
       },
       "parameters": [],
-      "topics": [],
-      "servicesAndActions": [],
+      "topics": [
+        {
+          "transport": "ROS 2 topic",
+          "name": "info",
+          "direction": "output",
+          "dataType": "rtabmap_msgs/msg/Info"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "mapData",
+          "direction": "output",
+          "dataType": "rtabmap_msgs/msg/MapData"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "mapGraph",
+          "direction": "output",
+          "dataType": "rtabmap_msgs/msg/MapGraph"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "mapOdomCache",
+          "direction": "output",
+          "dataType": "rtabmap_msgs/msg/MapGraph"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "landmarks",
+          "direction": "output",
+          "dataType": "geometry_msgs/msg/PoseArray"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "labels",
+          "direction": "output",
+          "dataType": "visualization_msgs/msg/MarkerArray"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "mapPath",
+          "direction": "output",
+          "dataType": "nav_msgs/msg/Path"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "local_grid_obstacle",
+          "direction": "output",
+          "dataType": "sensor_msgs/msg/PointCloud2"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "local_grid_empty",
+          "direction": "output",
+          "dataType": "sensor_msgs/msg/PointCloud2"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "local_grid_ground",
+          "direction": "output",
+          "dataType": "sensor_msgs/msg/PointCloud2"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "localization_pose",
+          "direction": "output",
+          "dataType": "geometry_msgs/msg/PoseWithCovarianceStamped"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "initialpose",
+          "direction": "input",
+          "dataType": "geometry_msgs/msg/PoseWithCovarianceStamped"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "goal",
+          "direction": "input",
+          "dataType": "geometry_msgs/msg/PoseStamped"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "goal_node",
+          "direction": "input",
+          "dataType": "rtabmap_msgs/msg/Goal"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "goal_out",
+          "direction": "output",
+          "dataType": "geometry_msgs/msg/PoseStamped"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "goal_reached",
+          "direction": "output",
+          "dataType": "std_msgs/msg/Bool"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "global_path",
+          "direction": "output",
+          "dataType": "nav_msgs/msg/Path"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "local_path",
+          "direction": "output",
+          "dataType": "nav_msgs/msg/Path"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "global_path_nodes",
+          "direction": "output",
+          "dataType": "rtabmap_msgs/msg/Path"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "local_path_nodes",
+          "direction": "output",
+          "dataType": "rtabmap_msgs/msg/Path"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "inter_odom",
+          "direction": "input",
+          "dataType": "nav_msgs/msg/Odometry"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "user_data_async",
+          "direction": "input",
+          "dataType": "rtabmap_msgs/msg/UserData"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "global_pose",
+          "direction": "input",
+          "dataType": "geometry_msgs/msg/PoseWithCovarianceStamped"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "gps/fix",
+          "direction": "input",
+          "dataType": "sensor_msgs/msg/NavSatFix"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "env_sensor",
+          "direction": "input",
+          "dataType": "rtabmap_msgs/msg/EnvSensor"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "landmark_detection",
+          "direction": "input",
+          "dataType": "rtabmap_msgs/msg/LandmarkDetection"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "landmark_detections",
+          "direction": "input",
+          "dataType": "rtabmap_msgs/msg/LandmarkDetections"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "tag_detections",
+          "direction": "input",
+          "dataType": "apriltag_msgs/msg/AprilTagDetectionArray"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "apriltag/detections",
+          "direction": "input",
+          "dataType": "apriltag_msgs/msg/AprilTagDetectionArray"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "aruco/detections",
+          "direction": "input",
+          "dataType": "aruco_msgs/msg/MarkerArray"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "aruco_opencv/detections",
+          "direction": "input",
+          "dataType": "aruco_opencv_msgs/msg/ArucoDetection"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "aruco_markers/detections",
+          "direction": "input",
+          "dataType": "aruco_markers_msgs/msg/MarkerArray"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "aruco_interfaces/detections",
+          "direction": "input",
+          "dataType": "ros2_aruco_interfaces/msg/ArucoMarkers"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "fiducial_transforms",
+          "direction": "input",
+          "dataType": "fiducial_msgs/msg/FiducialTransformArray"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "imu",
+          "direction": "input",
+          "dataType": "sensor_msgs/msg/Imu"
+        }
+      ],
+      "servicesAndActions": [
+        {
+          "kind": "service",
+          "name": "rtabmap/update_parameters",
+          "dataType": "std_srvs/srv/Empty"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/reset",
+          "dataType": "std_srvs/srv/Empty"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/pause",
+          "dataType": "std_srvs/srv/Empty"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/resume",
+          "dataType": "std_srvs/srv/Empty"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/load_database",
+          "dataType": "rtabmap_msgs/srv/LoadDatabase"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/trigger_new_map",
+          "dataType": "std_srvs/srv/Empty"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/backup",
+          "dataType": "std_srvs/srv/Empty"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/detect_more_loop_closures",
+          "dataType": "rtabmap_msgs/srv/DetectMoreLoopClosures"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/global_bundle_adjustment",
+          "dataType": "rtabmap_msgs/srv/GlobalBundleAdjustment"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/cleanup_local_grids",
+          "dataType": "rtabmap_msgs/srv/CleanupLocalGrids"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/set_mode_localization",
+          "dataType": "std_srvs/srv/Empty"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/set_mode_mapping",
+          "dataType": "std_srvs/srv/Empty"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/get_node_data",
+          "dataType": "rtabmap_msgs/srv/GetNodeData"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/get_map_data",
+          "dataType": "rtabmap_msgs/srv/GetMap"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/get_map_data2",
+          "dataType": "rtabmap_msgs/srv/GetMap2"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/get_map",
+          "dataType": "nav_msgs/srv/GetMap"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/get_prob_map",
+          "dataType": "nav_msgs/srv/GetMap"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/publish_map",
+          "dataType": "rtabmap_msgs/srv/PublishMap"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/get_plan",
+          "dataType": "nav_msgs/srv/GetPlan"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/get_plan_nodes",
+          "dataType": "rtabmap_msgs/srv/GetPlan"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/set_goal",
+          "dataType": "rtabmap_msgs/srv/SetGoal"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/cancel_goal",
+          "dataType": "std_srvs/srv/Empty"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/set_label",
+          "dataType": "rtabmap_msgs/srv/SetLabel"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/list_labels",
+          "dataType": "rtabmap_msgs/srv/ListLabels"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/remove_label",
+          "dataType": "rtabmap_msgs/srv/RemoveLabel"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/add_link",
+          "dataType": "rtabmap_msgs/srv/AddLink"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/get_nodes_in_radius",
+          "dataType": "rtabmap_msgs/srv/GetNodesInRadius"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/octomap_binary",
+          "dataType": "octomap_msgs/srv/GetOctomap"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/octomap_full",
+          "dataType": "octomap_msgs/srv/GetOctomap"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/log_debug",
+          "dataType": "std_srvs/srv/Empty"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/log_info",
+          "dataType": "std_srvs/srv/Empty"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/log_warning",
+          "dataType": "std_srvs/srv/Empty"
+        },
+        {
+          "kind": "service",
+          "name": "rtabmap/log_error",
+          "dataType": "std_srvs/srv/Empty"
+        },
+        {
+          "kind": "action",
+          "role": "client",
+          "name": "navigate_to_pose",
+          "dataType": "nav2_msgs/action/NavigateToPose"
+        }
+      ],
       "launch": {
         "arguments": [
           "run",
@@ -13708,9 +14275,12 @@
           "path": "/opt/ros/jazzy/lib/rtabmap_sync/rgb_sync",
           "evidence": "installed-executable"
         },
-        "reviewNote": "Input topics may be remapped. No fixed interfaces are listed for this entry; inspect the runtime configuration.",
+        "reviewNote": "Listed inputs are the raw transport base names; image transport, remapping and demand can change active subscriptions.",
+        "additionalImplementationUrls": [
+          "https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_sync/src/nodelets/rgb_sync.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/rtabmap_sync__rgb_sync/ISO.xml",
-        "profileSha256": "319c2621bdd9bb5447b793af6cb3c28fc266f04af6821e2ab6ff6af154690ed3"
+        "profileSha256": "777ce7926f5bdc415382597821f8e78edd7362c98849586d6b258048c921c5ed"
       },
       "description": "Synchronizes RGB images with camera calibration.",
       "executable": "rgb_sync",
@@ -13723,7 +14293,32 @@
         "conformanceStatus": "not-assessed"
       },
       "parameters": [],
-      "topics": [],
+      "topics": [
+        {
+          "transport": "ROS 2 topic",
+          "name": "rgb/image",
+          "direction": "input",
+          "dataType": "sensor_msgs/msg/Image"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "rgb/camera_info",
+          "direction": "input",
+          "dataType": "sensor_msgs/msg/CameraInfo"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "rgbd_image",
+          "direction": "output",
+          "dataType": "rtabmap_msgs/msg/RGBDImage"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "rgbd_image/compressed",
+          "direction": "output",
+          "dataType": "rtabmap_msgs/msg/RGBDImage"
+        }
+      ],
       "servicesAndActions": [],
       "launch": {
         "arguments": [
@@ -13759,9 +14354,12 @@
           "path": "/opt/ros/jazzy/lib/rtabmap_sync/rgbd_sync",
           "evidence": "installed-executable"
         },
-        "reviewNote": "Input topics may be remapped. No fixed interfaces are listed for this entry; inspect the runtime configuration.",
+        "reviewNote": "Listed inputs are the raw transport base names; image transport, remapping and demand can change active subscriptions.",
+        "additionalImplementationUrls": [
+          "https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_sync/src/nodelets/rgbd_sync.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/rtabmap_sync__rgbd_sync/ISO.xml",
-        "profileSha256": "125676e807bdc85cd40b230b76d7002d5d7dacfd73fc110ea907a3b12b46c2f2"
+        "profileSha256": "c1212fc7a37d287ed8cf5fc1f85c0096abf8b9c12f5ffb115f07455adff622f2"
       },
       "description": "Synchronizes RGB, depth, and camera calibration.",
       "executable": "rgbd_sync",
@@ -13774,7 +14372,38 @@
         "conformanceStatus": "not-assessed"
       },
       "parameters": [],
-      "topics": [],
+      "topics": [
+        {
+          "transport": "ROS 2 topic",
+          "name": "rgb/image",
+          "direction": "input",
+          "dataType": "sensor_msgs/msg/Image"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "depth/image",
+          "direction": "input",
+          "dataType": "sensor_msgs/msg/Image"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "rgb/camera_info",
+          "direction": "input",
+          "dataType": "sensor_msgs/msg/CameraInfo"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "rgbd_image",
+          "direction": "output",
+          "dataType": "rtabmap_msgs/msg/RGBDImage"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "rgbd_image/compressed",
+          "direction": "output",
+          "dataType": "rtabmap_msgs/msg/RGBDImage"
+        }
+      ],
       "servicesAndActions": [],
       "launch": {
         "arguments": [
@@ -13810,9 +14439,12 @@
           "path": "/opt/ros/jazzy/lib/rtabmap_sync/rgbdx_sync",
           "evidence": "installed-executable"
         },
-        "reviewNote": "Input count and topic names depend on configuration. No fixed interfaces are listed for this entry; inspect the runtime configuration.",
+        "reviewNote": "rgbd_cameras sets the count of RGBDImage subscriptions named rgbd_image0, rgbd_image1, etc.",
+        "additionalImplementationUrls": [
+          "https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_sync/src/nodelets/rgbdx_sync.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/rtabmap_sync__rgbdx_sync/ISO.xml",
-        "profileSha256": "98c9234ca24ed0fac9e2b4ea34e4674269d876f4508a337bbdc0b6830bbb0516"
+        "profileSha256": "53614c2b9d4a8f934223fcb8e548c85794edb394268674de89294e94ae3b5882"
       },
       "description": "Synchronizes multiple RGB-D streams.",
       "executable": "rgbdx_sync",
@@ -13825,7 +14457,14 @@
         "conformanceStatus": "not-assessed"
       },
       "parameters": [],
-      "topics": [],
+      "topics": [
+        {
+          "transport": "ROS 2 topic",
+          "name": "rgbd_images",
+          "direction": "output",
+          "dataType": "rtabmap_msgs/msg/RGBDImages"
+        }
+      ],
       "servicesAndActions": [],
       "launch": {
         "arguments": [
@@ -13861,9 +14500,12 @@
           "path": "/opt/ros/jazzy/lib/rtabmap_sync/stereo_sync",
           "evidence": "installed-executable"
         },
-        "reviewNote": "Input topics may be remapped. No fixed interfaces are listed for this entry; inspect the runtime configuration.",
+        "reviewNote": "Listed inputs are the raw transport base names; image transport, remapping and demand can change active subscriptions.",
+        "additionalImplementationUrls": [
+          "https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_sync/src/nodelets/stereo_sync.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/rtabmap_sync__stereo_sync/ISO.xml",
-        "profileSha256": "e7753beb07c032088c5cd9560993d8bfd769c2f31bd5b43b1ca83a2f02adca53"
+        "profileSha256": "bb71a5436393b078306ff741f381d5a2adab6ec9b344f1c88d7bc4ab19e791ae"
       },
       "description": "Synchronizes stereo images and camera calibration.",
       "executable": "stereo_sync",
@@ -13876,7 +14518,44 @@
         "conformanceStatus": "not-assessed"
       },
       "parameters": [],
-      "topics": [],
+      "topics": [
+        {
+          "transport": "ROS 2 topic",
+          "name": "left/image_rect",
+          "direction": "input",
+          "dataType": "sensor_msgs/msg/Image"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "right/image_rect",
+          "direction": "input",
+          "dataType": "sensor_msgs/msg/Image"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "left/camera_info",
+          "direction": "input",
+          "dataType": "sensor_msgs/msg/CameraInfo"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "right/camera_info",
+          "direction": "input",
+          "dataType": "sensor_msgs/msg/CameraInfo"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "rgbd_image",
+          "direction": "output",
+          "dataType": "rtabmap_msgs/msg/RGBDImage"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "rgbd_image/compressed",
+          "direction": "output",
+          "dataType": "rtabmap_msgs/msg/RGBDImage"
+        }
+      ],
       "servicesAndActions": [],
       "launch": {
         "arguments": [
@@ -13976,9 +14655,12 @@
           "path": "/opt/ros/jazzy/lib/rtabmap_viz/rtabmap_viz",
           "evidence": "installed-executable"
         },
-        "reviewNote": "Requires a graphical session. No fixed interfaces are listed for this entry; inspect the runtime configuration.",
+        "reviewNote": "GUI calls on demand. rtabmap_node_name changes the rtabmap/ prefix; synchronized inputs depend on subscribe_* settings.",
+        "additionalImplementationUrls": [
+          "https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_viz/src/GuiWrapper.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/rtabmap_viz__rtabmap_viz/ISO.xml",
-        "profileSha256": "c5706be5115398552397ccc29ddc706cfd892e1f865923044b7d48632a6b28ec"
+        "profileSha256": "be9830d766ca77ae91cb3bb6e3bf279369ef99eea2fb524da440726ef8ad9006"
       },
       "description": "Displays RTAB-Map state and mapping results.",
       "executable": "rtabmap_viz",
@@ -13991,8 +14673,64 @@
         "conformanceStatus": "not-assessed"
       },
       "parameters": [],
-      "topics": [],
-      "servicesAndActions": [],
+      "topics": [
+        {
+          "transport": "ROS 2 topic",
+          "name": "rtabmap/republish_node_data",
+          "direction": "output",
+          "dataType": "std_msgs/msg/Int32MultiArray"
+        }
+      ],
+      "servicesAndActions": [
+        {
+          "kind": "service",
+          "role": "client",
+          "name": "rtabmap/get_map_data",
+          "dataType": "rtabmap_msgs/srv/GetMap"
+        },
+        {
+          "kind": "service",
+          "role": "client",
+          "name": "rtabmap/reset",
+          "dataType": "std_srvs/srv/Empty"
+        },
+        {
+          "kind": "service",
+          "role": "client",
+          "name": "rtabmap/pause",
+          "dataType": "std_srvs/srv/Empty"
+        },
+        {
+          "kind": "service",
+          "role": "client",
+          "name": "rtabmap/resume",
+          "dataType": "std_srvs/srv/Empty"
+        },
+        {
+          "kind": "service",
+          "role": "client",
+          "name": "rtabmap/trigger_new_map",
+          "dataType": "std_srvs/srv/Empty"
+        },
+        {
+          "kind": "service",
+          "role": "client",
+          "name": "rtabmap/set_goal",
+          "dataType": "rtabmap_msgs/srv/SetGoal"
+        },
+        {
+          "kind": "service",
+          "role": "client",
+          "name": "rtabmap/set_label",
+          "dataType": "rtabmap_msgs/srv/SetLabel"
+        },
+        {
+          "kind": "service",
+          "role": "client",
+          "name": "rtabmap/remove_label",
+          "dataType": "rtabmap_msgs/srv/RemoveLabel"
+        }
+      ],
       "launch": {
         "arguments": [
           "run",
@@ -14027,9 +14765,12 @@
           "path": "/opt/ros/jazzy/lib/rviz2/rviz2",
           "evidence": "installed-executable"
         },
-        "reviewNote": "Requires a graphical session; displays select their own ROS topics. No fixed interfaces are listed for this entry; inspect the runtime configuration.",
+        "reviewNote": "Display and tool plugins plus the RViz configuration determine active topics. There is no single fixed interface for the executable.",
+        "additionalImplementationUrls": [
+          "https://github.com/ros2/rviz/blob/e3be0094197b49f94580be97636b0efe860d546a/rviz_common/src/rviz_common/ros_integration/ros_node_abstraction.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/rviz2__rviz2/ISO.xml",
-        "profileSha256": "f18937d4d2539d35c5f0f0c548e0ed4ef2b116e76ac0e2accee50be14e449df9"
+        "profileSha256": "72352df5a9535a80f82830cc006ef5b5b5a46616f78feae8478fb27fb05a2c69"
       },
       "description": "Visualizes robot state and sensor data in RViz.",
       "executable": "rviz2",
@@ -14340,9 +15081,12 @@
           "path": "/opt/ros/jazzy/lib/turtlebot3_gazebo/turtlebot3_drive",
           "evidence": "installed-executable"
         },
-        "reviewNote": "Requires the matching Gazebo simulation. No fixed interfaces are listed for this entry; inspect the runtime configuration.",
+        "reviewNote": "Requires matching Gazebo simulation and topic remaps.",
+        "additionalImplementationUrls": [
+          "https://github.com/ROBOTIS-GIT/turtlebot3_simulations/blob/45633014a14e8f438495b532a723e4ad45cbbd31/turtlebot3_gazebo/src/turtlebot3_drive.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/turtlebot3_gazebo__turtlebot3_drive/ISO.xml",
-        "profileSha256": "6d3ef2d258f438c0cd83381ee278af52426e8a3fe5f57cfca317017ba4629564"
+        "profileSha256": "f69f6dfc976d9ed33704bb7efa4a454653f5951857b933f24e38cd152e626cf9"
       },
       "description": "Runs the TurtleBot3 obstacle-aware drive example in Gazebo.",
       "executable": "turtlebot3_drive",
@@ -14355,7 +15099,26 @@
         "conformanceStatus": "not-assessed"
       },
       "parameters": [],
-      "topics": [],
+      "topics": [
+        {
+          "transport": "ROS 2 topic",
+          "name": "scan",
+          "direction": "input",
+          "dataType": "sensor_msgs/msg/LaserScan"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "odom",
+          "direction": "input",
+          "dataType": "nav_msgs/msg/Odometry"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "cmd_vel",
+          "direction": "output",
+          "dataType": "geometry_msgs/msg/Twist"
+        }
+      ],
       "servicesAndActions": [],
       "launch": {
         "arguments": [
@@ -14391,9 +15154,17 @@
           "path": "/opt/ros/jazzy/lib/turtlebot3_node/turtlebot3_ros",
           "evidence": "installed-executable"
         },
-        "reviewNote": "Requires compatible hardware and model configuration. No fixed interfaces are listed for this entry; inspect the runtime configuration.",
+        "reviewNote": "Requires compatible hardware. cmd_vel uses Twist with the code default and TwistStamped when enable_stamped_cmd_vel is true; the Jazzy bringup YAML enables it.",
+        "additionalImplementationUrls": [
+          "https://github.com/ROBOTIS-GIT/turtlebot3/blob/0c0be84e3f5c3194fb2adea8426a58a96060eab5/turtlebot3_node/src/turtlebot3.cpp",
+          "https://github.com/ROBOTIS-GIT/turtlebot3/blob/0c0be84e3f5c3194fb2adea8426a58a96060eab5/turtlebot3_node/src/odometry.cpp",
+          "https://github.com/ROBOTIS-GIT/turtlebot3/blob/0c0be84e3f5c3194fb2adea8426a58a96060eab5/turtlebot3_node/include/turtlebot3_node/twist_subscriber.hpp",
+          "https://github.com/ROBOTIS-GIT/turtlebot3/blob/0c0be84e3f5c3194fb2adea8426a58a96060eab5/turtlebot3_node/src/devices/motor_power.cpp",
+          "https://github.com/ROBOTIS-GIT/turtlebot3/blob/0c0be84e3f5c3194fb2adea8426a58a96060eab5/turtlebot3_node/src/devices/reset.cpp",
+          "https://github.com/ROBOTIS-GIT/turtlebot3/blob/0c0be84e3f5c3194fb2adea8426a58a96060eab5/turtlebot3_node/src/devices/sound.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/turtlebot3_node__turtlebot3_ros/ISO.xml",
-        "profileSha256": "b69de1dbca89c6c1449588957a69441d40918341fff9b6415926535383d93ab8"
+        "profileSha256": "0ce1797af00303eb0561e1038556e6c6160502bd3b24619f3e6a99acfaa79362"
       },
       "description": "Runs the TurtleBot3 robot base interface.",
       "executable": "turtlebot3_ros",
@@ -14406,8 +15177,66 @@
         "conformanceStatus": "not-assessed"
       },
       "parameters": [],
-      "topics": [],
-      "servicesAndActions": [],
+      "topics": [
+        {
+          "transport": "ROS 2 topic",
+          "name": "battery_state",
+          "direction": "output",
+          "dataType": "sensor_msgs/msg/BatteryState"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "imu",
+          "direction": "output",
+          "dataType": "sensor_msgs/msg/Imu"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "magnetic_field",
+          "direction": "output",
+          "dataType": "sensor_msgs/msg/MagneticField"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "joint_states",
+          "direction": "output",
+          "dataType": "sensor_msgs/msg/JointState"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "sensor_state",
+          "direction": "output",
+          "dataType": "turtlebot3_msgs/msg/SensorState"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "odom",
+          "direction": "output",
+          "dataType": "nav_msgs/msg/Odometry"
+        }
+      ],
+      "servicesAndActions": [
+        {
+          "kind": "service",
+          "name": "motor_power",
+          "dataType": "std_srvs/srv/SetBool"
+        },
+        {
+          "kind": "service",
+          "name": "reset",
+          "dataType": "std_srvs/srv/Trigger"
+        },
+        {
+          "kind": "service",
+          "name": "sound",
+          "dataType": "turtlebot3_msgs/srv/Sound"
+        },
+        {
+          "kind": "service",
+          "name": "reset_odometry",
+          "dataType": "std_srvs/srv/Trigger"
+        }
+      ],
       "launch": {
         "arguments": [
           "run",
@@ -14442,9 +15271,12 @@
           "path": "/opt/ros/jazzy/lib/turtlebot3_teleop/teleop_keyboard",
           "evidence": "installed-executable"
         },
-        "reviewNote": "Requires an interactive terminal. No fixed interfaces are listed for this entry; inspect the runtime configuration.",
+        "reviewNote": "Requires a terminal. Jazzy publishes TwistStamped on cmd_vel; the Humble branch of the same script publishes Twist.",
+        "additionalImplementationUrls": [
+          "https://github.com/ROBOTIS-GIT/turtlebot3/blob/0c0be84e3f5c3194fb2adea8426a58a96060eab5/turtlebot3_teleop/turtlebot3_teleop/script/teleop_keyboard.py"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/turtlebot3_teleop__teleop_keyboard/ISO.xml",
-        "profileSha256": "e32ad8adb8ffa1e1b5c07343c0ff00edd1ae9405bcae5478898f7c225a562f36"
+        "profileSha256": "889dc8254b88bccb14d6464de5a5d7887f32764f83ee9da94407145fab2078e7"
       },
       "description": "Reads keyboard input for TurtleBot3 velocity control.",
       "executable": "teleop_keyboard",
@@ -14457,7 +15289,14 @@
         "conformanceStatus": "not-assessed"
       },
       "parameters": [],
-      "topics": [],
+      "topics": [
+        {
+          "transport": "ROS 2 topic",
+          "name": "cmd_vel",
+          "direction": "output",
+          "dataType": "geometry_msgs/msg/TwistStamped"
+        }
+      ],
       "servicesAndActions": [],
       "launch": {
         "arguments": [
@@ -14989,9 +15828,12 @@
           "path": "/opt/ros/jazzy/lib/v4l2_camera/v4l2_camera_node",
           "evidence": "deb-archive"
         },
-        "reviewNote": "Requires a V4L2 device. Consult the package configuration for transport and camera settings. No fixed interfaces are listed for this entry; inspect the runtime configuration.",
+        "reviewNote": "Requires a V4L2 device. Additional encoded image topics depend on installed image_transport plugins.",
+        "additionalImplementationUrls": [
+          "https://gitlab.com/boldhearts/ros2_v4l2_camera/-/blob/844bb907f43557826be5e9c4afb94cb8ab751c92/src/v4l2_camera.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/v4l2_camera__v4l2_camera_node/ISO.xml",
-        "profileSha256": "827568bc120bff3ec13dcb97ae0e73c6a754cf750bc104658e41136d6d6e2449"
+        "profileSha256": "f1a7cce53356e5644cad10442222fdba4d86f58ad10ff5c06778e766267315b3"
       },
       "description": "Captures images using Video4Linux2.",
       "executable": "v4l2_camera_node",
@@ -15004,7 +15846,20 @@
         "conformanceStatus": "not-assessed"
       },
       "parameters": [],
-      "topics": [],
+      "topics": [
+        {
+          "transport": "ROS 2 topic",
+          "name": "image_raw",
+          "direction": "output",
+          "dataType": "sensor_msgs/msg/Image"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "camera_info",
+          "direction": "output",
+          "dataType": "sensor_msgs/msg/CameraInfo"
+        }
+      ],
       "servicesAndActions": [],
       "launch": {
         "arguments": [
@@ -15040,9 +15895,12 @@
           "path": "/opt/ros/jazzy/lib/velodyne_driver/velodyne_driver_node",
           "evidence": "installed-executable"
         },
-        "reviewNote": "Configure the sensor model and input source. No fixed interfaces are listed for this entry; inspect the runtime configuration.",
+        "reviewNote": "Receives packets from live hardware or a configured PCAP file.",
+        "additionalImplementationUrls": [
+          "https://github.com/ros-drivers/velodyne/blob/8cdc0f37c8d6df1614bdbc424dd09f40a3c29251/velodyne_driver/src/driver/driver.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/velodyne_driver__velodyne_driver_node/ISO.xml",
-        "profileSha256": "425451d172e34f5148624adc0a1d8b774473ed268242e2cd7c95fe70fb7abfa1"
+        "profileSha256": "01677bad8b19889075efb818ebf150433905aefb9bdc1d2b3af30267f57f606e"
       },
       "description": "Receives Velodyne packets from a sensor or capture file.",
       "executable": "velodyne_driver_node",
@@ -15055,7 +15913,14 @@
         "conformanceStatus": "not-assessed"
       },
       "parameters": [],
-      "topics": [],
+      "topics": [
+        {
+          "transport": "ROS 2 topic",
+          "name": "velodyne_packets",
+          "direction": "output",
+          "dataType": "velodyne_msgs/msg/VelodyneScan"
+        }
+      ],
       "servicesAndActions": [],
       "launch": {
         "arguments": [
@@ -15091,9 +15956,12 @@
           "path": "/opt/ros/jazzy/lib/velodyne_laserscan/velodyne_laserscan_node",
           "evidence": "installed-executable"
         },
-        "reviewNote": "No fixed interfaces are listed for this entry; inspect the runtime configuration.",
+        "reviewNote": "Laser ring and output resolution are configurable.",
+        "additionalImplementationUrls": [
+          "https://github.com/ros-drivers/velodyne/blob/8cdc0f37c8d6df1614bdbc424dd09f40a3c29251/velodyne_laserscan/src/velodyne_laserscan.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/velodyne_laserscan__velodyne_laserscan_node/ISO.xml",
-        "profileSha256": "98a1b2d4e27b5192a7feec9b93b94c37a8b8333785a29be069a62cd63195d9ec"
+        "profileSha256": "fd4ec65b6d92b3ab075fb8d2a8ead31a09f6006d1ce5d3d2c878cc7473cd94d1"
       },
       "description": "Extracts a planar laser scan from a Velodyne point cloud.",
       "executable": "velodyne_laserscan_node",
@@ -15106,7 +15974,20 @@
         "conformanceStatus": "not-assessed"
       },
       "parameters": [],
-      "topics": [],
+      "topics": [
+        {
+          "transport": "ROS 2 topic",
+          "name": "velodyne_points",
+          "direction": "input",
+          "dataType": "sensor_msgs/msg/PointCloud2"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "scan",
+          "direction": "output",
+          "dataType": "sensor_msgs/msg/LaserScan"
+        }
+      ],
       "servicesAndActions": [],
       "launch": {
         "arguments": [
@@ -15142,9 +16023,12 @@
           "path": "/opt/ros/jazzy/lib/velodyne_pointcloud/velodyne_transform_node",
           "evidence": "installed-executable"
         },
-        "reviewNote": "Configure sensor calibration and frame transforms. No fixed interfaces are listed for this entry; inspect the runtime configuration.",
+        "reviewNote": "Calibration and target/fixed frames are configured at runtime.",
+        "additionalImplementationUrls": [
+          "https://github.com/ros-drivers/velodyne/blob/8cdc0f37c8d6df1614bdbc424dd09f40a3c29251/velodyne_pointcloud/src/conversions/transform.cpp"
+        ],
         "profilePath": "profiles/iso22166-202/ros2/velodyne_pointcloud__velodyne_transform_node/ISO.xml",
-        "profileSha256": "1a170ff78ea7b57bb0bac2f3adadc613b38dc728b540d4fa9f97ed83855eb518"
+        "profileSha256": "02e651a69b9f72213946068a7a28087c320bed8272eab4c4d78f0c5657f557ed"
       },
       "description": "Converts Velodyne packets into transformed point clouds.",
       "executable": "velodyne_transform_node",
@@ -15157,7 +16041,20 @@
         "conformanceStatus": "not-assessed"
       },
       "parameters": [],
-      "topics": [],
+      "topics": [
+        {
+          "transport": "ROS 2 topic",
+          "name": "velodyne_packets",
+          "direction": "input",
+          "dataType": "velodyne_msgs/msg/VelodyneScan"
+        },
+        {
+          "transport": "ROS 2 topic",
+          "name": "velodyne_points",
+          "direction": "output",
+          "dataType": "sensor_msgs/msg/PointCloud2"
+        }
+      ],
       "servicesAndActions": [],
       "launch": {
         "arguments": [
