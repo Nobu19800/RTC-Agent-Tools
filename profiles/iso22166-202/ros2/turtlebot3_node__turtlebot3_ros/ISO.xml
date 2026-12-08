@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>turtlebot3_ros</moduleName>
+  <description>Runs the TurtleBot3 robot base interface.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>28</mID>
+      <mID>C1</mID>
+      <mID>F5</mID>
+      <mID>1C</mID>
+      <mID>39</mID>
+      <mID>1F</mID>
+      <mID>55</mID>
+      <mID>04</mID>
+      <mID>9C</mID>
+      <mID>3A</mID>
+      <mID>F5</mID>
+      <mID>63</mID>
+      <mID>F4</mID>
+      <mID>20</mID>
+      <mID>B9</mID>
+      <mID>9C</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run turtlebot3_node turtlebot3_ros</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","turtlebot3_node","turtlebot3_ros"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:turtlebot3_node/turtlebot3_ros","moduleKind":"ros2","package":"turtlebot3_node","category":"Mobile robot drivers","interfaceSummary":"Runs the TurtleBot3 robot base interface.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-turtlebot3-node (2.3.6-1noble.20260903.022248).","source":{"urls":["https://github.com/ROBOTIS-GIT/turtlebot3","https://github.com/ros2-gbp/turtlebot3-release/tree/release/jazzy/turtlebot3_node/2.3.6-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/turtlebot3-release/tree/release/jazzy/turtlebot3_node/2.3.6-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ROBOTIS-GIT/turtlebot3","binaryPackage":{"name":"ros-jazzy-turtlebot3-node","version":"2.3.6-1noble.20260903.022248","architecture":"amd64","path":"/opt/ros/jazzy/lib/turtlebot3_node/turtlebot3_ros","evidence":"installed-executable"},"reviewNote":"Requires compatible hardware and model configuration. No fixed interfaces are listed for this entry; inspect the runtime configuration."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

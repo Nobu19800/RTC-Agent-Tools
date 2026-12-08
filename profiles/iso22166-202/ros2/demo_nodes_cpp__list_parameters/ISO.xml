@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>list_parameters</moduleName>
+  <description>Demonstrates listing ROS parameters.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>3B</mID>
+      <mID>A4</mID>
+      <mID>B5</mID>
+      <mID>84</mID>
+      <mID>2B</mID>
+      <mID>59</mID>
+      <mID>52</mID>
+      <mID>5A</mID>
+      <mID>B5</mID>
+      <mID>CB</mID>
+      <mID>48</mID>
+      <mID>18</mID>
+      <mID>59</mID>
+      <mID>BB</mID>
+      <mID>78</mID>
+      <mID>1F</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>foo</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+      <value>0</value>
+    </property>
+    <property>
+      <name>bar</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>""</value>
+    </property>
+    <property>
+      <name>baz</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>0.0</value>
+    </property>
+    <property>
+      <name>foo.first</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+      <value>0</value>
+    </property>
+    <property>
+      <name>foo.second</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+      <value>0</value>
+    </property>
+    <property>
+      <name>foobar</name>
+      <type>boolean</type>
+      <immutable>false</immutable>
+      <value>false</value>
+    </property>
+  </properties>
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run demo_nodes_cpp list_parameters</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","demo_nodes_cpp","list_parameters"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:demo_nodes_cpp/list_parameters","moduleKind":"ros2","package":"demo_nodes_cpp","category":"ROS 2 examples","interfaceSummary":"Demonstrates listing ROS parameters.","distributionNote":"The executable is installed in the ROS 2 Jazzy reference environment.","source":{"urls":["https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/CMakeLists.txt","https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/parameters/list_parameters.cpp"],"upstreamSource":{"url":"https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/CMakeLists.txt","status":"verified-jazzy"},"implementationUrl":"https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/parameters/list_parameters.cpp"}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

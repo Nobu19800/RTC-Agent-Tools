@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>robot_localization_listener_node</moduleName>
+  <description>Provides a time-indexed view of robot_localization filter state.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>6E</mID>
+      <mID>74</mID>
+      <mID>36</mID>
+      <mID>4A</mID>
+      <mID>7E</mID>
+      <mID>96</mID>
+      <mID>52</mID>
+      <mID>AB</mID>
+      <mID>95</mID>
+      <mID>43</mID>
+      <mID>CB</mID>
+      <mID>AE</mID>
+      <mID>A0</mID>
+      <mID>83</mID>
+      <mID>79</mID>
+      <mID>4C</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>1</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+    <serviceProfile>
+      <id>get_state</id>
+      <methodList>
+        <methodName>get_state</methodName>
+        <retType>robot_localization/srv/GetState</retType>
+        <reqProvType>PROVIDED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run robot_localization robot_localization_listener_node</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","robot_localization","robot_localization_listener_node"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:robot_localization/robot_localization_listener_node","moduleKind":"ros2","package":"robot_localization","category":"State estimation","interfaceSummary":"Uses the robot_localization listener and TF. Consult the selected source version for exposed interfaces.","distributionNote":"The report lists Jazzy support. Check the API in the installed version.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":9,"urls":["https://github.com/cra-ros-pkg/robot_localization/blob/rolling-devel/CMakeLists.txt"],"upstreamSource":{"url":"https://github.com/cra-ros-pkg/robot_localization/blob/fea7fc3dcad81c533121e4aa2fb1087a0565d8cc/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/cra-ros-pkg/robot_localization/blob/fea7fc3dcad81c533121e4aa2fb1087a0565d8cc/src/robot_localization_listener_node.cpp","reviewNote":"The get_state service is available from the listener implementation. Configured sensor frame names are not ROS topic names. No static parameter declaration with a confirmed type or literal default was captured by this review."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

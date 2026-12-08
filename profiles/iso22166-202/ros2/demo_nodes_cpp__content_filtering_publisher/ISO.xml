@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>content_filtering_publisher</moduleName>
+  <description>Publishes temperatures for DDS content filtering.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>97</mID>
+      <mID>4D</mID>
+      <mID>91</mID>
+      <mID>5C</mID>
+      <mID>25</mID>
+      <mID>A5</mID>
+      <mID>5E</mID>
+      <mID>A9</mID>
+      <mID>92</mID>
+      <mID>C2</mID>
+      <mID>68</mID>
+      <mID>4C</mID>
+      <mID>71</mID>
+      <mID>35</mID>
+      <mID>54</mID>
+      <mID>FD</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>publish_ms</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+      <value>1000</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>temperature</name>
+      <type>std_msgs/msg/Float32</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run demo_nodes_cpp content_filtering_publisher</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","demo_nodes_cpp","content_filtering_publisher"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:demo_nodes_cpp/content_filtering_publisher","moduleKind":"ros2","package":"demo_nodes_cpp","category":"ROS 2 examples","interfaceSummary":"Publishes temperatures for DDS content filtering.","distributionNote":"The executable is installed in the ROS 2 Jazzy reference environment.","source":{"urls":["https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/CMakeLists.txt","https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/topics/content_filtering_publisher.cpp"],"upstreamSource":{"url":"https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/CMakeLists.txt","status":"verified-jazzy"},"implementationUrl":"https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/topics/content_filtering_publisher.cpp"}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>drop</moduleName>
+  <description>Drops messages according to a configurable pattern.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>1F</mID>
+      <mID>EE</mID>
+      <mID>4A</mID>
+      <mID>0E</mID>
+      <mID>80</mID>
+      <mID>45</mID>
+      <mID>59</mID>
+      <mID>F6</mID>
+      <mID>8F</mID>
+      <mID>DC</mID>
+      <mID>44</mID>
+      <mID>04</mID>
+      <mID>FD</mID>
+      <mID>98</mID>
+      <mID>FF</mID>
+      <mID>93</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>input_topic</name>
+      <type>string</type>
+      <immutable>false</immutable>
+    </property>
+    <property>
+      <name>output_topic</name>
+      <type>string</type>
+      <immutable>false</immutable>
+    </property>
+    <property>
+      <name>lazy</name>
+      <type>bool</type>
+      <immutable>false</immutable>
+      <value>false</value>
+    </property>
+    <property>
+      <name>X</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+    </property>
+    <property>
+      <name>Y</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+    </property>
+  </properties>
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run topic_tools drop</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","topic_tools","drop"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:topic_tools/drop","moduleKind":"ros2","package":"topic_tools","category":"Topic utility","interfaceSummary":"Reads a configured topic and publishes a reduced stream.","distributionNote":"The report lists this entry for ROS 2 Jazzy.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":77,"urls":["https://github.com/ros-tooling/topic_tools"],"upstreamSource":{"url":"https://github.com/ros-tooling/topic_tools/blob/jazzy/topic_tools/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/drop.cpp","additionalImplementationUrls":["https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/tool_base_node.cpp","https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/drop_node.cpp"],"reviewNote":"Input/output topic names and message types are derived from arguments and discovery."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

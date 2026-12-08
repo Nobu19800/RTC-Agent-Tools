@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>introspection</moduleName>
+  <description>Runs a Python AddTwoInts service and client with configurable introspection.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>B7</mID>
+      <mID>27</mID>
+      <mID>50</mID>
+      <mID>36</mID>
+      <mID>EF</mID>
+      <mID>9D</mID>
+      <mID>5E</mID>
+      <mID>FF</mID>
+      <mID>BB</mID>
+      <mID>86</mID>
+      <mID>76</mID>
+      <mID>2B</mID>
+      <mID>3F</mID>
+      <mID>0E</mID>
+      <mID>DD</mID>
+      <mID>93</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>client_configure_introspection</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"disabled"</value>
+    </property>
+    <property>
+      <name>service_configure_introspection</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"disabled"</value>
+    </property>
+  </properties>
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>2</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+    <serviceProfile>
+      <id>add_two_ints</id>
+      <methodList>
+        <methodName>add_two_ints</methodName>
+        <retType>example_interfaces/srv/AddTwoInts</retType>
+        <reqProvType>PROVIDED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+    <serviceProfile>
+      <id>add_two_ints</id>
+      <methodList>
+        <methodName>add_two_ints</methodName>
+        <retType>example_interfaces/srv/AddTwoInts</retType>
+        <reqProvType>REQUIRED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service","role":"client"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run demo_nodes_py introspection</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","demo_nodes_py","introspection"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:demo_nodes_py/introspection","moduleKind":"ros2","package":"demo_nodes_py","category":"ROS 2 examples","interfaceSummary":"Runs a Python AddTwoInts service and client with configurable introspection.","distributionNote":"The executable is installed in the ROS 2 Jazzy reference environment.","source":{"urls":["https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_py/setup.py","https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_py/demo_nodes_py/services/introspection.py"],"upstreamSource":{"url":"https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_py/setup.py","status":"verified-jazzy"},"implementationUrl":"https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_py/demo_nodes_py/services/introspection.py","reviewNote":"Service-event publication depends on the introspection settings."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

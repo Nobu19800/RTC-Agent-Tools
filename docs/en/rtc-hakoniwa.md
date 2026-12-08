@@ -33,7 +33,7 @@ Configure the adapter's input scaling, axis directions, dead zone, and movement 
 | `drone_cmd_move` | 7 | 104 B | Absolute position request and response |
 | `drone_cmd_land` | 8 | 88 B | Landing request and response |
 
-These values apply to the catalog's legacy API profile. Compare them with the selected Recipe's PDU definitions before running. The `pos` PDU uses the `geometry_msgs/Twist` type to carry position and attitude. Movement requests use `hako_msgs/HakoDroneCmdMove`. [PDU profile](../../profiles/iso22166-202/drone-three-point/drone-service.xml)
+These values apply to the catalog's legacy API profile. Compare them with the selected Recipe's PDU definitions before running. The `pos` PDU uses the `geometry_msgs/Twist` type to carry position and attitude. Movement requests use `hako_msgs/HakoDroneCmdMove`. [PDU profile](../../profiles/iso22166-202/drone-three-point/drone-service/ISO.xml)
 
 ## 2. Build and start the system
 

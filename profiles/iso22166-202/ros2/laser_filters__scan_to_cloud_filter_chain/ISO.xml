@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>scan_to_cloud_filter_chain</moduleName>
+  <description>Projects and filters laser scans into point clouds.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>48</mID>
+      <mID>53</mID>
+      <mID>3D</mID>
+      <mID>EE</mID>
+      <mID>11</mID>
+      <mID>81</mID>
+      <mID>53</mID>
+      <mID>07</mID>
+      <mID>98</mID>
+      <mID>9C</mID>
+      <mID>82</mID>
+      <mID>F4</mID>
+      <mID>C9</mID>
+      <mID>07</mID>
+      <mID>E1</mID>
+      <mID>61</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables>
+    <variable>
+      <name>scan</name>
+      <type>sensor_msgs/msg/LaserScan</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>cloud_filtered</name>
+      <type>sensor_msgs/msg/PointCloud2</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run laser_filters scan_to_cloud_filter_chain</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","laser_filters","scan_to_cloud_filter_chain"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:laser_filters/scan_to_cloud_filter_chain","moduleKind":"ros2","package":"laser_filters","category":"Laser processing","interfaceSummary":"Projects and filters laser scans into point clouds.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-laser-filters (2.0.10-5noble.20261105.111804).","source":{"urls":["https://github.com/ros-perception/laser_filters/blob/959c848b34af41aef87595ec0d84631aa85f3842/src/scan_to_cloud_filter_chain.cpp","https://github.com/ros2-gbp/laser_filters-release/tree/release/jazzy/laser_filters/2.0.10-5","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/laser_filters-release/tree/release/jazzy/laser_filters/2.0.10-5","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ros-perception/laser_filters/blob/959c848b34af41aef87595ec0d84631aa85f3842/src/scan_to_cloud_filter_chain.cpp","binaryPackage":{"name":"ros-jazzy-laser-filters","version":"2.0.10-5noble.20261105.111804","architecture":"amd64","path":"/opt/ros/jazzy/lib/laser_filters/scan_to_cloud_filter_chain","evidence":"deb-archive"},"reviewNote":"A filter-chain configuration can be supplied at startup."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

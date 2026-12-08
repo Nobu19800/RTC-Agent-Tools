@@ -28,14 +28,9 @@ The general RTC catalog distinguishes candidates by component name and implement
 
 ## XML mapped to ISO 22166-202
 
-The XML under `profiles/iso22166-202/` maps Hakoniwa asset and ROS 2 node information to the public ISO 22166-202 information model. The repository defines the namespaces and identifiers. Conformance to the official Annex B XSD has not been verified, and the conformance status is `not-assessed`. [ROS 2 profile provenance and scope](../../profiles/iso22166-202/ros2/README.md)
+Each module has its own `ISO.xml`. These files use the unnamespaced `SIM` format of the OpenRTP-aist RTC Builder, with module information, identifiers, properties, variables, services, and launch details.
 
-| XML element | What it describes |
-| --- | --- |
-| `GenInfo`, `IDnType`, `ModuleProp` | Overview, module identity and kind, and module properties |
-| `IOVariables`, `Services` | Interfaces and operations, such as Hakoniwa PDU types, directions, and channels or ROS 2 topics, services, and actions |
-| `Infra`, `ExecutableForm` | Environment and launch form. The ROS 2 catalog stores `launch: null` when executable registration could not be confirmed |
-| `Evidence` | Source material and upstream references that support the profile |
+The catalog builders read supplementary data from `additionalInfo/nv`, including PDU channels and capacities, ROS 2 interface kinds, and provenance. Module identifiers use local UUIDs. Official Annex B conformance remains `not-assessed`. [ROS 2 profile provenance and scope](../../profiles/iso22166-202/ros2/README.md)
 
 For each Hakoniwa connection, verify the robot name, channel, binary layout, and field semantics. A shared message type name alone is insufficient to establish compatibility. [Serialization and transport plugins](rtc-transport-plugins.md)
 

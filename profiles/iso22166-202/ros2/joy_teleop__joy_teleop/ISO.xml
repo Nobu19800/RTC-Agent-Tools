@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>joy_teleop</moduleName>
+  <description>Routes joystick controls to configured ROS interfaces.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>E6</mID>
+      <mID>B0</mID>
+      <mID>AC</mID>
+      <mID>98</mID>
+      <mID>94</mID>
+      <mID>70</mID>
+      <mID>5E</mID>
+      <mID>D6</mID>
+      <mID>BF</mID>
+      <mID>71</mID>
+      <mID>47</mID>
+      <mID>0B</mID>
+      <mID>A7</mID>
+      <mID>C0</mID>
+      <mID>A9</mID>
+      <mID>CC</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables>
+    <variable>
+      <name>joy</name>
+      <type>sensor_msgs/msg/Joy</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run joy_teleop joy_teleop</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","joy_teleop","joy_teleop"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:joy_teleop/joy_teleop","moduleKind":"ros2","package":"joy_teleop","category":"Teleoperation","interfaceSummary":"Routes joystick controls to configured ROS interfaces.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-joy-teleop (2.1.0-1noble.20261105.085605).","source":{"urls":["https://github.com/ros-teleop/teleop_tools","https://github.com/ros2-gbp/teleop_tools-release/tree/release/jazzy/joy_teleop/2.1.0-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/teleop_tools-release/tree/release/jazzy/joy_teleop/2.1.0-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ros-teleop/teleop_tools","binaryPackage":{"name":"ros-jazzy-joy-teleop","version":"2.1.0-1noble.20261105.085605","architecture":"amd64","path":"/opt/ros/jazzy/lib/joy_teleop/joy_teleop","evidence":"deb-archive"},"reviewNote":"The deployment YAML defines the topics, services, and actions invoked by joystick input."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

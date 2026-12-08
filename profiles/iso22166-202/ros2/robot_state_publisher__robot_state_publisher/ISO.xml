@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>robot_state_publisher</moduleName>
+  <description>Publishes the robot's link transforms from its URDF and joint states.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>60</mID>
+      <mID>16</mID>
+      <mID>57</mID>
+      <mID>DB</mID>
+      <mID>FA</mID>
+      <mID>FD</mID>
+      <mID>51</mID>
+      <mID>5F</mID>
+      <mID>91</mID>
+      <mID>0F</mID>
+      <mID>4F</mID>
+      <mID>08</mID>
+      <mID>C1</mID>
+      <mID>8E</mID>
+      <mID>AC</mID>
+      <mID>AC</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>robot_description</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>""</value>
+    </property>
+    <property>
+      <name>publish_frequency</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>20.0</value>
+    </property>
+    <property>
+      <name>frame_prefix</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>""</value>
+    </property>
+    <property>
+      <name>ignore_timestamp</name>
+      <type>bool</type>
+      <immutable>false</immutable>
+      <value>false</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>joint_states</name>
+      <type>sensor_msgs/msg/JointState</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>robot_description</name>
+      <type>std_msgs/msg/String</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>/tf</name>
+      <type>tf2_msgs/msg/TFMessage</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>/tf_static</name>
+      <type>tf2_msgs/msg/TFMessage</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run robot_state_publisher robot_state_publisher</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","robot_state_publisher","robot_state_publisher"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:robot_state_publisher/robot_state_publisher","moduleKind":"ros2","package":"robot_state_publisher","category":"Coordinate transforms","interfaceSummary":"Subscribes to joint_states and publishes dynamic and static TF. The robot_description parameter supplies the URDF, which is also published on robot_description.","distributionNote":"The report lists Jazzy support. Check URDF and timestamp handling for the selected configuration.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":1,"urls":["https://github.com/ros/robot_state_publisher"],"upstreamSource":{"url":"https://github.com/ros/robot_state_publisher/blob/jazzy/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/ros/robot_state_publisher/blob/d1b994d2d2eb19e4d2886be57211114134f25b50/src/robot_state_publisher.cpp"}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

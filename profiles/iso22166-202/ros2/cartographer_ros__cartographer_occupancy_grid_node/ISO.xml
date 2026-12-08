@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>cartographer_occupancy_grid_node</moduleName>
+  <description>Rasterizes Cartographer submaps into an occupancy grid.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>76</mID>
+      <mID>7E</mID>
+      <mID>09</mID>
+      <mID>C6</mID>
+      <mID>69</mID>
+      <mID>F3</mID>
+      <mID>51</mID>
+      <mID>EC</mID>
+      <mID>A6</mID>
+      <mID>A4</mID>
+      <mID>5C</mID>
+      <mID>D8</mID>
+      <mID>A6</mID>
+      <mID>47</mID>
+      <mID>17</mID>
+      <mID>5D</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables>
+    <variable>
+      <name>submap_list</name>
+      <type>cartographer_ros_msgs/msg/SubmapList</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>map</name>
+      <type>nav_msgs/msg/OccupancyGrid</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run cartographer_ros cartographer_occupancy_grid_node</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","cartographer_ros","cartographer_occupancy_grid_node"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:cartographer_ros/cartographer_occupancy_grid_node","moduleKind":"ros2","package":"cartographer_ros","category":"SLAM","interfaceSummary":"Rasterizes Cartographer submaps into an occupancy grid.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-cartographer-ros (2.0.9003-2noble.20260903.085256).","source":{"urls":["https://github.com/ros2/cartographer_ros/blob/743345256b43a7fd95765d40c7332b6f31ab66bb/cartographer_ros/src/occupancy_grid_node_main.cpp","https://github.com/ros2/cartographer_ros/blob/743345256b43a7fd95765d40c7332b6f31ab66bb/cartographer_ros/src/node.cpp","https://github.com/ros2-gbp/cartographer_ros-release/tree/release/jazzy/cartographer_ros/2.0.9003-2","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/cartographer_ros-release/tree/release/jazzy/cartographer_ros/2.0.9003-2","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ros2/cartographer_ros/blob/743345256b43a7fd95765d40c7332b6f31ab66bb/cartographer_ros/src/occupancy_grid_node_main.cpp","binaryPackage":{"name":"ros-jazzy-cartographer-ros","version":"2.0.9003-2noble.20260903.085256","architecture":"amd64","path":"/opt/ros/jazzy/lib/cartographer_ros/cartographer_occupancy_grid_node","evidence":"installed-executable"}}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

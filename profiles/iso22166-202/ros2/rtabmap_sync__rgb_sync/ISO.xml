@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>rgb_sync</moduleName>
+  <description>Synchronizes RGB images with camera calibration.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>7D</mID>
+      <mID>EB</mID>
+      <mID>39</mID>
+      <mID>53</mID>
+      <mID>40</mID>
+      <mID>DA</mID>
+      <mID>52</mID>
+      <mID>D5</mID>
+      <mID>BC</mID>
+      <mID>17</mID>
+      <mID>73</mID>
+      <mID>F9</mID>
+      <mID>76</mID>
+      <mID>97</mID>
+      <mID>EA</mID>
+      <mID>BD</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run rtabmap_sync rgb_sync</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","rtabmap_sync","rgb_sync"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:rtabmap_sync/rgb_sync","moduleKind":"ros2","package":"rtabmap_sync","category":"SLAM","interfaceSummary":"Synchronizes RGB images with camera calibration.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-rtabmap-sync (0.23.7-1noble.20260903.084451).","source":{"urls":["https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_sync/src/RGBSyncNode.cpp","https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_sync/0.23.7-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_sync/0.23.7-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_sync/src/RGBSyncNode.cpp","binaryPackage":{"name":"ros-jazzy-rtabmap-sync","version":"0.23.7-1noble.20260903.084451","architecture":"amd64","path":"/opt/ros/jazzy/lib/rtabmap_sync/rgb_sync","evidence":"installed-executable"},"reviewNote":"Input topics may be remapped. No fixed interfaces are listed for this entry; inspect the runtime configuration."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

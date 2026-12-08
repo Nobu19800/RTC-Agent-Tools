@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>listener_serialized</moduleName>
+  <description>Receives raw serialized string messages.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>B8</mID>
+      <mID>AA</mID>
+      <mID>5A</mID>
+      <mID>09</mID>
+      <mID>D7</mID>
+      <mID>E8</mID>
+      <mID>54</mID>
+      <mID>65</mID>
+      <mID>87</mID>
+      <mID>88</mID>
+      <mID>4E</mID>
+      <mID>27</mID>
+      <mID>A2</mID>
+      <mID>6E</mID>
+      <mID>AD</mID>
+      <mID>6D</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables>
+    <variable>
+      <name>chatter</name>
+      <type>std_msgs/msg/String</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run demo_nodes_py listener_serialized</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","demo_nodes_py","listener_serialized"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:demo_nodes_py/listener_serialized","moduleKind":"ros2","package":"demo_nodes_py","category":"ROS 2 examples","interfaceSummary":"Receives raw serialized string messages.","distributionNote":"The executable is installed in the ROS 2 Jazzy reference environment.","source":{"urls":["https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_py/setup.py","https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_py/demo_nodes_py/topics/listener_serialized.py"],"upstreamSource":{"url":"https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_py/setup.py","status":"verified-jazzy"},"implementationUrl":"https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_py/demo_nodes_py/topics/listener_serialized.py"}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

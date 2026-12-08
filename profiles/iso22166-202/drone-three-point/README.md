@@ -1,21 +1,15 @@
-# ISO 22166-202情報モデルへの対応づけXML（4アセット）
+# 箱庭の ISO 22166-202 プロファイル（4アセット）
 
-**これはISO 22166-202:2025の情報モデル項目に対応づけたローカルXMLドラフトです。
-ISO Annex B形式への正式適合を確認したファイルではありません。**
-
-ISO公式公開ページで項目とAnnex Bの存在を確認しましたが、完全なAnnex B XMLスキーマは
-公開閲覧範囲に含まれず、リポジトリにも公式XSDはありませんでした。
-したがって公式XMLの要素名・型・多重度・Module ID割当規則への適合を保証できません。
-正式準拠版を作るには、適法に利用できるAnnex BのXSDまたは指定された公式テンプレートとの照合が必要です。
+OpenRTP-aist の RTC Builder が使う、名前空間なしの `SIM` 形式です。公式 Annex B への適合性は `not-assessed` とします。
 
 ## ファイル
 
 | XML | 対象 |
 | --- | --- |
-| drone-service.xml | legacy PDU APIのDroneシミュレータ |
-| position-command.xml | 3点巡回の登録型Pythonコントローラ |
-| visual-state-publisher.xml | 実際に使用したPython姿勢→可視化PDUアダプタ |
-| web-bridge.xml | Core連携WebSocket bridge |
+| drone-service/ISO.xml | legacy PDU APIのDroneシミュレータ |
+| position-command/ISO.xml | 3点巡回の登録型Pythonコントローラ |
+| visual-state-publisher/ISO.xml | 実際に使用したPython姿勢→可視化PDUアダプタ |
+| web-bridge/ISO.xml | Core連携WebSocket bridge |
 
 Launcher、HTTPサーバー、離陸準備用external client、Three.jsブラウザは対象に含めていません。
 `composition.json`はアセット間の接続をまとめた補助ファイルです。
@@ -32,21 +26,11 @@ Python/WSL2条件、Conductor所有者、制約、根拠ファイルのSHA-256�
 `Service`は能力やライフサイクルの説明であり、新たにRPCメソッドを実装したという意味ではありません。
 メーカーの正式な法人名や認証が不明な箇所は、その旨を記載しています。
 
-- 名前空間：`urn:hakoniwa:iso22166-202:mapping:0.1`（プロジェクト独自）
-- Module ID：ローカル生成UUID URN。ISOによる割当済みIDとは扱わない。
-- `hakoniwa-mapping.xsd`：ローカル構造検証用。ISO公式XSDではない。
-- `Evidence`および一部の要素・属性：プロジェクト独自の記述。
+モジュール識別子はローカル UUID から生成します。PDU のチャンネル、容量、レイアウトや実行条件と出典は `additionalInfo/nv` に保存します。
 
-## 検証
+## カタログ更新
 
-XML構文、必須グループ、4件のローカルIDの一意性、接続manifest、
-ローカルXSDによる構造・入出力方向・channel/容量の型を確認。
-ISO公式XSD適合、標準の全要求への適合、外部SIMツールへのインポートは未検証です。
-XSDの一部の補助セクションは拡張を許す構造になっており、意味的な完全性までは保証しません。
-
-XMLはRTC-Agent-Toolsが保持します。再生成：隣接するBusiness Packルートで`python tools/iso22166/generate_drone_profiles.py`（出力先はこのフォルダ）。根拠資料とXML内のCatalog参照パスはBusiness Packルート相対です。カタログはRTC-Agent-Toolsルートで `python scripts/build_hakoniwa_catalog.py` により更新します。
-XMLは同じ識別子で再生成されます。生成元は検証時のLauncher snapshotと現在のローカル実装です。
-生成はシミュレータを起動せず、XMLを読んでもプロセスは起動しません。
+各アセットの `ISO.xml` を編集し、RTC-Agent-Tools のルートで `python scripts/build_hakoniwa_catalog.py` を実行します。`--check` を付けると XML とカタログの一致を確認できます。出典のファイルパスは Business Pack ルート相対です。
 
 ## 出典
 
@@ -83,10 +67,10 @@ Catalog側にはXMLへの参照を追加しません。関連付けはXMLからC
 
 | XML | Catalog component ID | 関連種別 |
 | --- | --- | --- |
-| [drone-service.xml](drone-service.xml) | [hakoniwa-drone-core](https://github.com/hakoniwalab/hakoniwa-business-pack/blob/main/catalog/components/hakoniwa-drone-core.yaml) | `implementation-profile`：実行構成のプロファイル |
-| [position-command.xml](position-command.xml) | hakoniwa-drone-core | `controls`：当該シミュレータを制御する別実装 |
-| [visual-state-publisher.xml](visual-state-publisher.xml) | hakoniwa-drone-core | `recipe-local-adapter-for`：姿勢出力に接続するRecipe内アダプタ |
-| [web-bridge.xml](web-bridge.xml) | [hakoniwa-pdu-bridge-core](https://github.com/hakoniwalab/hakoniwa-business-pack/blob/main/catalog/components/hakoniwa-pdu-bridge-core.yaml) | `implementation-profile`：実行構成のプロファイル |
+| [drone-service/ISO.xml](drone-service/ISO.xml) | [hakoniwa-drone-core](https://github.com/hakoniwalab/hakoniwa-business-pack/blob/main/catalog/components/hakoniwa-drone-core.yaml) | `implementation-profile`：実行構成のプロファイル |
+| [position-command/ISO.xml](position-command/ISO.xml) | hakoniwa-drone-core | `controls`：当該シミュレータを制御する別実装 |
+| [visual-state-publisher/ISO.xml](visual-state-publisher/ISO.xml) | hakoniwa-drone-core | `recipe-local-adapter-for`：姿勢出力に接続するRecipe内アダプタ |
+| [web-bridge/ISO.xml](web-bridge/ISO.xml) | [hakoniwa-pdu-bridge-core](https://github.com/hakoniwalab/hakoniwa-business-pack/blob/main/catalog/components/hakoniwa-pdu-bridge-core.yaml) | `implementation-profile`：実行構成のプロファイル |
 
 XMLのModule IDとCatalogのcomponent IDは別の識別子です。
 Catalogは提供元コンポーネント、XMLは今回の構成・実装のプロファイルなので、

@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>extract_images</moduleName>
+  <description>Writes images from a ROS image stream to files.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>2A</mID>
+      <mID>78</mID>
+      <mID>E9</mID>
+      <mID>2E</mID>
+      <mID>92</mID>
+      <mID>50</mID>
+      <mID>5A</mID>
+      <mID>CD</mID>
+      <mID>B8</mID>
+      <mID>D7</mID>
+      <mID>11</mID>
+      <mID>50</mID>
+      <mID>4E</mID>
+      <mID>1A</mID>
+      <mID>29</mID>
+      <mID>1C</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>image_transport</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"raw"</value>
+    </property>
+    <property>
+      <name>filename_format</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"frame%04i.jpg"</value>
+    </property>
+    <property>
+      <name>sec_per_frame</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>0.1</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>image</name>
+      <type>sensor_msgs/msg/Image</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run image_view extract_images</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","image_view","extract_images"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:image_view/extract_images","moduleKind":"ros2","package":"image_view","category":"Image capture","interfaceSummary":"Subscribes to Image and produces image files.","distributionNote":"The report lists this entry for ROS 2 Jazzy.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":56,"urls":["https://github.com/ros-perception/image_pipeline/blob/rolling/image_view/CMakeLists.txt"],"upstreamSource":{"url":"https://github.com/ros-perception/image_pipeline/blob/jazzy/image_view/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/ros-perception/image_pipeline/blob/6c3df3099bc7b1ec92215719215c8eefd0d3aa69/image_view/src/extract_images.cpp","additionalImplementationUrls":["https://github.com/ros-perception/image_pipeline/blob/6c3df3099bc7b1ec92215719215c8eefd0d3aa69/image_view/src/extract_images_node.cpp"]}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>teleop_twist_keyboard</moduleName>
+  <description>Reads the keyboard and publishes velocity commands.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>07</mID>
+      <mID>2E</mID>
+      <mID>D8</mID>
+      <mID>EE</mID>
+      <mID>FA</mID>
+      <mID>89</mID>
+      <mID>57</mID>
+      <mID>F9</mID>
+      <mID>90</mID>
+      <mID>98</mID>
+      <mID>EB</mID>
+      <mID>F1</mID>
+      <mID>7C</mID>
+      <mID>E6</mID>
+      <mID>8A</mID>
+      <mID>62</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>stamped</name>
+      <type>boolean</type>
+      <immutable>false</immutable>
+      <value>false</value>
+    </property>
+    <property>
+      <name>frame_id</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>""</value>
+    </property>
+    <property>
+      <name>speed</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>0.5</value>
+    </property>
+    <property>
+      <name>turn</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>1.0</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>cmd_vel</name>
+      <type>geometry_msgs/msg/Twist</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run teleop_twist_keyboard teleop_twist_keyboard</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","teleop_twist_keyboard","teleop_twist_keyboard"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:teleop_twist_keyboard/teleop_twist_keyboard","moduleKind":"ros2","package":"teleop_twist_keyboard","category":"Teleoperation","interfaceSummary":"Reads the keyboard and publishes velocity commands.","distributionNote":"The executable is installed in the ROS 2 Jazzy reference environment.","source":{"urls":["https://github.com/ros2/teleop_twist_keyboard/blob/ed06da483e4acef8d0ab225557d64e6597c9bdf2/setup.py","https://github.com/ros2/teleop_twist_keyboard/blob/ed06da483e4acef8d0ab225557d64e6597c9bdf2/teleop_twist_keyboard.py"],"upstreamSource":{"url":"https://github.com/ros2/teleop_twist_keyboard/blob/ed06da483e4acef8d0ab225557d64e6597c9bdf2/setup.py","status":"verified-jazzy"},"implementationUrl":"https://github.com/ros2/teleop_twist_keyboard/blob/ed06da483e4acef8d0ab225557d64e6597c9bdf2/teleop_twist_keyboard.py","reviewNote":"Requires an interactive terminal. stamped=true changes cmd_vel to geometry_msgs/msg/TwistStamped; frame_id requires stamped=true."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

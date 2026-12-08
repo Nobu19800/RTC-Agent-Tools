@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>rgbd_odometry</moduleName>
+  <description>Computes odometry from aligned RGB and depth observations.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>C3</mID>
+      <mID>03</mID>
+      <mID>9B</mID>
+      <mID>E3</mID>
+      <mID>A0</mID>
+      <mID>CD</mID>
+      <mID>5E</mID>
+      <mID>44</mID>
+      <mID>B1</mID>
+      <mID>89</mID>
+      <mID>40</mID>
+      <mID>81</mID>
+      <mID>FC</mID>
+      <mID>5D</mID>
+      <mID>1F</mID>
+      <mID>C8</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables>
+    <variable>
+      <name>odom</name>
+      <type>nav_msgs/msg/Odometry</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run rtabmap_odom rgbd_odometry</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","rtabmap_odom","rgbd_odometry"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:rtabmap_odom/rgbd_odometry","moduleKind":"ros2","package":"rtabmap_odom","category":"SLAM","interfaceSummary":"Computes odometry from aligned RGB and depth observations.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-rtabmap-odom (0.23.7-1noble.20260903.102901).","source":{"urls":["https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_odom/src/RGBDOdometryNode.cpp","https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_odom/0.23.7-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_odom/0.23.7-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_odom/src/RGBDOdometryNode.cpp","binaryPackage":{"name":"ros-jazzy-rtabmap-odom","version":"0.23.7-1noble.20260903.102901","architecture":"amd64","path":"/opt/ros/jazzy/lib/rtabmap_odom/rgbd_odometry","evidence":"installed-executable"},"reviewNote":"Camera subscriptions depend on synchronization and RGB-D input settings."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

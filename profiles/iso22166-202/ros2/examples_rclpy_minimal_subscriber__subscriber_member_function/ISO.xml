@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>subscriber_member_function</moduleName>
+  <description>Receives strings on topic.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>C2</mID>
+      <mID>60</mID>
+      <mID>C7</mID>
+      <mID>0A</mID>
+      <mID>6D</mID>
+      <mID>B5</mID>
+      <mID>5A</mID>
+      <mID>B6</mID>
+      <mID>93</mID>
+      <mID>88</mID>
+      <mID>38</mID>
+      <mID>AB</mID>
+      <mID>14</mID>
+      <mID>37</mID>
+      <mID>4C</mID>
+      <mID>16</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables>
+    <variable>
+      <name>topic</name>
+      <type>std_msgs/msg/String</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run examples_rclpy_minimal_subscriber subscriber_member_function</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","examples_rclpy_minimal_subscriber","subscriber_member_function"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:examples_rclpy_minimal_subscriber/subscriber_member_function","moduleKind":"ros2","package":"examples_rclpy_minimal_subscriber","category":"ROS 2 examples","interfaceSummary":"Receives strings on topic.","distributionNote":"The executable is installed in the ROS 2 Jazzy reference environment.","source":{"urls":["https://github.com/ros2/examples/blob/07008852303f2a35a91c65d78046b274a35477ea/rclpy/topics/minimal_subscriber/setup.py","https://github.com/ros2/examples/blob/07008852303f2a35a91c65d78046b274a35477ea/rclpy/topics/minimal_subscriber/examples_rclpy_minimal_subscriber/subscriber_member_function.py"],"upstreamSource":{"url":"https://github.com/ros2/examples/blob/07008852303f2a35a91c65d78046b274a35477ea/rclpy/topics/minimal_subscriber/setup.py","status":"verified-jazzy"},"implementationUrl":"https://github.com/ros2/examples/blob/07008852303f2a35a91c65d78046b274a35477ea/rclpy/topics/minimal_subscriber/examples_rclpy_minimal_subscriber/subscriber_member_function.py"}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

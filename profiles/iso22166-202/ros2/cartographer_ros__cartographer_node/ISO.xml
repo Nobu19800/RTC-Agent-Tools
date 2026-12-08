@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>cartographer_node</moduleName>
+  <description>Runs online Cartographer SLAM.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>FF</mID>
+      <mID>95</mID>
+      <mID>A1</mID>
+      <mID>00</mID>
+      <mID>3A</mID>
+      <mID>E4</mID>
+      <mID>55</mID>
+      <mID>C5</mID>
+      <mID>92</mID>
+      <mID>66</mID>
+      <mID>D3</mID>
+      <mID>EA</mID>
+      <mID>FE</mID>
+      <mID>6D</mID>
+      <mID>E8</mID>
+      <mID>77</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables>
+    <variable>
+      <name>submap_list</name>
+      <type>cartographer_ros_msgs/msg/SubmapList</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run cartographer_ros cartographer_node</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","cartographer_ros","cartographer_node"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:cartographer_ros/cartographer_node","moduleKind":"ros2","package":"cartographer_ros","category":"SLAM","interfaceSummary":"Runs online Cartographer SLAM.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-cartographer-ros (2.0.9003-2noble.20260903.085256).","source":{"urls":["https://github.com/ros2/cartographer_ros/blob/743345256b43a7fd95765d40c7332b6f31ab66bb/cartographer_ros/src/node_main.cpp","https://github.com/ros2/cartographer_ros/blob/743345256b43a7fd95765d40c7332b6f31ab66bb/cartographer_ros/src/node.cpp","https://github.com/ros2-gbp/cartographer_ros-release/tree/release/jazzy/cartographer_ros/2.0.9003-2","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/cartographer_ros-release/tree/release/jazzy/cartographer_ros/2.0.9003-2","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ros2/cartographer_ros/blob/743345256b43a7fd95765d40c7332b6f31ab66bb/cartographer_ros/src/node_main.cpp","binaryPackage":{"name":"ros-jazzy-cartographer-ros","version":"2.0.9003-2noble.20260903.085256","architecture":"amd64","path":"/opt/ros/jazzy/lib/cartographer_ros/cartographer_node","evidence":"installed-executable"},"reviewNote":"Set the Lua configuration directory and basename; sensor inputs depend on the Lua configuration."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

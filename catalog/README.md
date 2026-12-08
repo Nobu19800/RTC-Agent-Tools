@@ -32,7 +32,15 @@ python rtc_search.py catalog/openrtm_samples_catalog.json "ConsoleIn Python" --j
 
 ## ROS 2 ノード
 
-`profiles/iso22166-202/ros2/*.xml` から104件を生成します。各エントリは `moduleKind: ros2` で、`catalogId` は `ros2:<package>/<executable>` です。英語の入出力概要は `interfaceSummary`、構造化できたトピックは `topics`、サービスとアクションは `servicesAndActions` に格納します。`source` には生成元 XML の相対パスと SHA-256、該当する場合はレポートの項目番号、上流の確認先と照合結果を記録します。上流の確認対象に実行ファイルの登録がない項目では `launch` は `null` です。
+### GitHub で見つかった ISO.xml の定期取り込み
+
+RTC カタログと同じ GitHub Actions が毎月 1 日 18:00 UTC に実行されます。手動実行にも対応します。`scripts/collect_iso_profiles.py` は公開リポジトリのファイル名が正確に `ISO.xml` の候補を検索し、Git blob の SHA と、名前空間なしの OpenRTP `SIM` の主要要素・入出力方向を検証します。検索結果は GitHub Code Search の索引と返却上限に従います。
+
+SIM の `additionalInfo/nv` で `moduleKind=ros2` と `rosPackage` が宣言されたもの、または `exeForm` にモジュール名と一致する `ros2 run <package> <executable>` があるものは ROS 2 に分類します。`moduleKind=hakoniwa` が宣言されたものは箱庭に分類します。RTC-Agent-Tools の JSON 形式の注記も読み取ります。分類できないファイルは取り込みません。
+
+取り込んだファイルと出典は `profiles/iso22166-202/discovered/` に保存します。検索で再発見できないエントリも保持し、同じ ROS 2 パッケージ名・実行ファイル名の手動登録を優先します。外部プロファイルの起動コマンドはカタログの起動設定に取り込みません。SIM の構造検証は ISO Annex B の正式な適合判定とは別です。
+
+`profiles/iso22166-202/ros2/*/ISO.xml` から178件を生成します。元のレポート100件、Turtlesim 4件、Jazzy の実行ファイルを確認した追加74件を収録しています。各エントリは `moduleKind: ros2` で、`catalogId` は `ros2:<package>/<executable>` です。英語の入出力概要は `interfaceSummary`、構造化できたトピックは `topics`、サービスとアクションは `servicesAndActions` に格納します。`source` には生成元 XML の相対パスと SHA-256、該当する場合はレポートの項目番号、上流の確認先と照合結果を記録します。上流の確認対象に実行ファイルの登録がない項目では `launch` は `null` です。
 
 RTC-Agent-Tools のルートで実行します。
 
@@ -49,7 +57,7 @@ python scripts/build_ros2_catalog.py --report "$env:USERPROFILE/Downloads/deep-r
 
 ## 箱庭アセット
 
-このリポジトリの `profiles/iso22166-202/drone-three-point/*.xml` から次の4件を収録しています。
+このリポジトリの `profiles/iso22166-202/drone-three-point/*/ISO.xml` から次の4件を収録しています。
 
 | id | 内容 | ポート数 |
 | --- | --- | --- |

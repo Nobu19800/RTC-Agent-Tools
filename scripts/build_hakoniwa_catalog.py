@@ -1,123 +1,31 @@
 #!/usr/bin/env python3
-"""Generate a local Hakoniwa asset catalog from the explicitly local XML mapping."""
+"""Generate a local Hakoniwa asset catalog from OpenRTP SIM profiles."""
 import argparse
 import hashlib
 import json
 from pathlib import Path
-import xml.etree.ElementTree as ET
+
+from discovered_iso_profiles import discovered_records
+from iso_profile import read_profile
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMESPACE = "urn:hakoniwa:iso22166-202:mapping:0.1"
-NS = {"h": NAMESPACE}
 PROFILE_DIR = Path("profiles/iso22166-202/drone-three-point")
-
-
-def text(node, path):
-    return node.findtext(path, default="", namespaces=NS).strip()
-
-
-def records(node, path):
-    return [dict(element.attrib, description=(element.text or "").strip())
-            for element in node.findall(path, NS)]
-
-
-def texts(node, path):
-    return [(element.text or "").strip() for element in node.findall(path, NS)]
-
-
-def named_values(node, path):
-    result = {}
-    for element in node.findall(path, NS):
-        key = element.attrib["name"]
-        if key in result:
-            raise ValueError("duplicate named value: " + key)
-        result[key] = (element.text or "").strip()
-    return result
 
 
 def asset_from_xml(path, source_root):
     raw = path.read_bytes()
-    module = ET.fromstring(raw)
-    if module.tag != "{%s}Module" % NAMESPACE:
-        raise ValueError("unsupported XML mapping: " + str(path))
-    asset_id = path.stem
-    module_id = text(module, "h:IDnType/h:ID")
-    name = text(module, "h:GenInfo/h:ModuleName")
-    if not module_id or not name:
-        raise ValueError("module ID and name required: " + str(path))
-    variables, ports = [], []
-    seen = set()
-    for element in module.findall("h:IOVariables/h:Variable", NS):
-        variable = dict(element.attrib)
-        var_id = variable["id"]
-        if var_id in seen:
-            raise ValueError("duplicate variable: " + var_id)
-        seen.add(var_id)
-        variable["description"] = text(element, "h:Description")
-        variable["fields"] = records(element, "h:Field")
-        if "channel" in variable:
-            variable["channelId"] = int(variable.pop("channel"))
-            if variable["channelId"] < 0:
-                raise ValueError("negative channel: " + var_id)
-        if "capacityBytes" in variable:
-            variable["capacityBytes"] = int(variable["capacityBytes"])
-            if variable["capacityBytes"] <= 0:
-                raise ValueError("nonpositive capacity: " + var_id)
-        directions = {"input": ["in"], "output": ["out"], "inout": ["in", "out"]}
-        if variable["direction"] not in directions:
-            raise ValueError("invalid direction: " + var_id)
-        variables.append(variable)
-        for direction in directions[variable["direction"]]:
-            port = {key: value for key, value in variable.items() if key not in ("id", "direction")}
-            port_id = var_id + "-" + direction if variable["direction"] == "inout" else var_id
-            port.update(id=port_id, name=port_id, portType="data", direction=direction,
-                        sourceVariableId=var_id, sourceDirection=variable["direction"])
-            ports.append(port)
-    executable = module.find("h:ExecutableForm", NS)
-    if executable is None:
-        raise ValueError("ExecutableForm missing: " + str(path))
-    return {
-        "catalogId": "hakoniwa.drone-three-point." + asset_id,
-        "id": asset_id,
-        "moduleId": module_id,
-        "moduleKind": "hakoniwa",
-        "componentName": name,
-        "description": text(module, "h:GenInfo/h:Description"),
-        "manufacturer": text(module, "h:GenInfo/h:Manufacturer"),
-        "examples": text(module, "h:GenInfo/h:Examples"),
-        "profile": dict(module.attrib, namespace=NAMESPACE,
-                        informationModelVersion=text(module, "h:IDnType/h:InformationModelVersion"),
-                        identifierPolicy=text(module, "h:IDnType/h:IdentifierPolicy")),
-        "source": {"repository": "RTC-Agent-Tools",
-                   "path": path.relative_to(source_root).as_posix(),
-                   "sha256": hashlib.sha256(raw).hexdigest()},
-        "catalogReferences": records(module, "h:CatalogReferences/h:CatalogReference"),
-        "properties": named_values(module, "h:ModuleProp/h:Property"),
-        "ioVariables": variables,
-        "ports": ports,
-        "status": {"description": text(module, "h:Status/h:Description"),
-                   "states": texts(module, "h:Status/h:State")},
-        "services": records(module, "h:Services/h:Service"),
-        "requirements": texts(module, "h:Infra/h:Requirement"),
-        "constraints": texts(module, "h:SafeSecure/h:Constraint"),
-        "modelling": text(module, "h:Modelling/h:Description"),
-        "executable": {"command": text(executable, "h:Command"),
-                       "arguments": texts(executable, "h:Argument"),
-                       "workingDirectory": text(executable, "h:WorkingDirectory"),
-                       "environment": named_values(executable, "h:Environment"),
-                       "pathReferences": named_values(executable, "h:PathReference"),
-                       "dependencies": texts(executable, "h:Dependency")},
-        "evidence": {"sources": records(module, "h:Evidence/h:Source"),
-                     "verification": texts(module, "h:Evidence/h:Verification"),
-                     "conformance": texts(module, "h:Evidence/h:Conformance")},
-    }
+    asset = read_profile(raw)
+    asset["source"].update(path=path.relative_to(source_root).as_posix(),
+                           sha256=hashlib.sha256(raw).hexdigest())
+    return asset
 
 
 def build(source_root):
-    paths = sorted((source_root / PROFILE_DIR).glob("*.xml"))
+    paths = sorted((source_root / PROFILE_DIR).glob("*/ISO.xml"))
     if not paths:
         raise ValueError("no XML profiles found under " + str(source_root / PROFILE_DIR))
     assets = [asset_from_xml(path, source_root) for path in paths]
+    assets.extend(discovered_records(source_root, "hakoniwa"))
     if len({asset["moduleId"] for asset in assets}) != len(assets):
         raise ValueError("duplicate module ID")
     return {
@@ -127,7 +35,7 @@ def build(source_root):
         "sourceRootReference": "${RTC_AGENT_TOOLS_ROOT}",
         "knowledgeRootReference": "${BUSINESS_PACK_ROOT}",
         "sourceDirectory": PROFILE_DIR.as_posix(),
-        "scope": "Four local implementation profiles; not a complete product catalog or ISO certification.",
+        "scope": "Local implementation profiles and discovered SIM profiles; not an ISO certification.",
         "assets": assets,
     }
 
@@ -145,7 +53,7 @@ def main():
         print("PASS: catalog matches source XML")
     else:
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(content, encoding="utf-8")
+        args.output.write_bytes(content.encode("utf-8"))
         print("Created:", args.output)
 
 

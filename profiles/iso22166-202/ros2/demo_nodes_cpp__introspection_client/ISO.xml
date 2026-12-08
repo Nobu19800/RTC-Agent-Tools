@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>introspection_client</moduleName>
+  <description>Demonstrates configurable service introspection for AddTwoInts.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>32</mID>
+      <mID>5E</mID>
+      <mID>BC</mID>
+      <mID>42</mID>
+      <mID>E3</mID>
+      <mID>AC</mID>
+      <mID>54</mID>
+      <mID>76</mID>
+      <mID>AE</mID>
+      <mID>D5</mID>
+      <mID>17</mID>
+      <mID>D0</mID>
+      <mID>BA</mID>
+      <mID>CC</mID>
+      <mID>D6</mID>
+      <mID>7C</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>client_configure_introspection</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"disabled"</value>
+    </property>
+  </properties>
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>1</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+    <serviceProfile>
+      <id>add_two_ints</id>
+      <methodList>
+        <methodName>add_two_ints</methodName>
+        <retType>example_interfaces/srv/AddTwoInts</retType>
+        <reqProvType>REQUIRED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service","role":"client"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run demo_nodes_cpp introspection_client</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","demo_nodes_cpp","introspection_client"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:demo_nodes_cpp/introspection_client","moduleKind":"ros2","package":"demo_nodes_cpp","category":"ROS 2 examples","interfaceSummary":"Demonstrates configurable service introspection for AddTwoInts.","distributionNote":"The executable is installed in the ROS 2 Jazzy reference environment.","source":{"urls":["https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/CMakeLists.txt","https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/services/introspection_client.cpp"],"upstreamSource":{"url":"https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/CMakeLists.txt","status":"verified-jazzy"},"implementationUrl":"https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/services/introspection_client.cpp","reviewNote":"Service-event publication depends on the introspection setting."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

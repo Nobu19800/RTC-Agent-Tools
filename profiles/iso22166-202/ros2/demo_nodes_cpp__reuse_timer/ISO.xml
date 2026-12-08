@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>reuse_timer</moduleName>
+  <description>Demonstrates reusing a ROS timer.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>CF</mID>
+      <mID>AA</mID>
+      <mID>5E</mID>
+      <mID>FE</mID>
+      <mID>41</mID>
+      <mID>EE</mID>
+      <mID>56</mID>
+      <mID>32</mID>
+      <mID>93</mID>
+      <mID>D7</mID>
+      <mID>F8</mID>
+      <mID>D9</mID>
+      <mID>AD</mID>
+      <mID>93</mID>
+      <mID>B6</mID>
+      <mID>EB</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run demo_nodes_cpp reuse_timer</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","demo_nodes_cpp","reuse_timer"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:demo_nodes_cpp/reuse_timer","moduleKind":"ros2","package":"demo_nodes_cpp","category":"ROS 2 examples","interfaceSummary":"Demonstrates reusing a ROS timer.","distributionNote":"The executable is installed in the ROS 2 Jazzy reference environment.","source":{"urls":["https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/CMakeLists.txt","https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/timers/reuse_timer.cpp"],"upstreamSource":{"url":"https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/CMakeLists.txt","status":"verified-jazzy"},"implementationUrl":"https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/timers/reuse_timer.cpp"}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

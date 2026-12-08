@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>urg_node_driver</moduleName>
+  <description>Publishes scans and status from a Hokuyo URG scanner.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>3F</mID>
+      <mID>B5</mID>
+      <mID>66</mID>
+      <mID>E2</mID>
+      <mID>D5</mID>
+      <mID>B8</mID>
+      <mID>56</mID>
+      <mID>46</mID>
+      <mID>A1</mID>
+      <mID>B6</mID>
+      <mID>6C</mID>
+      <mID>71</mID>
+      <mID>14</mID>
+      <mID>72</mID>
+      <mID>8E</mID>
+      <mID>B4</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>publish_multiecho</name>
+      <type>boolean</type>
+      <immutable>false</immutable>
+      <value>false</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>scan</name>
+      <type>sensor_msgs/msg/LaserScan</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>laser_status</name>
+      <type>urg_node_msgs/msg/Status</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>1</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+    <serviceProfile>
+      <id>update_laser_status</id>
+      <methodList>
+        <methodName>update_laser_status</methodName>
+        <retType>std_srvs/srv/Trigger</retType>
+        <reqProvType>PROVIDED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run urg_node urg_node_driver</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","urg_node","urg_node_driver"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:urg_node/urg_node_driver","moduleKind":"ros2","package":"urg_node","category":"Laser drivers","interfaceSummary":"Publishes scans and status from a Hokuyo URG scanner.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-urg-node (1.1.2-1noble.20261105.094522).","source":{"urls":["https://github.com/ros-drivers/urg_node/blob/1b3e5502ca162a2fa03c591b04ce97c9cdb695a6/src/urg_node.cpp","https://github.com/ros2-gbp/urg_node-release/tree/release/jazzy/urg_node/1.1.2-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/urg_node-release/tree/release/jazzy/urg_node/1.1.2-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ros-drivers/urg_node/blob/1b3e5502ca162a2fa03c591b04ce97c9cdb695a6/src/urg_node.cpp","binaryPackage":{"name":"ros-jazzy-urg-node","version":"1.1.2-1noble.20261105.094522","architecture":"amd64","path":"/opt/ros/jazzy/lib/urg_node/urg_node_driver","evidence":"deb-archive"},"reviewNote":"Requires compatible scanner hardware; multiecho mode changes the scan interface."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

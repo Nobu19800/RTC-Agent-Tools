@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>nmea_tcpclient_driver</moduleName>
+  <description>Parses NMEA sentences received from a TCP server.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>A7</mID>
+      <mID>45</mID>
+      <mID>D3</mID>
+      <mID>49</mID>
+      <mID>57</mID>
+      <mID>88</mID>
+      <mID>53</mID>
+      <mID>7C</mID>
+      <mID>A8</mID>
+      <mID>1E</mID>
+      <mID>BC</mID>
+      <mID>A4</mID>
+      <mID>86</mID>
+      <mID>0B</mID>
+      <mID>92</mID>
+      <mID>8E</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>ip</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"192.168.131.22"</value>
+    </property>
+    <property>
+      <name>port</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+      <value>9001</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>fix</name>
+      <type>sensor_msgs/msg/NavSatFix</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>vel</name>
+      <type>geometry_msgs/msg/TwistStamped</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>heading</name>
+      <type>geometry_msgs/msg/QuaternionStamped</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run nmea_navsat_driver nmea_tcpclient_driver</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","nmea_navsat_driver","nmea_tcpclient_driver"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:nmea_navsat_driver/nmea_tcpclient_driver","moduleKind":"ros2","package":"nmea_navsat_driver","category":"GNSS drivers","interfaceSummary":"Parses NMEA sentences received from a TCP server.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-nmea-navsat-driver (2.0.1-3noble.20261105.091805).","source":{"urls":["https://github.com/ros-drivers/nmea_navsat_driver/blob/0ffe0aa764d60395437ab232ba913bdbe0c73f8a/src/libnmea_navsat_driver/nodes/nmea_tcpclient_driver.py","https://github.com/ros-drivers/nmea_navsat_driver/blob/0ffe0aa764d60395437ab232ba913bdbe0c73f8a/src/libnmea_navsat_driver/driver.py","https://github.com/ros2-gbp/nmea_navsat_driver-release/tree/release/jazzy/nmea_navsat_driver/2.0.1-3","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/nmea_navsat_driver-release/tree/release/jazzy/nmea_navsat_driver/2.0.1-3","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ros-drivers/nmea_navsat_driver/blob/0ffe0aa764d60395437ab232ba913bdbe0c73f8a/src/libnmea_navsat_driver/nodes/nmea_tcpclient_driver.py","binaryPackage":{"name":"ros-jazzy-nmea-navsat-driver","version":"2.0.1-3noble.20261105.091805","architecture":"amd64","path":"/opt/ros/jazzy/lib/nmea_navsat_driver/nmea_tcpclient_driver","evidence":"deb-archive"},"reviewNote":"Configure the receiver address or serial device for the deployment."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

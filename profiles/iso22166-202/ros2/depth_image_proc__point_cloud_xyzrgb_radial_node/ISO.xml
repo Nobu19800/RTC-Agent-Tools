@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>point_cloud_xyzrgb_radial_node</moduleName>
+  <description>Projects radial depth and RGB observations into an XYZRGB point cloud.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>BD</mID>
+      <mID>D0</mID>
+      <mID>45</mID>
+      <mID>7E</mID>
+      <mID>49</mID>
+      <mID>B7</mID>
+      <mID>52</mID>
+      <mID>24</mID>
+      <mID>AE</mID>
+      <mID>35</mID>
+      <mID>10</mID>
+      <mID>E7</mID>
+      <mID>25</mID>
+      <mID>4C</mID>
+      <mID>CA</mID>
+      <mID>8F</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>image_transport</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"raw"</value>
+    </property>
+    <property>
+      <name>depth_image_transport</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"raw"</value>
+    </property>
+    <property>
+      <name>queue_size</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+      <value>5</value>
+    </property>
+    <property>
+      <name>exact_sync</name>
+      <type>bool</type>
+      <immutable>false</immutable>
+      <value>false</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>depth/image_raw</name>
+      <type>sensor_msgs/msg/Image</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>rgb/image_raw</name>
+      <type>sensor_msgs/msg/Image</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>rgb/camera_info</name>
+      <type>sensor_msgs/msg/CameraInfo</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>points</name>
+      <type>sensor_msgs/msg/PointCloud2</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run depth_image_proc point_cloud_xyzrgb_radial_node</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","depth_image_proc","point_cloud_xyzrgb_radial_node"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:depth_image_proc/point_cloud_xyzrgb_radial_node","moduleKind":"ros2","package":"depth_image_proc","category":"Depth point clouds","interfaceSummary":"Takes depth and color images plus calibration and publishes PointCloud2.","distributionNote":"The report lists Jazzy support. Check radial depth topic names in the installed version.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":49,"urls":["https://github.com/ros-perception/image_pipeline/blob/rolling/depth_image_proc/CMakeLists.txt"],"upstreamSource":{"url":"https://github.com/ros-perception/image_pipeline/blob/jazzy/depth_image_proc/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/ros-perception/image_pipeline/blob/6c3df3099bc7b1ec92215719215c8eefd0d3aa69/depth_image_proc/src/point_cloud_xyzrgb_radial.cpp","reviewNote":"Base topic names assume raw image transport; subscriptions may be created lazily."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

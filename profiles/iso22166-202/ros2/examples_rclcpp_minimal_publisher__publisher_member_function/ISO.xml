@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>publisher_member_function</moduleName>
+  <description>Publishes strings on topic.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>1E</mID>
+      <mID>7D</mID>
+      <mID>AF</mID>
+      <mID>A7</mID>
+      <mID>9B</mID>
+      <mID>84</mID>
+      <mID>50</mID>
+      <mID>A8</mID>
+      <mID>98</mID>
+      <mID>96</mID>
+      <mID>3B</mID>
+      <mID>58</mID>
+      <mID>ED</mID>
+      <mID>A1</mID>
+      <mID>01</mID>
+      <mID>36</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables>
+    <variable>
+      <name>topic</name>
+      <type>std_msgs/msg/String</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run examples_rclcpp_minimal_publisher publisher_member_function</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","examples_rclcpp_minimal_publisher","publisher_member_function"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:examples_rclcpp_minimal_publisher/publisher_member_function","moduleKind":"ros2","package":"examples_rclcpp_minimal_publisher","category":"ROS 2 examples","interfaceSummary":"Publishes strings on topic.","distributionNote":"The executable is installed in the ROS 2 Jazzy reference environment.","source":{"urls":["https://github.com/ros2/examples/blob/07008852303f2a35a91c65d78046b274a35477ea/rclcpp/topics/minimal_publisher/CMakeLists.txt","https://github.com/ros2/examples/blob/07008852303f2a35a91c65d78046b274a35477ea/rclcpp/topics/minimal_publisher/member_function.cpp"],"upstreamSource":{"url":"https://github.com/ros2/examples/blob/07008852303f2a35a91c65d78046b274a35477ea/rclcpp/topics/minimal_publisher/CMakeLists.txt","status":"verified-jazzy"},"implementationUrl":"https://github.com/ros2/examples/blob/07008852303f2a35a91c65d78046b274a35477ea/rclcpp/topics/minimal_publisher/member_function.cpp"}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

@@ -33,7 +33,7 @@ RTSystemDesigner で `TkJoyStick0.pos` から操作アダプターへの接続�
 | `drone_cmd_move` | 7 | 104 B | 絶対位置への移動の要求と応答 |
 | `drone_cmd_land` | 8 | 88 B | 着陸の要求と応答 |
 
-上表はカタログの legacy API 構成です。実行時は選定した Recipe の PDU 定義と照合します。`pos` の型名は `geometry_msgs/Twist` ですが、この PDU は位置と姿勢を格納します。移動は `hako_msgs/HakoDroneCmdMove` で指示します。[PDU プロファイル](../profiles/iso22166-202/drone-three-point/drone-service.xml)
+上表はカタログの legacy API 構成です。実行時は選定した Recipe の PDU 定義と照合します。`pos` の型名は `geometry_msgs/Twist` ですが、この PDU は位置と姿勢を格納します。移動は `hako_msgs/HakoDroneCmdMove` で指示します。[PDU プロファイル](../profiles/iso22166-202/drone-three-point/drone-service/ISO.xml)
 
 ## 2. 構築して起動する
 

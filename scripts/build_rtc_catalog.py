@@ -152,7 +152,7 @@ def rtc_attr(
 # GitHub Code Search
 # ============================================================
 
-def search_rtc_xml(query="filename:RTC.xml"):
+def search_rtc_xml(query="filename:RTC.xml", *, filename="RTC.xml"):
     """
     Search GitHub for RTC.xml.
 
@@ -297,7 +297,7 @@ def search_rtc_xml(query="filename:RTC.xml"):
             )
 
             # RTC.xml以外のファイルを除外
-            if Path(path).name != "RTC.xml":
+            if PurePosixPath(path).name != filename:
                 continue
 
             key = (

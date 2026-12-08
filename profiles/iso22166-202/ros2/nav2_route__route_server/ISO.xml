@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>route_server</moduleName>
+  <description>Computes and tracks routes on a navigation graph.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>38</mID>
+      <mID>9C</mID>
+      <mID>2E</mID>
+      <mID>55</mID>
+      <mID>AC</mID>
+      <mID>49</mID>
+      <mID>5E</mID>
+      <mID>33</mID>
+      <mID>BB</mID>
+      <mID>37</mID>
+      <mID>28</mID>
+      <mID>07</mID>
+      <mID>BC</mID>
+      <mID>38</mID>
+      <mID>36</mID>
+      <mID>3A</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>action_server_result_timeout</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>10.0</value>
+    </property>
+    <property>
+      <name>max_planning_time</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>2.0</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>route_graph</name>
+      <type>visualization_msgs/msg/MarkerArray</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run nav2_route route_server</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","nav2_route","route_server"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:nav2_route/route_server","moduleKind":"ros2","package":"nav2_route","category":"Nav2","interfaceSummary":"Exposes route actions and graph-related interfaces. Consult the selected Nav2 version for the installed API.","distributionNote":"The report lists this entry for ROS 2 Jazzy.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":25,"urls":["https://github.com/ros-navigation/navigation2/tree/jazzy/nav2_route"],"upstreamSource":{"url":"https://github.com/ros-navigation/navigation2/blob/jazzy/nav2_route/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/ros-navigation/navigation2/blob/c7046550547d382a5186d106b0895eda02485d7c/nav2_route/src/route_server.cpp","reviewNote":"Route operation plugins add parameters and potentially interfaces."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

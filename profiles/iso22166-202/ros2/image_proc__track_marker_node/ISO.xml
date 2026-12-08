@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>track_marker_node</moduleName>
+  <description>Processes a camera image to track a marker.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>D2</mID>
+      <mID>8E</mID>
+      <mID>89</mID>
+      <mID>ED</mID>
+      <mID>65</mID>
+      <mID>3D</mID>
+      <mID>56</mID>
+      <mID>F1</mID>
+      <mID>BE</mID>
+      <mID>66</mID>
+      <mID>1D</mID>
+      <mID>F5</mID>
+      <mID>E3</mID>
+      <mID>48</mID>
+      <mID>D8</mID>
+      <mID>97</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>image_transport</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"raw"</value>
+    </property>
+    <property>
+      <name>marker_id</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+      <value>0</value>
+    </property>
+    <property>
+      <name>marker_size</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>0.05</value>
+    </property>
+    <property>
+      <name>dictionary</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+      <value>10</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>tracked_pose</name>
+      <type>geometry_msgs/msg/PoseStamped</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>image</name>
+      <type>sensor_msgs/msg/Image</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>camera_info</name>
+      <type>sensor_msgs/msg/CameraInfo</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run image_proc track_marker_node</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","image_proc","track_marker_node"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:image_proc/track_marker_node","moduleKind":"ros2","package":"image_proc","category":"Image processing","interfaceSummary":"Reads an Image input. See the selected source for the marker and image outputs.","distributionNote":"The report lists this entry for ROS 2 Jazzy.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":40,"urls":["https://github.com/ros-perception/image_pipeline/blob/rolling/image_proc/src/track_marker.cpp"],"upstreamSource":{"url":"https://github.com/ros-perception/image_pipeline/blob/jazzy/image_proc/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/ros-perception/image_pipeline/blob/6c3df3099bc7b1ec92215719215c8eefd0d3aa69/image_proc/src/track_marker.cpp","reviewNote":"Base topic names assume raw image transport; subscriptions may be created lazily."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

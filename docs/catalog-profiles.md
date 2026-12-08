@@ -28,14 +28,9 @@ RTC-Agent-Tools と RTSystemDesigner が提供するのは、検索・設計用�
 
 ## ISO 22166-202 に対応づけた XML
 
-`profiles/iso22166-202/` の XML は、箱庭アセットと ROS 2 ノードの情報を ISO 22166-202 の公開情報モデルに対応づけた、このリポジトリ独自の記述です。名前空間と識別子はプロジェクトで定義しています。公式 Annex B XSD への適合は未検証で、適合性は `not-assessed` として扱います。 [ROS 2 プロファイルの出典と範囲](../profiles/iso22166-202/ros2/README.md)
+各モジュール専用のディレクトリに `ISO.xml` を置きます。ファイルは OpenRTP-aist の RTC Builder が使う名前空間なしの `SIM` 形式で、`moduleName`、`idnType`、`properties`、`ioVariables`、`services`、`exeForm` に対応する情報を収録します。
 
-| XML の項目 | 記述内容 |
-| --- | --- |
-| `GenInfo`、`IDnType`、`ModuleProp` | 概要、モジュール識別子と種別、プロパティ |
-| `IOVariables`、`Services` | 入出力と操作を記述します。箱庭では PDU の型・方向・チャンネルなど、ROS 2 ではトピックやサービス・アクションなど |
-| `Infra`、`ExecutableForm` | 前提環境と起動形式を記述します。ROS 2 の起動登録が確認できない場合は、カタログの `launch` が `null` になる |
-| `Evidence` | 参照資料や上流の確認先など、記載内容の根拠 |
+PDU のチャンネルと容量、ROS 2 のインターフェース種別、出典などは `additionalInfo/nv` に保持します。RTC-Agent-Tools のカタログ生成ツールがこの補足情報を読み込みます。モジュール識別子にはローカル UUID を使い、公式 Annex B への適合性は `not-assessed` です。 [ROS 2 プロファイルの出典と範囲](../profiles/iso22166-202/ros2/README.md)
 
 同じメッセージ型名でも、箱庭 PDU のバイナリ配置やフィールドの意味が ROS 2 メッセージと一致するとは限りません。接続時は型に加え、ロボット名、チャンネル、バイナリ配置、フィールドの意味を確認します。 [型変換と通信プラグイン](rtc-transport-plugins.md)
 

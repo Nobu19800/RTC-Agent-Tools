@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>aggregator_node</moduleName>
+  <description>Groups diagnostic reports using configurable analyzers.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>E3</mID>
+      <mID>F7</mID>
+      <mID>61</mID>
+      <mID>C6</mID>
+      <mID>D9</mID>
+      <mID>27</mID>
+      <mID>5B</mID>
+      <mID>0E</mID>
+      <mID>8B</mID>
+      <mID>EC</mID>
+      <mID>7F</mID>
+      <mID>E9</mID>
+      <mID>89</mID>
+      <mID>FD</mID>
+      <mID>9E</mID>
+      <mID>3D</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables>
+    <variable>
+      <name>/diagnostics</name>
+      <type>diagnostic_msgs/msg/DiagnosticArray</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>/diagnostics_agg</name>
+      <type>diagnostic_msgs/msg/DiagnosticArray</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>/diagnostics_toplevel_state</name>
+      <type>diagnostic_msgs/msg/DiagnosticStatus</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run diagnostic_aggregator aggregator_node</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","diagnostic_aggregator","aggregator_node"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:diagnostic_aggregator/aggregator_node","moduleKind":"ros2","package":"diagnostic_aggregator","category":"Diagnostics","interfaceSummary":"Subscribes to /diagnostics and publishes aggregate diagnostic messages.","distributionNote":"The report cites diagnostics 4.2.x releases for Jazzy.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":90,"urls":["https://github.com/ros/diagnostics/blob/ros2/diagnostic_aggregator/mainpage.dox"],"upstreamSource":{"url":"https://github.com/ros/diagnostics/blob/33029d0f04430dc0473a6890f1228e0000d2b9d1/diagnostic_aggregator/CMakeLists.txt","status":"other-ref-registration"},"implementationUrl":"https://github.com/ros/diagnostics/blob/33029d0f04430dc0473a6890f1228e0000d2b9d1/diagnostic_aggregator/src/aggregator.cpp","additionalImplementationUrls":["https://github.com/ros/diagnostics/blob/33029d0f04430dc0473a6890f1228e0000d2b9d1/diagnostic_aggregator/src/aggregator_node.cpp"],"reviewNote":"No static parameter declaration with a confirmed type or literal default was captured by this review."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

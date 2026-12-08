@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>rtabmap_viz</moduleName>
+  <description>Displays RTAB-Map state and mapping results.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>64</mID>
+      <mID>C3</mID>
+      <mID>D0</mID>
+      <mID>A5</mID>
+      <mID>20</mID>
+      <mID>5A</mID>
+      <mID>57</mID>
+      <mID>76</mID>
+      <mID>99</mID>
+      <mID>05</mID>
+      <mID>56</mID>
+      <mID>78</mID>
+      <mID>07</mID>
+      <mID>DD</mID>
+      <mID>4D</mID>
+      <mID>AD</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run rtabmap_viz rtabmap_viz</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","rtabmap_viz","rtabmap_viz"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:rtabmap_viz/rtabmap_viz","moduleKind":"ros2","package":"rtabmap_viz","category":"Visualization","interfaceSummary":"Displays RTAB-Map state and mapping results.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-rtabmap-viz (0.23.7-1noble.20260903.095818).","source":{"urls":["https://github.com/introlab/rtabmap_ros","https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_viz/0.23.7-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_viz/0.23.7-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/introlab/rtabmap_ros","binaryPackage":{"name":"ros-jazzy-rtabmap-viz","version":"0.23.7-1noble.20260903.095818","architecture":"amd64","path":"/opt/ros/jazzy/lib/rtabmap_viz/rtabmap_viz","evidence":"installed-executable"},"reviewNote":"Requires a graphical session. No fixed interfaces are listed for this entry; inspect the runtime configuration."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

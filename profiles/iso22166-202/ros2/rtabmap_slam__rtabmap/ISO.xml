@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>rtabmap</moduleName>
+  <description>Runs RTAB-Map graph-based SLAM.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>C6</mID>
+      <mID>70</mID>
+      <mID>26</mID>
+      <mID>ED</mID>
+      <mID>4A</mID>
+      <mID>2D</mID>
+      <mID>50</mID>
+      <mID>B1</mID>
+      <mID>B4</mID>
+      <mID>5C</mID>
+      <mID>11</mID>
+      <mID>2F</mID>
+      <mID>D0</mID>
+      <mID>CA</mID>
+      <mID>4E</mID>
+      <mID>2C</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run rtabmap_slam rtabmap</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","rtabmap_slam","rtabmap"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:rtabmap_slam/rtabmap","moduleKind":"ros2","package":"rtabmap_slam","category":"SLAM","interfaceSummary":"Runs RTAB-Map graph-based SLAM.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-rtabmap-slam (0.23.7-1noble.20260903.103010).","source":{"urls":["https://github.com/introlab/rtabmap_ros","https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_slam/0.23.7-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_slam/0.23.7-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/introlab/rtabmap_ros","binaryPackage":{"name":"ros-jazzy-rtabmap-slam","version":"0.23.7-1noble.20260903.103010","architecture":"amd64","path":"/opt/ros/jazzy/lib/rtabmap_slam/rtabmap","evidence":"installed-executable"},"reviewNote":"Sensor inputs and map outputs depend on subscriptions and configuration. No fixed interfaces are listed for this entry; inspect the runtime configuration."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

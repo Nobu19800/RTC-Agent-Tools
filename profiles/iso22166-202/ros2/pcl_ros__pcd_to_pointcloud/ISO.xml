@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>pcd_to_pointcloud</moduleName>
+  <description>Publishes a PCD file as a ROS point cloud.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>BE</mID>
+      <mID>4D</mID>
+      <mID>9A</mID>
+      <mID>25</mID>
+      <mID>88</mID>
+      <mID>B7</mID>
+      <mID>54</mID>
+      <mID>AF</mID>
+      <mID>9E</mID>
+      <mID>5B</mID>
+      <mID>2A</mID>
+      <mID>6C</mID>
+      <mID>DD</mID>
+      <mID>D3</mID>
+      <mID>98</mID>
+      <mID>6A</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>publishing_period_ms</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+      <value>3000</value>
+    </property>
+    <property>
+      <name>file_name</name>
+      <type>string</type>
+      <immutable>false</immutable>
+    </property>
+    <property>
+      <name>tf_frame</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"/base_link"</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>cloud_pcd</name>
+      <type>sensor_msgs/msg/PointCloud2</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run pcl_ros pcd_to_pointcloud</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","pcl_ros","pcd_to_pointcloud"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:pcl_ros/pcd_to_pointcloud","moduleKind":"ros2","package":"pcl_ros","category":"Point-cloud I/O","interfaceSummary":"Reads a PCD file and publishes PointCloud2.","distributionNote":"The report lists this entry for ROS 2 Jazzy.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":69,"urls":["https://github.com/ros-perception/perception_pcl/blob/ros2/pcl_ros/CMakeLists.txt"],"upstreamSource":{"url":"https://github.com/ros-perception/perception_pcl/blob/jazzy/pcl_ros/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/ros-perception/perception_pcl/blob/c5e7e72d20cbbc164e9d940f75ae2a6ae5bbf41a/pcl_ros/tools/pcd_to_pointcloud.cpp"}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

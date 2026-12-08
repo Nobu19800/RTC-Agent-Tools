@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>stereo_sync</moduleName>
+  <description>Synchronizes stereo images and camera calibration.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>8C</mID>
+      <mID>D9</mID>
+      <mID>A5</mID>
+      <mID>08</mID>
+      <mID>9B</mID>
+      <mID>97</mID>
+      <mID>5D</mID>
+      <mID>27</mID>
+      <mID>BA</mID>
+      <mID>C8</mID>
+      <mID>8C</mID>
+      <mID>B2</mID>
+      <mID>05</mID>
+      <mID>98</mID>
+      <mID>4D</mID>
+      <mID>58</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run rtabmap_sync stereo_sync</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","rtabmap_sync","stereo_sync"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:rtabmap_sync/stereo_sync","moduleKind":"ros2","package":"rtabmap_sync","category":"SLAM","interfaceSummary":"Synchronizes stereo images and camera calibration.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-rtabmap-sync (0.23.7-1noble.20260903.084451).","source":{"urls":["https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_sync/src/StereoSyncNode.cpp","https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_sync/0.23.7-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_sync/0.23.7-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_sync/src/StereoSyncNode.cpp","binaryPackage":{"name":"ros-jazzy-rtabmap-sync","version":"0.23.7-1noble.20260903.084451","architecture":"amd64","path":"/opt/ros/jazzy/lib/rtabmap_sync/stereo_sync","evidence":"installed-executable"},"reviewNote":"Input topics may be remapped. No fixed interfaces are listed for this entry; inspect the runtime configuration."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

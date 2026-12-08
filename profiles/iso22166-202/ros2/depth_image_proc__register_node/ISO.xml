@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>register_node</moduleName>
+  <description>Reprojects depth measurements into the frame of another camera.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>4B</mID>
+      <mID>E2</mID>
+      <mID>FB</mID>
+      <mID>44</mID>
+      <mID>0B</mID>
+      <mID>97</mID>
+      <mID>53</mID>
+      <mID>C6</mID>
+      <mID>B7</mID>
+      <mID>0B</mID>
+      <mID>B7</mID>
+      <mID>A9</mID>
+      <mID>95</mID>
+      <mID>A5</mID>
+      <mID>9B</mID>
+      <mID>23</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>depth_image_transport</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"raw"</value>
+    </property>
+    <property>
+      <name>queue_size</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+      <value>5</value>
+    </property>
+    <property>
+      <name>fill_upsampling_holes</name>
+      <type>bool</type>
+      <immutable>false</immutable>
+      <value>false</value>
+    </property>
+    <property>
+      <name>use_rgb_timestamp</name>
+      <type>bool</type>
+      <immutable>false</immutable>
+      <value>false</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>depth/image_rect</name>
+      <type>sensor_msgs/msg/Image</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>depth/camera_info</name>
+      <type>sensor_msgs/msg/CameraInfo</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>rgb/camera_info</name>
+      <type>sensor_msgs/msg/CameraInfo</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>depth_registered/image_rect</name>
+      <type>sensor_msgs/msg/Image</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>depth_registered/camera_info</name>
+      <type>sensor_msgs/msg/CameraInfo</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run depth_image_proc register_node</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","depth_image_proc","register_node"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:depth_image_proc/register_node","moduleKind":"ros2","package":"depth_image_proc","category":"Depth imaging","interfaceSummary":"Uses depth, camera calibration, and TF and publishes registered depth.","distributionNote":"The report lists this entry for ROS 2 Jazzy.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":50,"urls":["https://github.com/ros-perception/image_pipeline/blob/rolling/depth_image_proc/CMakeLists.txt"],"upstreamSource":{"url":"https://github.com/ros-perception/image_pipeline/blob/jazzy/depth_image_proc/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/ros-perception/image_pipeline/blob/6c3df3099bc7b1ec92215719215c8eefd0d3aa69/depth_image_proc/src/register.cpp","reviewNote":"Base topic names assume raw image transport; subscriptions may be created lazily."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

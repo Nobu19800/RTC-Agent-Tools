@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>twist_mux</moduleName>
+  <description>Arbitrates between velocity command inputs using priorities, timeouts, and locks.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>F9</mID>
+      <mID>4A</mID>
+      <mID>17</mID>
+      <mID>A5</mID>
+      <mID>BD</mID>
+      <mID>86</mID>
+      <mID>58</mID>
+      <mID>6B</mID>
+      <mID>AF</mID>
+      <mID>3D</mID>
+      <mID>31</mID>
+      <mID>67</mID>
+      <mID>EE</mID>
+      <mID>59</mID>
+      <mID>10</mID>
+      <mID>8A</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>use_stamped</name>
+      <type>bool</type>
+      <immutable>false</immutable>
+      <value>true</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>cmd_vel_out</name>
+      <type>geometry_msgs/msg/TwistStamped</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run twist_mux twist_mux</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","twist_mux","twist_mux"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:twist_mux/twist_mux","moduleKind":"ros2","package":"twist_mux","category":"Teleoperation","interfaceSummary":"Reads configured velocity inputs and Boolean locks and publishes the selected velocity command.","distributionNote":"The report cites twist_mux 4.5.0 on Jazzy. Verify compatibility with the selected stamped velocity message configuration.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":95,"urls":["https://github.com/ros-teleop/twist_mux"],"upstreamSource":{"url":"https://github.com/ros-teleop/twist_mux/blob/rolling/CMakeLists.txt","status":"other-ref-registration"},"implementationUrl":"https://github.com/ros-teleop/twist_mux/blob/a8225e2d9bf0171aac447c246376f0981defd17b/src/twist_mux.cpp","reviewNote":"Input topics are selected by configuration. The cmd_vel_out type depends on use_stamped."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

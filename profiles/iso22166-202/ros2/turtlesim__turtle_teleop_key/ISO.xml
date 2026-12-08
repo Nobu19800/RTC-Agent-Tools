@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>turtle_teleop_key</moduleName>
+  <description>Drives the turtle with keyboard input.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>11</mID>
+      <mID>42</mID>
+      <mID>78</mID>
+      <mID>7B</mID>
+      <mID>A0</mID>
+      <mID>92</mID>
+      <mID>57</mID>
+      <mID>F3</mID>
+      <mID>92</mID>
+      <mID>27</mID>
+      <mID>E6</mID>
+      <mID>42</mID>
+      <mID>0B</mID>
+      <mID>3B</mID>
+      <mID>28</mID>
+      <mID>33</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>scale_angular</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>2.0</value>
+    </property>
+    <property>
+      <name>scale_linear</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>2.0</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>turtle1/cmd_vel</name>
+      <type>geometry_msgs/msg/Twist</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>1</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+    <serviceProfile>
+      <id>turtle1/rotate_absolute</id>
+      <methodList>
+        <methodName>turtle1/rotate_absolute</methodName>
+        <retType>turtlesim/action/RotateAbsolute</retType>
+        <reqProvType>REQUIRED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"action","role":"client"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run turtlesim turtle_teleop_key</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","turtlesim","turtle_teleop_key"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:turtlesim/turtle_teleop_key","moduleKind":"ros2","package":"turtlesim","category":"Teleoperation","interfaceSummary":"Publishes velocity commands and sends absolute rotation goals.","distributionNote":"ROS 2 Jazzy package ros-jazzy-turtlesim. Requires an interactive terminal. The default node name is teleop_turtle.","source":{"urls":["https://github.com/ros/ros_tutorials/tree/c83136eb8d0d3ed52eb0906183dd86ca309a4ed2/turtlesim"],"upstreamSource":{"url":"https://github.com/ros/ros_tutorials/blob/c83136eb8d0d3ed52eb0906183dd86ca309a4ed2/turtlesim/CMakeLists.txt","status":"verified"},"implementationUrl":"https://github.com/ros/ros_tutorials/blob/c83136eb8d0d3ed52eb0906183dd86ca309a4ed2/turtlesim/tutorials/teleop_turtle_key.cpp"}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

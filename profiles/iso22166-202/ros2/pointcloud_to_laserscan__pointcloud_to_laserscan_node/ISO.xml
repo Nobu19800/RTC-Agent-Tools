@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>pointcloud_to_laserscan_node</moduleName>
+  <description>Projects a 3D point cloud onto a planar laser scan.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>E0</mID>
+      <mID>E7</mID>
+      <mID>C8</mID>
+      <mID>6F</mID>
+      <mID>86</mID>
+      <mID>67</mID>
+      <mID>5D</mID>
+      <mID>90</mID>
+      <mID>BB</mID>
+      <mID>6C</mID>
+      <mID>CA</mID>
+      <mID>E4</mID>
+      <mID>CA</mID>
+      <mID>E0</mID>
+      <mID>69</mID>
+      <mID>49</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>target_frame</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>""</value>
+    </property>
+    <property>
+      <name>transform_tolerance</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>0.01</value>
+    </property>
+    <property>
+      <name>range_min</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>0.0</value>
+    </property>
+    <property>
+      <name>inf_epsilon</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>1.0</value>
+    </property>
+    <property>
+      <name>use_inf</name>
+      <type>bool</type>
+      <immutable>false</immutable>
+      <value>true</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>scan</name>
+      <type>sensor_msgs/msg/LaserScan</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>cloud_in</name>
+      <type>sensor_msgs/msg/PointCloud2</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run pointcloud_to_laserscan pointcloud_to_laserscan_node</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","pointcloud_to_laserscan","pointcloud_to_laserscan_node"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:pointcloud_to_laserscan/pointcloud_to_laserscan_node","moduleKind":"ros2","package":"pointcloud_to_laserscan","category":"Scan conversion","interfaceSummary":"Subscribes to cloud_in as PointCloud2 and publishes scan as LaserScan.","distributionNote":"The executable was verified on the Humble branch. Jazzy binary availability was not checked.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":59,"urls":["https://github.com/ros-perception/pointcloud_to_laserscan"],"upstreamSource":{"url":"https://github.com/ros-perception/pointcloud_to_laserscan/blob/humble/CMakeLists.txt","status":"other-ref-registration"},"implementationUrl":"https://github.com/ros-perception/pointcloud_to_laserscan/blob/59bf996fb3ee7db0026a5cd3ce0d2a39d2e602ea/src/pointcloud_to_laserscan_node.cpp","reviewNote":"The input subscription starts when the output has a subscriber."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

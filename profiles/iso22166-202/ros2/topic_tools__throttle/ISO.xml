@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>throttle</moduleName>
+  <description>Limits the message rate or bandwidth of a topic.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>C5</mID>
+      <mID>AC</mID>
+      <mID>D3</mID>
+      <mID>9C</mID>
+      <mID>67</mID>
+      <mID>8C</mID>
+      <mID>5C</mID>
+      <mID>1B</mID>
+      <mID>AC</mID>
+      <mID>FD</mID>
+      <mID>40</mID>
+      <mID>B4</mID>
+      <mID>AD</mID>
+      <mID>6A</mID>
+      <mID>90</mID>
+      <mID>0D</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>input_topic</name>
+      <type>string</type>
+      <immutable>false</immutable>
+    </property>
+    <property>
+      <name>output_topic</name>
+      <type>string</type>
+      <immutable>false</immutable>
+    </property>
+    <property>
+      <name>lazy</name>
+      <type>bool</type>
+      <immutable>false</immutable>
+      <value>false</value>
+    </property>
+    <property>
+      <name>throttle_type</name>
+      <type>string</type>
+      <immutable>false</immutable>
+    </property>
+    <property>
+      <name>msgs_per_sec</name>
+      <type>double</type>
+      <immutable>false</immutable>
+    </property>
+    <property>
+      <name>bytes_per_sec</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+    </property>
+    <property>
+      <name>window</name>
+      <type>double</type>
+      <immutable>false</immutable>
+    </property>
+    <property>
+      <name>use_wall_clock</name>
+      <type>bool</type>
+      <immutable>false</immutable>
+      <value>false</value>
+    </property>
+  </properties>
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run topic_tools throttle</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","topic_tools","throttle"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:topic_tools/throttle","moduleKind":"ros2","package":"topic_tools","category":"Topic utility","interfaceSummary":"Reads a configured topic and republishes a throttled stream.","distributionNote":"The report lists this entry for ROS 2 Jazzy.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":76,"urls":["https://github.com/ros-tooling/topic_tools"],"upstreamSource":{"url":"https://github.com/ros-tooling/topic_tools/blob/jazzy/topic_tools/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/throttle.cpp","additionalImplementationUrls":["https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/tool_base_node.cpp","https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/src/throttle_node.cpp"],"reviewNote":"Input/output topic names and message types are derived from arguments and discovery."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

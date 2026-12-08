@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>set_parameters_callback</moduleName>
+  <description>Demonstrates callbacks on parameter changes.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>70</mID>
+      <mID>F2</mID>
+      <mID>AB</mID>
+      <mID>66</mID>
+      <mID>14</mID>
+      <mID>9D</mID>
+      <mID>56</mID>
+      <mID>CE</mID>
+      <mID>AC</mID>
+      <mID>4C</mID>
+      <mID>B3</mID>
+      <mID>4B</mID>
+      <mID>62</mID>
+      <mID>E2</mID>
+      <mID>9E</mID>
+      <mID>7B</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>param1</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>0.0</value>
+    </property>
+    <property>
+      <name>param2</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>0.0</value>
+    </property>
+  </properties>
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run demo_nodes_py set_parameters_callback</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","demo_nodes_py","set_parameters_callback"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:demo_nodes_py/set_parameters_callback","moduleKind":"ros2","package":"demo_nodes_py","category":"ROS 2 examples","interfaceSummary":"Demonstrates callbacks on parameter changes.","distributionNote":"The executable is installed in the ROS 2 Jazzy reference environment.","source":{"urls":["https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_py/setup.py","https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_py/demo_nodes_py/parameters/set_parameters_callback.py"],"upstreamSource":{"url":"https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_py/setup.py","status":"verified-jazzy"},"implementationUrl":"https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_py/demo_nodes_py/parameters/set_parameters_callback.py"}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

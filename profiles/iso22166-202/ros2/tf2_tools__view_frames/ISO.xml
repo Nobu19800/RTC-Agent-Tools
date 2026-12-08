@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>view_frames</moduleName>
+  <description>Collects transforms and generates a frame graph report.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>C3</mID>
+      <mID>40</mID>
+      <mID>92</mID>
+      <mID>DB</mID>
+      <mID>CB</mID>
+      <mID>57</mID>
+      <mID>5F</mID>
+      <mID>65</mID>
+      <mID>BD</mID>
+      <mID>68</mID>
+      <mID>7C</mID>
+      <mID>3E</mID>
+      <mID>49</mID>
+      <mID>52</mID>
+      <mID>3B</mID>
+      <mID>D1</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables>
+    <variable>
+      <name>/tf</name>
+      <type>tf2_msgs/msg/TFMessage</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>/tf_static</name>
+      <type>tf2_msgs/msg/TFMessage</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>2</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+    <serviceProfile>
+      <id>tf2_frames</id>
+      <methodList>
+        <methodName>tf2_frames</methodName>
+        <retType>tf2_msgs/srv/FrameGraph</retType>
+        <reqProvType>PROVIDED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+    <serviceProfile>
+      <id>tf2_frames</id>
+      <methodList>
+        <methodName>tf2_frames</methodName>
+        <retType>tf2_msgs/srv/FrameGraph</retType>
+        <reqProvType>REQUIRED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service","role":"client"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run tf2_tools view_frames</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","tf2_tools","view_frames"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:tf2_tools/view_frames","moduleKind":"ros2","package":"tf2_tools","category":"Transform tools","interfaceSummary":"Collects transforms and generates a frame graph report.","distributionNote":"The executable is installed in the ROS 2 Jazzy reference environment.","source":{"urls":["https://github.com/ros2/geometry2/blob/bb1ea9e39c8b5852b50cef88d67b634722e4beef/tf2_tools/setup.py","https://github.com/ros2/geometry2/blob/bb1ea9e39c8b5852b50cef88d67b634722e4beef/tf2_tools/tf2_tools/view_frames.py"],"upstreamSource":{"url":"https://github.com/ros2/geometry2/blob/bb1ea9e39c8b5852b50cef88d67b634722e4beef/tf2_tools/setup.py","status":"verified-jazzy"},"implementationUrl":"https://github.com/ros2/geometry2/blob/bb1ea9e39c8b5852b50cef88d67b634722e4beef/tf2_tools/tf2_tools/view_frames.py","additionalImplementationUrls":["https://github.com/ros2/geometry2/blob/bb1ea9e39c8b5852b50cef88d67b634722e4beef/tf2_ros_py/tf2_ros/transform_listener.py","https://github.com/ros2/geometry2/blob/bb1ea9e39c8b5852b50cef88d67b634722e4beef/tf2_ros_py/tf2_ros/buffer.py"],"reviewNote":"Graph rendering uses Graphviz; command-line options control duration and output."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

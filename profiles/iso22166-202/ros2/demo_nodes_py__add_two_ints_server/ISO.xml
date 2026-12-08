@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>add_two_ints_server</moduleName>
+  <description>Adds two integers and returns the sum.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>14</mID>
+      <mID>34</mID>
+      <mID>56</mID>
+      <mID>11</mID>
+      <mID>56</mID>
+      <mID>2E</mID>
+      <mID>58</mID>
+      <mID>93</mID>
+      <mID>AB</mID>
+      <mID>17</mID>
+      <mID>E3</mID>
+      <mID>5D</mID>
+      <mID>E8</mID>
+      <mID>68</mID>
+      <mID>A3</mID>
+      <mID>1A</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>1</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+    <serviceProfile>
+      <id>add_two_ints</id>
+      <methodList>
+        <methodName>add_two_ints</methodName>
+        <retType>example_interfaces/srv/AddTwoInts</retType>
+        <reqProvType>PROVIDED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run demo_nodes_py add_two_ints_server</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","demo_nodes_py","add_two_ints_server"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:demo_nodes_py/add_two_ints_server","moduleKind":"ros2","package":"demo_nodes_py","category":"ROS 2 examples","interfaceSummary":"Adds two integers and returns the sum.","distributionNote":"The executable is installed in the ROS 2 Jazzy reference environment.","source":{"urls":["https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_py/setup.py","https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_py/demo_nodes_py/services/add_two_ints_server.py"],"upstreamSource":{"url":"https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_py/setup.py","status":"verified-jazzy"},"implementationUrl":"https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_py/demo_nodes_py/services/add_two_ints_server.py"}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

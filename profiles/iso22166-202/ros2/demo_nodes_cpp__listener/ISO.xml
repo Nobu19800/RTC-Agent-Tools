@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>listener</moduleName>
+  <description>Receives and logs strings on chatter.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>57</mID>
+      <mID>C8</mID>
+      <mID>FF</mID>
+      <mID>BD</mID>
+      <mID>DB</mID>
+      <mID>40</mID>
+      <mID>5E</mID>
+      <mID>D7</mID>
+      <mID>8E</mID>
+      <mID>F4</mID>
+      <mID>86</mID>
+      <mID>AA</mID>
+      <mID>C5</mID>
+      <mID>0E</mID>
+      <mID>71</mID>
+      <mID>CA</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables>
+    <variable>
+      <name>chatter</name>
+      <type>std_msgs/msg/String</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run demo_nodes_cpp listener</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","demo_nodes_cpp","listener"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:demo_nodes_cpp/listener","moduleKind":"ros2","package":"demo_nodes_cpp","category":"ROS 2 examples","interfaceSummary":"Receives and logs strings on chatter.","distributionNote":"The executable is installed in the ROS 2 Jazzy reference environment.","source":{"urls":["https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/CMakeLists.txt","https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/topics/listener.cpp"],"upstreamSource":{"url":"https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/CMakeLists.txt","status":"verified-jazzy"},"implementationUrl":"https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/topics/listener.cpp"}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

@@ -242,8 +242,8 @@
         ],
         "source": {
           "repository": "RTC-Agent-Tools",
-          "path": "profiles/iso22166-202/drone-three-point/drone-service.xml",
-          "sha256": "844f873040df97114d7ae9821179ebe484716b7b723b7e295276ad66ddb4f5ca"
+          "path": "profiles/iso22166-202/drone-three-point/drone-service/ISO.xml",
+          "sha256": "e0a631b12ded92b92f6b516a75340fd2e74077d20e99397b46f4ea0b7e7508b1"
         },
         "name": "Hakoniwa Drone legacy API simulator",
         "instanceName": "drone_sim",
@@ -404,8 +404,8 @@
         ],
         "source": {
           "repository": "RTC-Agent-Tools",
-          "path": "profiles/iso22166-202/drone-three-point/visual-state-publisher.xml",
-          "sha256": "b522825674049b64765dd99c211d5346ed27c2174c2fc9a07b4b65ef8fbb59ef"
+          "path": "profiles/iso22166-202/drone-three-point/visual-state-publisher/ISO.xml",
+          "sha256": "56e871641b96b942fdedcd660ae5a723b67cb20f7a4e83320cbb21cc95f8e557"
         },
         "name": "Foundation Python Drone visual-state publisher",
         "instanceName": "drone_visual_state",
@@ -489,8 +489,8 @@
         ],
         "source": {
           "repository": "RTC-Agent-Tools",
-          "path": "profiles/iso22166-202/drone-three-point/web-bridge.xml",
-          "sha256": "a7db5356d6e702f8f2beeeffbc5f4ec2da1aadb5150427ec6fcd396d59ef41b6"
+          "path": "profiles/iso22166-202/drone-three-point/web-bridge/ISO.xml",
+          "sha256": "69f197157247c1dedc6919f5ef38a5bd48b676f59fc8cfd95295eac2693fb7ed"
         },
         "name": "Hakoniwa Core-aware fleets WebSocket bridge",
         "instanceName": "drone_websocket",
@@ -559,7 +559,7 @@
     },
     {
       "id": "threejs-viewer",
-      "type": "output",
+      "type": "rtc",
       "position": {
         "x": 1460,
         "y": 441
@@ -568,10 +568,20 @@
         "width": 215
       },
       "data": {
-        "label": "Three.js Drone Viewer",
+        "moduleKind": "hakoniwa",
         "name": "Three.js Drone Viewer",
         "instanceName": "threejs_viewer",
-        "ports": [],
+        "state": "INACTIVE",
+        "ports": [
+          {
+            "id": "visual-websocket-input",
+            "name": "Visual state",
+            "portType": "data",
+            "direction": "in",
+            "dataType": "Hakoniwa wire v2 binary frame",
+            "transport": "WebSocket"
+          }
+        ],
         "implementation": {
           "summary": "External browser viewer for the WebSocket wire v2 pose stream."
         }
@@ -628,6 +638,7 @@
       "source": "web-bridge",
       "sourceHandle": "visual-websocket-output",
       "target": "threejs-viewer",
+      "targetHandle": "visual-websocket-input",
       "label": "WebSocket · wire v2",
       "data": {
         "connectionType": "data"

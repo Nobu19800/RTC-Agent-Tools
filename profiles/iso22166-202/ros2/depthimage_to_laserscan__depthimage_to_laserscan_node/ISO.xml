@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>depthimage_to_laserscan_node</moduleName>
+  <description>Converts a camera depth image into a planar laser scan.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>58</mID>
+      <mID>63</mID>
+      <mID>8A</mID>
+      <mID>5D</mID>
+      <mID>6C</mID>
+      <mID>AD</mID>
+      <mID>57</mID>
+      <mID>D3</mID>
+      <mID>A1</mID>
+      <mID>F0</mID>
+      <mID>97</mID>
+      <mID>DF</mID>
+      <mID>74</mID>
+      <mID>6A</mID>
+      <mID>2F</mID>
+      <mID>76</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>scan_time</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>0.033</value>
+    </property>
+    <property>
+      <name>range_min</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>0.45</value>
+    </property>
+    <property>
+      <name>range_max</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>10.0</value>
+    </property>
+    <property>
+      <name>scan_height</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+      <value>1</value>
+    </property>
+    <property>
+      <name>output_frame</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"camera_depth_frame"</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>depth_camera_info</name>
+      <type>sensor_msgs/msg/CameraInfo</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>depth</name>
+      <type>sensor_msgs/msg/Image</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>scan</name>
+      <type>sensor_msgs/msg/LaserScan</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run depthimage_to_laserscan depthimage_to_laserscan_node</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","depthimage_to_laserscan","depthimage_to_laserscan_node"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:depthimage_to_laserscan/depthimage_to_laserscan_node","moduleKind":"ros2","package":"depthimage_to_laserscan","category":"Scan conversion","interfaceSummary":"Uses a depth Image and CameraInfo and publishes scan as LaserScan.","distributionNote":"The executable was verified on the upstream ros2 branch. Jazzy binary availability was not checked.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":61,"urls":["https://github.com/ros-perception/depthimage_to_laserscan"],"upstreamSource":{"url":"https://github.com/ros-perception/depthimage_to_laserscan/blob/ros2/CMakeLists.txt","status":"other-ref-registration"},"implementationUrl":"https://github.com/ros-perception/depthimage_to_laserscan/blob/79b60bf187c85d65b6002a070651d9aec4fc46ed/src/DepthImageToLaserScanROS.cpp"}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

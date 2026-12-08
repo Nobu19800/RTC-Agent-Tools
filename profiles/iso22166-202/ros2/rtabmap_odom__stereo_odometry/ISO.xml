@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>stereo_odometry</moduleName>
+  <description>Computes odometry from stereo images.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>7F</mID>
+      <mID>AF</mID>
+      <mID>1C</mID>
+      <mID>96</mID>
+      <mID>7E</mID>
+      <mID>E8</mID>
+      <mID>54</mID>
+      <mID>BE</mID>
+      <mID>88</mID>
+      <mID>DF</mID>
+      <mID>DA</mID>
+      <mID>0C</mID>
+      <mID>E6</mID>
+      <mID>E9</mID>
+      <mID>42</mID>
+      <mID>04</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables>
+    <variable>
+      <name>odom</name>
+      <type>nav_msgs/msg/Odometry</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run rtabmap_odom stereo_odometry</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","rtabmap_odom","stereo_odometry"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:rtabmap_odom/stereo_odometry","moduleKind":"ros2","package":"rtabmap_odom","category":"SLAM","interfaceSummary":"Computes odometry from stereo images.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-rtabmap-odom (0.23.7-1noble.20260903.102901).","source":{"urls":["https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_odom/src/StereoOdometryNode.cpp","https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_odom/0.23.7-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_odom/0.23.7-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_odom/src/StereoOdometryNode.cpp","binaryPackage":{"name":"ros-jazzy-rtabmap-odom","version":"0.23.7-1noble.20260903.102901","architecture":"amd64","path":"/opt/ros/jazzy/lib/rtabmap_odom/stereo_odometry","evidence":"installed-executable"},"reviewNote":"Camera subscriptions depend on the selected stereo input mode."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

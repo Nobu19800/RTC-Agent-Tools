@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>generic_laser_filter_node</moduleName>
+  <description>Applies a configurable filter chain to laser scans.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>2B</mID>
+      <mID>07</mID>
+      <mID>DD</mID>
+      <mID>FE</mID>
+      <mID>14</mID>
+      <mID>F9</mID>
+      <mID>57</mID>
+      <mID>52</mID>
+      <mID>AE</mID>
+      <mID>5F</mID>
+      <mID>03</mID>
+      <mID>E6</mID>
+      <mID>65</mID>
+      <mID>DD</mID>
+      <mID>40</mID>
+      <mID>8C</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables>
+    <variable>
+      <name>scan</name>
+      <type>sensor_msgs/msg/LaserScan</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>output</name>
+      <type>sensor_msgs/msg/LaserScan</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run laser_filters generic_laser_filter_node</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","laser_filters","generic_laser_filter_node"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:laser_filters/generic_laser_filter_node","moduleKind":"ros2","package":"laser_filters","category":"Laser processing","interfaceSummary":"Applies a configurable filter chain to laser scans.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-laser-filters (2.0.10-5noble.20261105.111804).","source":{"urls":["https://github.com/ros-perception/laser_filters/blob/959c848b34af41aef87595ec0d84631aa85f3842/src/generic_laser_filter_node.cpp","https://github.com/ros2-gbp/laser_filters-release/tree/release/jazzy/laser_filters/2.0.10-5","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/laser_filters-release/tree/release/jazzy/laser_filters/2.0.10-5","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ros-perception/laser_filters/blob/959c848b34af41aef87595ec0d84631aa85f3842/src/generic_laser_filter_node.cpp","binaryPackage":{"name":"ros-jazzy-laser-filters","version":"2.0.10-5noble.20261105.111804","architecture":"amd64","path":"/opt/ros/jazzy/lib/laser_filters/generic_laser_filter_node","evidence":"deb-archive"},"reviewNote":"A filter-chain configuration can be supplied at startup."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

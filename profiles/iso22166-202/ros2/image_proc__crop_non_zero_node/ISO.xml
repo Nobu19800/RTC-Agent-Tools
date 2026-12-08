@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>crop_non_zero_node</moduleName>
+  <description>Crops an image to the region containing nonzero pixels.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>E3</mID>
+      <mID>D4</mID>
+      <mID>2D</mID>
+      <mID>2E</mID>
+      <mID>86</mID>
+      <mID>74</mID>
+      <mID>5F</mID>
+      <mID>A0</mID>
+      <mID>B6</mID>
+      <mID>7C</mID>
+      <mID>4D</mID>
+      <mID>F5</mID>
+      <mID>B2</mID>
+      <mID>C2</mID>
+      <mID>B7</mID>
+      <mID>ED</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>image_transport</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"raw"</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>image_raw</name>
+      <type>sensor_msgs/msg/Image</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>image</name>
+      <type>sensor_msgs/msg/Image</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run image_proc crop_non_zero_node</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","image_proc","crop_non_zero_node"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:image_proc/crop_non_zero_node","moduleKind":"ros2","package":"image_proc","category":"Image processing","interfaceSummary":"Accepts and emits images.","distributionNote":"The report lists this entry for ROS 2 Jazzy.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":39,"urls":["https://github.com/ros-perception/image_pipeline/blob/rolling/image_proc/CMakeLists.txt"],"upstreamSource":{"url":"https://github.com/ros-perception/image_pipeline/blob/jazzy/image_proc/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/ros-perception/image_pipeline/blob/6c3df3099bc7b1ec92215719215c8eefd0d3aa69/image_proc/src/crop_non_zero.cpp","reviewNote":"Base topic names assume raw image transport; subscriptions may be created lazily."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

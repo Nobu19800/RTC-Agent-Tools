@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>map_assembler</moduleName>
+  <description>Assembles maps from RTAB-Map graph data.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>50</mID>
+      <mID>B0</mID>
+      <mID>C4</mID>
+      <mID>C6</mID>
+      <mID>0D</mID>
+      <mID>08</mID>
+      <mID>5B</mID>
+      <mID>0E</mID>
+      <mID>81</mID>
+      <mID>F5</mID>
+      <mID>64</mID>
+      <mID>58</mID>
+      <mID>F5</mID>
+      <mID>B0</mID>
+      <mID>BB</mID>
+      <mID>E0</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables>
+    <variable>
+      <name>mapData</name>
+      <type>rtabmap_msgs/msg/MapData</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>cloud_map</name>
+      <type>sensor_msgs/msg/PointCloud2</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run rtabmap_util map_assembler</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","rtabmap_util","map_assembler"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:rtabmap_util/map_assembler","moduleKind":"ros2","package":"rtabmap_util","category":"SLAM","interfaceSummary":"Assembles maps from RTAB-Map graph data.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-rtabmap-util (0.23.7-1noble.20260903.095812).","source":{"urls":["https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_util/src/MapAssemblerNode.cpp","https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_util/0.23.7-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/introlab/rtabmap_ros-release/tree/release/jazzy/rtabmap_util/0.23.7-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/introlab/rtabmap_ros/blob/4c6e81caf952528e4701e800e4299dcfcce19fd3/rtabmap_util/src/MapAssemblerNode.cpp","binaryPackage":{"name":"ros-jazzy-rtabmap-util","version":"0.23.7-1noble.20260903.095812","architecture":"amd64","path":"/opt/ros/jazzy/lib/rtabmap_util/map_assembler","evidence":"installed-executable"},"reviewNote":"Additional outputs depend on configuration and demand."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

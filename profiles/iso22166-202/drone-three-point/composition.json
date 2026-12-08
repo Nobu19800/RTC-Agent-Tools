@@ -1,12 +1,12 @@
 {
   "target_standard": "ISO 22166-202:2025",
-  "namespace": "urn:hakoniwa:iso22166-202:mapping:0.1",
-  "conformance": "not-assessed; local mapping draft",
+  "namespace": "",
+  "conformance": "not-assessed",
   "modules": [
     {
       "id": "drone-service",
       "module_id": "urn:uuid:e44b31c4-d7bc-5e79-8e5c-f7460fed3692",
-      "file": "drone-service.xml",
+      "file": "drone-service/ISO.xml",
       "catalog_references": [
         {
           "component_id": "hakoniwa-drone-core",
@@ -19,7 +19,7 @@
     {
       "id": "position-command",
       "module_id": "urn:uuid:2ce04029-db39-5a07-b294-1ff81b0a79fb",
-      "file": "position-command.xml",
+      "file": "position-command/ISO.xml",
       "catalog_references": [
         {
           "component_id": "hakoniwa-drone-core",
@@ -32,7 +32,7 @@
     {
       "id": "visual-state-publisher",
       "module_id": "urn:uuid:24dba563-7140-5c7e-a61c-8b273e3c0555",
-      "file": "visual-state-publisher.xml",
+      "file": "visual-state-publisher/ISO.xml",
       "catalog_references": [
         {
           "component_id": "hakoniwa-drone-core",
@@ -45,7 +45,7 @@
     {
       "id": "web-bridge",
       "module_id": "urn:uuid:02b8eb49-33b4-5dd2-9332-6dc57542e212",
-      "file": "web-bridge.xml",
+      "file": "web-bridge/ISO.xml",
       "catalog_references": [
         {
           "component_id": "hakoniwa-pdu-bridge-core",

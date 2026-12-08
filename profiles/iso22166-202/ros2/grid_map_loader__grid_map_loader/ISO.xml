@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>grid_map_loader</moduleName>
+  <description>Loads a recorded grid map and publishes it.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>D1</mID>
+      <mID>8E</mID>
+      <mID>BB</mID>
+      <mID>5B</mID>
+      <mID>40</mID>
+      <mID>47</mID>
+      <mID>52</mID>
+      <mID>0C</mID>
+      <mID>BE</mID>
+      <mID>48</mID>
+      <mID>8B</mID>
+      <mID>5C</mID>
+      <mID>5A</mID>
+      <mID>3F</mID>
+      <mID>D9</mID>
+      <mID>A8</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>bag_topic</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"/grid_map"</value>
+    </property>
+    <property>
+      <name>publish_topic</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"/grid_map"</value>
+    </property>
+    <property>
+      <name>file_path</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>""</value>
+    </property>
+    <property>
+      <name>duration</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>5.0</value>
+    </property>
+    <property>
+      <name>qos_transient_local</name>
+      <type>boolean</type>
+      <immutable>false</immutable>
+      <value>true</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>/grid_map</name>
+      <type>grid_map_msgs/msg/GridMap</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run grid_map_loader grid_map_loader</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","grid_map_loader","grid_map_loader"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:grid_map_loader/grid_map_loader","moduleKind":"ros2","package":"grid_map_loader","category":"Grid mapping","interfaceSummary":"Loads a recorded grid map and publishes it.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-grid-map-loader (2.2.2-2noble.20261105.150836).","source":{"urls":["https://github.com/ANYbotics/grid_map/blob/d9614992e36c66d3fe67d9125ca105a0a47676fe/grid_map_loader/src/GridMapLoader.cpp","https://github.com/ros2-gbp/grid_map-release/tree/release/jazzy/grid_map_loader/2.2.2-2","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/grid_map-release/tree/release/jazzy/grid_map_loader/2.2.2-2","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ANYbotics/grid_map/blob/d9614992e36c66d3fe67d9125ca105a0a47676fe/grid_map_loader/src/GridMapLoader.cpp","binaryPackage":{"name":"ros-jazzy-grid-map-loader","version":"2.2.2-2noble.20261105.150836","architecture":"amd64","path":"/opt/ros/jazzy/lib/grid_map_loader/grid_map_loader","evidence":"deb-archive"},"reviewNote":"A map file path is required."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

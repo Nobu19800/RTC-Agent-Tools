@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>static_bridge</moduleName>
+  <description>Bridges a predefined set of Gazebo Transport and ROS 2 topics.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>56</mID>
+      <mID>DD</mID>
+      <mID>DC</mID>
+      <mID>26</mID>
+      <mID>C3</mID>
+      <mID>92</mID>
+      <mID>51</mID>
+      <mID>C5</mID>
+      <mID>9A</mID>
+      <mID>19</mID>
+      <mID>F9</mID>
+      <mID>D0</mID>
+      <mID>8D</mID>
+      <mID>FF</mID>
+      <mID>BA</mID>
+      <mID>0D</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run ros_gz_bridge static_bridge</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","ros_gz_bridge","static_bridge"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:ros_gz_bridge/static_bridge","moduleKind":"ros2","package":"ros_gz_bridge","category":"Simulation","interfaceSummary":"Bridges a predefined set of Gazebo Transport and ROS 2 topics.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-ros-gz-bridge (1.0.24-1noble.20260905.070149).","source":{"urls":["https://github.com/gazebosim/ros_gz","https://github.com/ros2-gbp/ros_ign-release/tree/release/jazzy/ros_gz_bridge/1.0.24-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/ros_ign-release/tree/release/jazzy/ros_gz_bridge/1.0.24-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/gazebosim/ros_gz","binaryPackage":{"name":"ros-jazzy-ros-gz-bridge","version":"1.0.24-1noble.20260905.070149","architecture":"amd64","path":"/opt/ros/jazzy/lib/ros_gz_bridge/static_bridge","evidence":"installed-executable"},"reviewNote":"Requires a compatible Gazebo system. No fixed interfaces are listed for this entry; inspect the runtime configuration."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

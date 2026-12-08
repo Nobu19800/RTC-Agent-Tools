@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>Hakoniwa Core-aware fleets WebSocket bridge</moduleName>
+  <description>Registered bridge that forwards only the selected visual-state PDU from shared memory to WebSocket.</description>
+  <manufacturer>hakoniwalab/hakoniwa-pdu-bridge-core; legal manufacturer not verified</manufacturer>
+  <examples>Validated Windows 11 + WSL2 three-point simulated Drone composition</examples>
+  <idnType>
+    <moduleID>
+      <mID>02</mID>
+      <mID>B8</mID>
+      <mID>EB</mID>
+      <mID>49</mID>
+      <mID>33</mID>
+      <mID>B4</mID>
+      <mID>5D</mID>
+      <mID>D2</mID>
+      <mID>93</mID>
+      <mID>32</mID>
+      <mID>6D</mID>
+      <mID>C5</mID>
+      <mID>75</mID>
+      <mID>42</mID>
+      <mID>E2</mID>
+      <mID>12</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables>
+    <variable>
+      <description>One drone, one chunk. Fixed channel capacity; unused tail is padded.</description>
+      <name>visual-array-input</name>
+      <type>hako_msgs/DroneVisualStateArray</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"robot":"DroneVisualStatePublisher","capacityBytes":32768,"transport":"Hakoniwa mmap PDU","pduName":"drone_visual_state_array_0","fields":[{"name":"sequence_id","dataType":"uint32","unit":"","description":"Packet sequence"},{"name":"chunk_index/chunk_count/start_index/valid_count","dataType":"uint32[4]","unit":"","description":"Chunk and valid-element descriptors"},{"name":"drones[].x/y/z","dataType":"float32[3]","unit":"m","description":"Drone positions"},{"name":"drones[].roll/pitch/yaw","dataType":"float32[3]","unit":"rad","description":"Drone attitudes"},{"name":"drones[].pwm_duty","dataType":"float32[]","unit":"","description":"Four values are zero in this local Python adapter; not rotor telemetry"}],"channelId":0}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <description>Contains DroneVisualStatePublisher.drone_visual_state_array_0. Browser client URI ws://127.0.0.1:8765. Observed total frame size 33072 bytes in the earlier viewer test; payload channel capacity 32768 bytes.</description>
+      <name>visual-websocket-output</name>
+      <type>Hakoniwa wire v2 binary frame</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"WebSocket","fields":[]}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>1</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+    <serviceProfile>
+      <id>visual-state-forwarding</id>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"configured bridge connection","description":"Core-aware input endpoint to WebSocket server output; no browser-to-Drone control link in this configuration."}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>${FOUNDATION_ROOT}/install/bin/hakoniwa-pdu-web-bridge</exeFileURL>
+      <shellCmd>'${FOUNDATION_ROOT}/install/bin/hakoniwa-pdu-web-bridge' --config-root '${RECIPE_ROOT}/config/assets/web_bridge_fleets' --node-name web_bridge_fleets_node1 --delta-time-step-usec 20000 --enable-ondemand</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"workingDirectory":"${RECIPE_ROOT}","environment":{"HAKO_CONFIG_PATH":"${RECIPE_ROOT}/config/cpp_core_config.json","HAKO_PROFILE_SERVICE_CLIENT":"0","PYTHONUNBUFFERED":"1"},"pathReferences":{"${RECIPE_ROOT}":"Resolved recipe runtime root supplied by the deployment environment","${FOUNDATION_ROOT}":"Selected compatible Foundation root supplied by the deployment environment","${DRONE_ROOT}":"Compatible Drone distribution root supplied by the deployment environment","${BUSINESS_PACK_ROOT}":"Business Pack checkout root supplied by the deployment environment"},"dependencies":["visual-state-publisher"],"arguments":["--config-root","${RECIPE_ROOT}/config/assets/web_bridge_fleets","--node-name","web_bridge_fleets_node1","--delta-time-step-usec","20000","--enable-ondemand"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"hakoniwa.drone-three-point.web-bridge","id":"web-bridge","moduleKind":"hakoniwa","catalogReferences":[{"componentId":"hakoniwa-pdu-bridge-core","path":"catalog/components/hakoniwa-pdu-bridge-core.yaml","relationship":"implementation-profile","description":"Tested Core-aware fleets WebSocket forwarding profile."}],"properties":{"stepUsec":"20000","transferPolicy":"ticker 20 ms","webSocketPort":"8765","wireVersion":"v2","onDemand":"true"},"status":{"description":"Declared states/observations, not a live status snapshot or a newly implemented status service.","states":["Registered","Waiting for Core start","Forwarding","Client connected/disconnected"]},"requirements":["Windows 11 host; Ubuntu 24.04 WSL2 x86_64 execution","Shared compatible Foundation Core / PDU definitions / isolated mmap domain","One Conductor owned by Drone service; do not start a second owner","Launcher before_start asset; hako-cmd start begins simulation time"],"constraints":["No authentication, TLS or Internet-facing deployment was validated.","Client uses loopback; the provided server config only specifies port, so loopback-only server binding is not asserted.","Does not generate pose or simulate Drone dynamics."],"modelling":"Static integration datasheet for the tested profile; no safety certification, formal model or timing guarantee is claimed.","evidence":{"sources":[{"sha256":"cd63475647c28bf17ff8c21fee1f99c266c7b1552981e6645d77c4bef046f5bf","description":"catalog/components/hakoniwa-pdu-bridge-core.yaml"},{"sha256":"1622ef1bffe8b9fffb2d2aac1478903902494c3018c0611b69b602588f737c46","description":"docs/validation/drone-three-point-pdu-2026-10-30/launcher.json"},{"sha256":"991db46e8a67389f4c9960d5acb7695c6ea4db802ae674054ec5ce10386f2b5f","description":"docs/validation/drone-three-point-pdu-2026-10-30.md"}],"verification":["Registration, PDU movement and/or composition evidence is scoped to the cited local tests. Full declared interface coverage is not claimed."],"conformance":["ISO Annex B exact tags, types, cardinalities and official XSD validation remain unverified."]},"source":{"repository":"RTC-Agent-Tools"}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

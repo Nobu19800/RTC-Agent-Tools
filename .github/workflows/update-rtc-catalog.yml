@@ -1,4 +1,4 @@
-name: Update RTC Catalog
+name: Update Module Catalogs
 
 on:
   workflow_dispatch:
@@ -34,17 +34,27 @@ jobs:
         run: |
           python scripts/build_rtc_catalog.py
 
-      - name: Commit catalog
+      - name: Discover ISO SIM profiles and rebuild ROS 2 and Hakoniwa catalogs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/collect_iso_profiles.py
+          python scripts/build_ros2_catalog.py
+          python scripts/build_hakoniwa_catalog.py
+          python scripts/build_ros2_catalog.py --check
+          python scripts/build_hakoniwa_catalog.py --check
+
+      - name: Commit catalogs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add catalog/rtc_catalog.json
+          git add catalog/rtc_catalog.json catalog/ros2_catalog.json catalog/hakoniwa_catalog.json profiles/iso22166-202
 
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "Update RTC catalog"
+            git commit -m "Update module catalogs"
 
             git fetch origin main
             git rebase origin/main

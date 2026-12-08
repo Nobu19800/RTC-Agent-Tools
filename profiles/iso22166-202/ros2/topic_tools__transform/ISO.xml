@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>transform</moduleName>
+  <description>Computes and republishes transformed values from an input topic.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>0E</mID>
+      <mID>4F</mID>
+      <mID>30</mID>
+      <mID>BC</mID>
+      <mID>B2</mID>
+      <mID>FA</mID>
+      <mID>51</mID>
+      <mID>EC</mID>
+      <mID>9C</mID>
+      <mID>97</mID>
+      <mID>9B</mID>
+      <mID>88</mID>
+      <mID>81</mID>
+      <mID>97</mID>
+      <mID>32</mID>
+      <mID>DE</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run topic_tools transform</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","topic_tools","transform"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:topic_tools/transform","moduleKind":"ros2","package":"topic_tools","category":"Topic utility","interfaceSummary":"Reads a configured topic and publishes transformed values.","distributionNote":"The report lists this entry for ROS 2 Jazzy.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":75,"urls":["https://github.com/ros-tooling/topic_tools"],"upstreamSource":{"url":"https://github.com/ros-tooling/topic_tools/blob/jazzy/topic_tools/topic_tools/setup.cfg","status":"jazzy-registration"},"implementationUrl":"https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/topic_tools/transform.py","reviewNote":"Source and destination topic/type are configuration-driven. No static parameter declaration with a confirmed type or literal default was captured by this review."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

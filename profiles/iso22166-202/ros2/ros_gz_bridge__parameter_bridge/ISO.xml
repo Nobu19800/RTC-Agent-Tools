@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>parameter_bridge</moduleName>
+  <description>Bridges configured topics and services between Gazebo Transport and ROS 2.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>AA</mID>
+      <mID>BC</mID>
+      <mID>D1</mID>
+      <mID>7C</mID>
+      <mID>6D</mID>
+      <mID>E6</mID>
+      <mID>55</mID>
+      <mID>63</mID>
+      <mID>99</mID>
+      <mID>AC</mID>
+      <mID>38</mID>
+      <mID>99</mID>
+      <mID>A1</mID>
+      <mID>26</mID>
+      <mID>C9</mID>
+      <mID>E4</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>lazy</name>
+      <type>bool</type>
+      <immutable>false</immutable>
+      <value>false</value>
+    </property>
+    <property>
+      <name>subscription_heartbeat</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+      <value>1000</value>
+    </property>
+    <property>
+      <name>config_file</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>""</value>
+    </property>
+    <property>
+      <name>expand_gz_topic_names</name>
+      <type>bool</type>
+      <immutable>false</immutable>
+      <value>false</value>
+    </property>
+    <property>
+      <name>override_timestamps_with_wall_time</name>
+      <type>bool</type>
+      <immutable>false</immutable>
+      <value>false</value>
+    </property>
+    <property>
+      <name>override_frame_id</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>""</value>
+    </property>
+  </properties>
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run ros_gz_bridge parameter_bridge</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","ros_gz_bridge","parameter_bridge"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:ros_gz_bridge/parameter_bridge","moduleKind":"ros2","package":"ros_gz_bridge","category":"Simulation bridge","interfaceSummary":"Bridge mappings specify the ROS and Gazebo types and direction. A common example bridges simulation clock data from Gazebo to ROS.","distributionNote":"The report identifies Gazebo Harmonic as the default binary pairing for Jazzy. Verify the installed combination.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":88,"urls":["https://github.com/gazebosim/ros_gz/tree/jazzy/ros_gz_bridge"],"upstreamSource":{"url":"https://github.com/gazebosim/ros_gz/blob/jazzy/ros_gz_bridge/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/gazebosim/ros_gz/blob/98b83c5a075f350c143b3b403fc4482ebed180c0/ros_gz_bridge/ros_gz_bridge/actions/ros_gz_bridge.py","additionalImplementationUrls":["https://github.com/gazebosim/ros_gz/blob/98b83c5a075f350c143b3b403fc4482ebed180c0/ros_gz_bridge/src/parameter_bridge.cpp","https://github.com/gazebosim/ros_gz/blob/98b83c5a075f350c143b3b403fc4482ebed180c0/ros_gz_bridge/src/ros_gz_bridge.cpp"],"reviewNote":"ROS and Gazebo topic/service names and types come from bridge arguments or configuration."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

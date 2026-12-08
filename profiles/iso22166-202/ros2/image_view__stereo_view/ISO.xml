@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>stereo_view</moduleName>
+  <description>Displays stereo image streams.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>67</mID>
+      <mID>63</mID>
+      <mID>51</mID>
+      <mID>42</mID>
+      <mID>34</mID>
+      <mID>76</mID>
+      <mID>52</mID>
+      <mID>DA</mID>
+      <mID>9E</mID>
+      <mID>DA</mID>
+      <mID>53</mID>
+      <mID>12</mID>
+      <mID>A4</mID>
+      <mID>33</mID>
+      <mID>B0</mID>
+      <mID>0E</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>autosize</name>
+      <type>bool</type>
+      <immutable>false</immutable>
+      <value>true</value>
+    </property>
+    <property>
+      <name>filename_format</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"frame%04i.jpg"</value>
+    </property>
+    <property>
+      <name>image_transport</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"raw"</value>
+    </property>
+    <property>
+      <name>queue_size</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+      <value>5</value>
+    </property>
+    <property>
+      <name>approximate_sync</name>
+      <type>bool</type>
+      <immutable>false</immutable>
+      <value>false</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>stereo/left/image</name>
+      <type>sensor_msgs/msg/Image</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>stereo/right/image</name>
+      <type>sensor_msgs/msg/Image</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>stereo/disparity</name>
+      <type>stereo_msgs/msg/DisparityImage</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run image_view stereo_view</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","image_view","stereo_view"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:image_view/stereo_view","moduleKind":"ros2","package":"image_view","category":"Visualization","interfaceSummary":"Subscribes to stereo images. See the selected source for synchronization and additional inputs.","distributionNote":"The report lists this entry for ROS 2 Jazzy.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":55,"urls":["https://github.com/ros-perception/image_pipeline/blob/rolling/image_view/CMakeLists.txt"],"upstreamSource":{"url":"https://github.com/ros-perception/image_pipeline/blob/jazzy/image_view/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/ros-perception/image_pipeline/blob/6c3df3099bc7b1ec92215719215c8eefd0d3aa69/image_view/src/stereo_view.cpp","additionalImplementationUrls":["https://github.com/ros-perception/image_pipeline/blob/6c3df3099bc7b1ec92215719215c8eefd0d3aa69/image_view/src/stereo_view_node.cpp"]}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

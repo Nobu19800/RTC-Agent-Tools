@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>disparity_node</moduleName>
+  <description>Computes a disparity image from depth and camera calibration.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>67</mID>
+      <mID>35</mID>
+      <mID>82</mID>
+      <mID>9B</mID>
+      <mID>61</mID>
+      <mID>F3</mID>
+      <mID>5A</mID>
+      <mID>33</mID>
+      <mID>99</mID>
+      <mID>4C</mID>
+      <mID>41</mID>
+      <mID>EC</mID>
+      <mID>9D</mID>
+      <mID>71</mID>
+      <mID>C8</mID>
+      <mID>88</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>image_transport</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"raw"</value>
+    </property>
+    <property>
+      <name>queue_size</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+      <value>5</value>
+    </property>
+    <property>
+      <name>min_range</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>0.0</value>
+    </property>
+    <property>
+      <name>max_range</name>
+      <type>double</type>
+      <immutable>false</immutable>
+    </property>
+    <property>
+      <name>delta_d</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>0.125</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>left/disparity</name>
+      <type>stereo_msgs/msg/DisparityImage</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>left/image_rect</name>
+      <type>sensor_msgs/msg/Image</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>right/camera_info</name>
+      <type>sensor_msgs/msg/CameraInfo</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run depth_image_proc disparity_node</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","depth_image_proc","disparity_node"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:depth_image_proc/disparity_node","moduleKind":"ros2","package":"depth_image_proc","category":"Depth imaging","interfaceSummary":"Takes depth Image and CameraInfo and publishes a DisparityImage.","distributionNote":"The report lists this entry for ROS 2 Jazzy.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":43,"urls":["https://github.com/ros-perception/image_pipeline/blob/rolling/depth_image_proc/CMakeLists.txt"],"upstreamSource":{"url":"https://github.com/ros-perception/image_pipeline/blob/jazzy/depth_image_proc/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/ros-perception/image_pipeline/blob/6c3df3099bc7b1ec92215719215c8eefd0d3aa69/depth_image_proc/src/disparity.cpp","reviewNote":"Base topic names assume raw image transport; subscriptions may be created lazily."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

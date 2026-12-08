@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>add_two_ints_client</moduleName>
+  <description>Calls the integer addition service.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>81</mID>
+      <mID>FB</mID>
+      <mID>FC</mID>
+      <mID>CA</mID>
+      <mID>73</mID>
+      <mID>73</mID>
+      <mID>5E</mID>
+      <mID>64</mID>
+      <mID>9E</mID>
+      <mID>E6</mID>
+      <mID>DC</mID>
+      <mID>43</mID>
+      <mID>8A</mID>
+      <mID>E1</mID>
+      <mID>BF</mID>
+      <mID>29</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>1</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+    <serviceProfile>
+      <id>add_two_ints</id>
+      <methodList>
+        <methodName>add_two_ints</methodName>
+        <retType>example_interfaces/srv/AddTwoInts</retType>
+        <reqProvType>REQUIRED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service","role":"client"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run demo_nodes_cpp add_two_ints_client</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","demo_nodes_cpp","add_two_ints_client"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:demo_nodes_cpp/add_two_ints_client","moduleKind":"ros2","package":"demo_nodes_cpp","category":"ROS 2 examples","interfaceSummary":"Calls the integer addition service.","distributionNote":"The executable is installed in the ROS 2 Jazzy reference environment.","source":{"urls":["https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/CMakeLists.txt","https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/services/add_two_ints_client.cpp"],"upstreamSource":{"url":"https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/CMakeLists.txt","status":"verified-jazzy"},"implementationUrl":"https://github.com/ros2/demos/blob/37e25e0dece32f972b3cc8677b6aab3e891a9365/demo_nodes_cpp/src/services/add_two_ints_client.cpp"}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

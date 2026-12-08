@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>laserscan_to_pointcloud_node</moduleName>
+  <description>Projects a planar laser scan into a point cloud.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>22</mID>
+      <mID>FA</mID>
+      <mID>C4</mID>
+      <mID>38</mID>
+      <mID>CB</mID>
+      <mID>E0</mID>
+      <mID>55</mID>
+      <mID>35</mID>
+      <mID>97</mID>
+      <mID>A5</mID>
+      <mID>3B</mID>
+      <mID>01</mID>
+      <mID>1F</mID>
+      <mID>D0</mID>
+      <mID>EB</mID>
+      <mID>0F</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>target_frame</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>""</value>
+    </property>
+    <property>
+      <name>transform_tolerance</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>0.01</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>cloud</name>
+      <type>sensor_msgs/msg/PointCloud2</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>scan_in</name>
+      <type>sensor_msgs/msg/LaserScan</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run pointcloud_to_laserscan laserscan_to_pointcloud_node</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","pointcloud_to_laserscan","laserscan_to_pointcloud_node"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:pointcloud_to_laserscan/laserscan_to_pointcloud_node","moduleKind":"ros2","package":"pointcloud_to_laserscan","category":"Scan conversion","interfaceSummary":"Subscribes to scan_in as LaserScan and publishes cloud as PointCloud2. Can use TF.","distributionNote":"The executable was verified on the Humble branch. Jazzy binary availability was not checked.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":60,"urls":["https://github.com/ros-perception/pointcloud_to_laserscan"],"upstreamSource":{"url":"https://github.com/ros-perception/pointcloud_to_laserscan/blob/humble/CMakeLists.txt","status":"other-ref-registration"},"implementationUrl":"https://github.com/ros-perception/pointcloud_to_laserscan/blob/59bf996fb3ee7db0026a5cd3ce0d2a39d2e602ea/src/laserscan_to_pointcloud_node.cpp","reviewNote":"The input subscription starts when the output has a subscriber."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

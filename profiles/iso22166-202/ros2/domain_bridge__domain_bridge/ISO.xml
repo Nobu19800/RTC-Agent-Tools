@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>domain_bridge</moduleName>
+  <description>Bridges selected topics across ROS domain IDs.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>7C</mID>
+      <mID>F6</mID>
+      <mID>87</mID>
+      <mID>66</mID>
+      <mID>3A</mID>
+      <mID>3F</mID>
+      <mID>57</mID>
+      <mID>EB</mID>
+      <mID>B8</mID>
+      <mID>2C</mID>
+      <mID>B9</mID>
+      <mID>8A</mID>
+      <mID>C0</mID>
+      <mID>A6</mID>
+      <mID>D6</mID>
+      <mID>6F</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run domain_bridge domain_bridge</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","domain_bridge","domain_bridge"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:domain_bridge/domain_bridge","moduleKind":"ros2","package":"domain_bridge","category":"Communication","interfaceSummary":"Topic names, types, and domain IDs are configured for each bridge.","distributionNote":"Jazzy availability was not confirmed in the report. Check supported dependencies and package availability for the target system.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":81,"urls":["https://github.com/ros2/domain_bridge"],"upstreamSource":{"url":"https://github.com/ros2/domain_bridge/blob/main/CMakeLists.txt","status":"other-ref-registration"},"implementationUrl":"https://github.com/ros2/domain_bridge/blob/75cdfae6d920a6b62284c22413344b42d06f14f2/src/domain_bridge/domain_bridge.cpp","additionalImplementationUrls":["https://github.com/ros2/domain_bridge/blob/75cdfae6d920a6b62284c22413344b42d06f14f2/src/domain_bridge.cpp"],"reviewNote":"Bridge topics and types are defined by configuration for each pair of ROS domains. No static parameter declaration with a confirmed type or literal default was captured by this review."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

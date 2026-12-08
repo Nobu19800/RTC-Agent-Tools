@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>draw_square</moduleName>
+  <description>Drives the turtle in a square.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>B5</mID>
+      <mID>E3</mID>
+      <mID>D2</mID>
+      <mID>8A</mID>
+      <mID>41</mID>
+      <mID>78</mID>
+      <mID>5B</mID>
+      <mID>38</mID>
+      <mID>A2</mID>
+      <mID>11</mID>
+      <mID>09</mID>
+      <mID>9B</mID>
+      <mID>51</mID>
+      <mID>D0</mID>
+      <mID>3A</mID>
+      <mID>D4</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables>
+    <variable>
+      <name>turtle1/pose</name>
+      <type>turtlesim/msg/Pose</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>turtle1/cmd_vel</name>
+      <type>geometry_msgs/msg/Twist</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>1</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+    <serviceProfile>
+      <id>reset</id>
+      <methodList>
+        <methodName>reset</methodName>
+        <retType>std_srvs/srv/Empty</retType>
+        <reqProvType>REQUIRED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service","role":"client"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run turtlesim draw_square</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","turtlesim","draw_square"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:turtlesim/draw_square","moduleKind":"ros2","package":"turtlesim","category":"Tutorials","interfaceSummary":"Resets the simulator, reads the turtle pose, and publishes velocity commands.","distributionNote":"ROS 2 Jazzy package ros-jazzy-turtlesim. Start the simulator before this node so the reset service is available.","source":{"urls":["https://github.com/ros/ros_tutorials/tree/c83136eb8d0d3ed52eb0906183dd86ca309a4ed2/turtlesim"],"upstreamSource":{"url":"https://github.com/ros/ros_tutorials/blob/c83136eb8d0d3ed52eb0906183dd86ca309a4ed2/turtlesim/CMakeLists.txt","status":"verified"},"implementationUrl":"https://github.com/ros/ros_tutorials/blob/c83136eb8d0d3ed52eb0906183dd86ca309a4ed2/turtlesim/tutorials/draw_square.cpp"}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>grid_map_visualization</moduleName>
+  <description>Converts grid-map layers into configured visualization messages.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>51</mID>
+      <mID>A0</mID>
+      <mID>BF</mID>
+      <mID>8E</mID>
+      <mID>36</mID>
+      <mID>E7</mID>
+      <mID>5F</mID>
+      <mID>B3</mID>
+      <mID>BC</mID>
+      <mID>63</mID>
+      <mID>6F</mID>
+      <mID>B4</mID>
+      <mID>3A</mID>
+      <mID>DA</mID>
+      <mID>85</mID>
+      <mID>91</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>grid_map_topic</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"/grid_map"</value>
+    </property>
+    <property>
+      <name>activity_check_rate</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>2.0</value>
+    </property>
+    <property>
+      <name>transient_local</name>
+      <type>boolean</type>
+      <immutable>false</immutable>
+      <value>false</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>/grid_map</name>
+      <type>grid_map_msgs/msg/GridMap</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run grid_map_visualization grid_map_visualization</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","grid_map_visualization","grid_map_visualization"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:grid_map_visualization/grid_map_visualization","moduleKind":"ros2","package":"grid_map_visualization","category":"Grid mapping","interfaceSummary":"Converts grid-map layers into configured visualization messages.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-grid-map-visualization (2.2.2-2noble.20261105.143322).","source":{"urls":["https://github.com/ANYbotics/grid_map/blob/d9614992e36c66d3fe67d9125ca105a0a47676fe/grid_map_visualization/src/GridMapVisualization.cpp","https://github.com/ros2-gbp/grid_map-release/tree/release/jazzy/grid_map_visualization/2.2.2-2","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/grid_map-release/tree/release/jazzy/grid_map_visualization/2.2.2-2","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ANYbotics/grid_map/blob/d9614992e36c66d3fe67d9125ca105a0a47676fe/grid_map_visualization/src/GridMapVisualization.cpp","binaryPackage":{"name":"ros-jazzy-grid-map-visualization","version":"2.2.2-2noble.20261105.143322","architecture":"amd64","path":"/opt/ros/jazzy/lib/grid_map_visualization/grid_map_visualization","evidence":"deb-archive"},"reviewNote":"Output topics and types depend on the configured visualization plugins."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

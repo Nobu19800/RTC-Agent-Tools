@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>relay_field</moduleName>
+  <description>Republishes a selected field from messages on an input topic.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>DD</mID>
+      <mID>A0</mID>
+      <mID>85</mID>
+      <mID>80</mID>
+      <mID>5E</mID>
+      <mID>ED</mID>
+      <mID>55</mID>
+      <mID>A5</mID>
+      <mID>9E</mID>
+      <mID>0B</mID>
+      <mID>C4</mID>
+      <mID>60</mID>
+      <mID>2E</mID>
+      <mID>61</mID>
+      <mID>5D</mID>
+      <mID>FA</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run topic_tools relay_field</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","topic_tools","relay_field"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:topic_tools/relay_field","moduleKind":"ros2","package":"topic_tools","category":"Topic utility","interfaceSummary":"Reads a field of a configured message and publishes the result.","distributionNote":"The report lists this entry for ROS 2 Jazzy.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":74,"urls":["https://github.com/ros-tooling/topic_tools"],"upstreamSource":{"url":"https://github.com/ros-tooling/topic_tools/blob/jazzy/topic_tools/topic_tools/setup.cfg","status":"jazzy-registration"},"implementationUrl":"https://github.com/ros-tooling/topic_tools/blob/462af78b06ad8baafc27ce09cb3dfee96421cfab/topic_tools/topic_tools/relay_field.py","reviewNote":"Source and destination topic/type are configuration-driven. No static parameter declaration with a confirmed type or literal default was captured by this review."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

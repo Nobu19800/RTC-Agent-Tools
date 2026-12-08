@@ -1,12 +1,16 @@
 """Import the supplied 100-node report and build a ROS 2 catalog from XML."""
 
 import argparse
+
 import hashlib
 import json
 import re
 import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+from discovered_iso_profiles import discovered_records
+from iso_profile import read_profile as read_sim, render_profile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -189,8 +193,7 @@ def profile_document(entry, report_name, digest, categories, translations, revie
     ) + b"\n"
 
 
-def read_profile(path):
-    data = path.read_bytes()
+def read_report_profile(data, path):
     module = ET.fromstring(data)
     if module.tag != tag("Module") or module.get("targetStandard") != STANDARD:
         raise ValueError(f"Unexpected profile format: {path.name}")
@@ -238,8 +241,6 @@ def read_profile(path):
             "arguments": [item.text for item in module.findall(f"{tag('ExecutableForm')}/{tag('Argument')}")],
         },
         "source": {
-            "profilePath": path.relative_to(ROOT).as_posix(),
-            "profileSha256": sha256(data),
             **({"report": report.text, "reportSha256": report.attrib["sha256"],
                 "reportRow": int(report.attrib["row"])} if report is not None else {}),
             "urls": [item.text for item in module.findall(f"{tag('Evidence')}/{tag('Source')}")],
@@ -261,6 +262,13 @@ def read_profile(path):
     }
 
 
+def read_profile(path):
+    raw = path.read_bytes()
+    node = read_sim(raw)
+    node["source"].update(profilePath=path.relative_to(ROOT).as_posix(), profileSha256=sha256(raw))
+    return node
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -277,13 +285,18 @@ def main():
                         for entry in entries)
         PROFILE_DIR.mkdir(parents=True, exist_ok=True)
         for name, content in profiles.items():
-            (PROFILE_DIR / name).write_bytes(content)
-    profiles = [read_profile(path) for path in PROFILE_DIR.glob("*.xml")]
+            legacy_path = Path(name)
+            path = PROFILE_DIR / legacy_path.stem / "ISO.xml"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(render_profile(read_report_profile(content, legacy_path)))
+    profiles = [read_profile(path) for path in sorted(PROFILE_DIR.glob("*/ISO.xml"))]
     report_nodes = sorted((node for node in profiles if "reportRow" in node["source"]),
                           key=lambda node: node["source"]["reportRow"])
     standalone_nodes = sorted((node for node in profiles if "reportRow" not in node["source"]),
                               key=lambda node: node["catalogId"])
     nodes = report_nodes + standalone_nodes
+    curated = {node["catalogId"] for node in nodes}
+    nodes.extend(node for node in discovered_records(ROOT, "ros2") if node["catalogId"] not in curated)
     if [node["source"]["reportRow"] for node in report_nodes] != list(range(1, 101)):
         parser.error("Expected a complete set of report rows 1 through 100")
     for key in ("catalogId", "moduleId"):

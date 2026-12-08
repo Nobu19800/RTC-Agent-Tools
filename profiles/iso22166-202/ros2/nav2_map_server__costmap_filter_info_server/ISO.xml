@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>costmap_filter_info_server</moduleName>
+  <description>Publishes costmap filter metadata for keepout or speed filters.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>B3</mID>
+      <mID>97</mID>
+      <mID>D2</mID>
+      <mID>6E</mID>
+      <mID>46</mID>
+      <mID>97</mID>
+      <mID>5B</mID>
+      <mID>A5</mID>
+      <mID>A4</mID>
+      <mID>8D</mID>
+      <mID>41</mID>
+      <mID>25</mID>
+      <mID>32</mID>
+      <mID>7C</mID>
+      <mID>71</mID>
+      <mID>1E</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>filter_info_topic</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"costmap_filter_info"</value>
+    </property>
+    <property>
+      <name>type</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+      <value>0</value>
+    </property>
+    <property>
+      <name>mask_topic</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"filter_mask"</value>
+    </property>
+    <property>
+      <name>base</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>0.0</value>
+    </property>
+    <property>
+      <name>multiplier</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>1.0</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>costmap_filter_info</name>
+      <type>nav2_msgs/msg/CostmapFilterInfo</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run nav2_map_server costmap_filter_info_server</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","nav2_map_server","costmap_filter_info_server"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:nav2_map_server/costmap_filter_info_server","moduleKind":"ros2","package":"nav2_map_server","category":"Nav2","interfaceSummary":"Publishes CostmapFilterInfo pointing to the associated mask topic.","distributionNote":"The report lists Jazzy support. Verify the filter configuration file format.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":14,"urls":["https://github.com/ros-navigation/navigation2/tree/jazzy/nav2_map_server"],"upstreamSource":{"url":"https://github.com/ros-navigation/navigation2/blob/jazzy/nav2_map_server/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/ros-navigation/navigation2/blob/c7046550547d382a5186d106b0895eda02485d7c/nav2_map_server/src/costmap_filter_info/costmap_filter_info_server.cpp","reviewNote":"The topic name follows filter_info_topic. The mask topic is advertised in the data, not subscribed by this server."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>buffer_server</moduleName>
+  <description>Serves transform lookups from a TF buffer.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>50</mID>
+      <mID>A4</mID>
+      <mID>9D</mID>
+      <mID>1B</mID>
+      <mID>B6</mID>
+      <mID>E2</mID>
+      <mID>5F</mID>
+      <mID>D5</mID>
+      <mID>BB</mID>
+      <mID>C5</mID>
+      <mID>D8</mID>
+      <mID>63</mID>
+      <mID>60</mID>
+      <mID>E7</mID>
+      <mID>47</mID>
+      <mID>B5</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>buffer_size</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>120.0</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>/tf</name>
+      <type>tf2_msgs/msg/TFMessage</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>/tf_static</name>
+      <type>tf2_msgs/msg/TFMessage</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>1</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+    <serviceProfile>
+      <id>tf2_buffer_server</id>
+      <methodList>
+        <methodName>tf2_buffer_server</methodName>
+        <retType>tf2_msgs/action/LookupTransform</retType>
+        <reqProvType>PROVIDED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"action"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run tf2_ros buffer_server</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","tf2_ros","buffer_server"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:tf2_ros/buffer_server","moduleKind":"ros2","package":"tf2_ros","category":"TF","interfaceSummary":"Subscribes to /tf and /tf_static and serves the lookup_transform action.","distributionNote":"The report lists this entry for ROS 2 Jazzy.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":5,"urls":["https://github.com/ros2/geometry2/blob/rolling/tf2_ros/CMakeLists.txt"],"upstreamSource":{"url":"https://github.com/ros2/geometry2/blob/jazzy/tf2_ros/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/ros2/geometry2/blob/f702874b1c8535d6a038230ab2cda0ba5d521ebd/tf2_ros/src/buffer_server.cpp","additionalImplementationUrls":["https://github.com/ros2/geometry2/blob/f702874b1c8535d6a038230ab2cda0ba5d521ebd/tf2_ros/src/buffer_server_main.cpp"]}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

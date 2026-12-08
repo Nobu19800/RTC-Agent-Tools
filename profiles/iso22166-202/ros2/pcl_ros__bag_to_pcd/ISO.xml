@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>bag_to_pcd</moduleName>
+  <description>Extracts point clouds from a recorded bag into PCD files.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>CC</mID>
+      <mID>4B</mID>
+      <mID>F1</mID>
+      <mID>8D</mID>
+      <mID>A9</mID>
+      <mID>20</mID>
+      <mID>5C</mID>
+      <mID>8E</mID>
+      <mID>B8</mID>
+      <mID>A8</mID>
+      <mID>B8</mID>
+      <mID>CD</mID>
+      <mID>C8</mID>
+      <mID>39</mID>
+      <mID>7F</mID>
+      <mID>86</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>bag_path</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>""</value>
+    </property>
+    <property>
+      <name>topic_name</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>""</value>
+    </property>
+    <property>
+      <name>output_directory</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>""</value>
+    </property>
+  </properties>
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run pcl_ros bag_to_pcd</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","pcl_ros","bag_to_pcd"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:pcl_ros/bag_to_pcd","moduleKind":"ros2","package":"pcl_ros","category":"Point-cloud I/O","interfaceSummary":"Reads bag storage containing PointCloud2 and writes PCD files.","distributionNote":"Registered on the upstream ros2 branch. The Jazzy CMake file does not enable this executable.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":72,"urls":["https://github.com/ros-perception/perception_pcl/blob/ros2/pcl_ros/CMakeLists.txt"],"upstreamSource":{"url":"https://github.com/ros-perception/perception_pcl/blob/ros2/pcl_ros/CMakeLists.txt","status":"other-ref-registration"},"implementationUrl":"https://github.com/ros-perception/perception_pcl/blob/562ada6b200ae7e44c41aea1fd4cf0da879ed376/pcl_ros/tools/bag_to_pcd.cpp","reviewNote":"The Jazzy build file leaves this executable disabled: https://github.com/ros-perception/perception_pcl/blob/jazzy/pcl_ros/CMakeLists.txt Reads a bag and writes files; topic_name selects a topic inside the bag, not a live ROS subscription."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

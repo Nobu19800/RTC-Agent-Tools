@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>waypoint_follower</moduleName>
+  <description>Visits ordered waypoints and optionally runs a task at each waypoint.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>E4</mID>
+      <mID>AF</mID>
+      <mID>9B</mID>
+      <mID>5E</mID>
+      <mID>2A</mID>
+      <mID>4E</mID>
+      <mID>59</mID>
+      <mID>68</mID>
+      <mID>8F</mID>
+      <mID>F8</mID>
+      <mID>26</mID>
+      <mID>09</mID>
+      <mID>93</mID>
+      <mID>46</mID>
+      <mID>FA</mID>
+      <mID>14</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>stop_on_failure</name>
+      <type>bool</type>
+      <immutable>false</immutable>
+      <value>true</value>
+    </property>
+    <property>
+      <name>loop_rate</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+      <value>20</value>
+    </property>
+    <property>
+      <name>action_server_result_timeout</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>900.0</value>
+    </property>
+    <property>
+      <name>global_frame_id</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"map"</value>
+    </property>
+  </properties>
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>1</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+    <serviceProfile>
+      <id>follow_waypoints</id>
+      <methodList>
+        <methodName>follow_waypoints</methodName>
+        <retType>nav2_msgs/action/FollowWaypoints</retType>
+        <reqProvType>PROVIDED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"action"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run nav2_waypoint_follower waypoint_follower</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","nav2_waypoint_follower","waypoint_follower"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:nav2_waypoint_follower/waypoint_follower","moduleKind":"ros2","package":"nav2_waypoint_follower","category":"Nav2","interfaceSummary":"Serves the follow_waypoints action.","distributionNote":"The report lists this entry for ROS 2 Jazzy.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":20,"urls":["https://github.com/ros-navigation/navigation2/tree/jazzy/nav2_waypoint_follower"],"upstreamSource":{"url":"https://github.com/ros-navigation/navigation2/blob/jazzy/nav2_waypoint_follower/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/ros-navigation/navigation2/blob/c7046550547d382a5186d106b0895eda02485d7c/nav2_waypoint_follower/src/waypoint_follower.cpp"}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>lifecycle_manager</moduleName>
+  <description>Manages ordered lifecycle transitions for a group of Nav2 nodes.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>4B</mID>
+      <mID>A6</mID>
+      <mID>97</mID>
+      <mID>E9</mID>
+      <mID>F8</mID>
+      <mID>A7</mID>
+      <mID>54</mID>
+      <mID>CF</mID>
+      <mID>91</mID>
+      <mID>13</mID>
+      <mID>C2</mID>
+      <mID>C3</mID>
+      <mID>D4</mID>
+      <mID>D8</mID>
+      <mID>D4</mID>
+      <mID>57</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>autostart</name>
+      <type>bool</type>
+      <immutable>false</immutable>
+      <value>false</value>
+    </property>
+    <property>
+      <name>bond_timeout</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>4.0</value>
+    </property>
+    <property>
+      <name>bond_respawn_max_duration</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>10.0</value>
+    </property>
+    <property>
+      <name>attempt_respawn_reconnection</name>
+      <type>bool</type>
+      <immutable>false</immutable>
+      <value>true</value>
+    </property>
+  </properties>
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>1</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+    <serviceProfile>
+      <id>manage_nodes</id>
+      <methodList>
+        <methodName>manage_nodes</methodName>
+        <retType>nav2_msgs/srv/ManageLifecycleNodes</retType>
+        <reqProvType>PROVIDED</reqProvType>
+      </methodList>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"service"}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run nav2_lifecycle_manager lifecycle_manager</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","nav2_lifecycle_manager","lifecycle_manager"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:nav2_lifecycle_manager/lifecycle_manager","moduleKind":"ros2","package":"nav2_lifecycle_manager","category":"Nav2","interfaceSummary":"Provides the manage_nodes service and calls the managed nodes' lifecycle services.","distributionNote":"The report lists this entry for ROS 2 Jazzy.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":21,"urls":["https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/configuring_lifecycle_manager/"],"upstreamSource":{"url":"https://github.com/ros-navigation/navigation2/blob/jazzy/nav2_lifecycle_manager/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/ros-navigation/navigation2/blob/c7046550547d382a5186d106b0895eda02485d7c/nav2_lifecycle_manager/src/lifecycle_manager.cpp","reviewNote":"Managed node names determine the lifecycle service clients."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

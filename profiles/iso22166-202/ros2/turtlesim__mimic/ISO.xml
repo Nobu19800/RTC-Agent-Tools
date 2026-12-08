@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>mimic</moduleName>
+  <description>Makes one turtle mimic another.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>BD</mID>
+      <mID>F3</mID>
+      <mID>D1</mID>
+      <mID>9E</mID>
+      <mID>53</mID>
+      <mID>F3</mID>
+      <mID>57</mID>
+      <mID>A1</mID>
+      <mID>A1</mID>
+      <mID>FF</mID>
+      <mID>2B</mID>
+      <mID>39</mID>
+      <mID>65</mID>
+      <mID>8B</mID>
+      <mID>DF</mID>
+      <mID>26</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables>
+    <variable>
+      <name>input/pose</name>
+      <type>turtlesim/msg/Pose</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>output/cmd_vel</name>
+      <type>geometry_msgs/msg/Twist</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run turtlesim mimic</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","turtlesim","mimic"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:turtlesim/mimic","moduleKind":"ros2","package":"turtlesim","category":"Tutorials","interfaceSummary":"Reads the source turtle pose and publishes velocity commands to the target turtle.","distributionNote":"ROS 2 Jazzy package ros-jazzy-turtlesim. The default node name is turtle_mimic. Remap input/pose and output/cmd_vel to the source and target turtle topics.","source":{"urls":["https://github.com/ros/ros_tutorials/tree/c83136eb8d0d3ed52eb0906183dd86ca309a4ed2/turtlesim"],"upstreamSource":{"url":"https://github.com/ros/ros_tutorials/blob/c83136eb8d0d3ed52eb0906183dd86ca309a4ed2/turtlesim/CMakeLists.txt","status":"verified"},"implementationUrl":"https://github.com/ros/ros_tutorials/blob/c83136eb8d0d3ed52eb0906183dd86ca309a4ed2/turtlesim/tutorials/mimic.cpp","additionalImplementationUrls":["https://github.com/ros/ros_tutorials/blob/c83136eb8d0d3ed52eb0906183dd86ca309a4ed2/turtlesim/launch/multisim.launch.py"]}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

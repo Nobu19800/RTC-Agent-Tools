@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>Registered three-point position controller</moduleName>
+  <description>Registered controller that visits three absolute targets using existing legacy Drone move PDUs.</description>
+  <manufacturer>Local Hakoniwa Business Pack implementation; legal manufacturer not assigned</manufacturer>
+  <examples>Validated Windows 11 + WSL2 three-point simulated Drone composition</examples>
+  <idnType>
+    <moduleID>
+      <mID>2C</mID>
+      <mID>E0</mID>
+      <mID>40</mID>
+      <mID>29</mID>
+      <mID>DB</mID>
+      <mID>39</mID>
+      <mID>5A</mID>
+      <mID>07</mID>
+      <mID>B2</mID>
+      <mID>94</mID>
+      <mID>1F</mID>
+      <mID>F8</mID>
+      <mID>1B</mID>
+      <mID>0A</mID>
+      <mID>79</mID>
+      <mID>FB</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables>
+    <variable>
+      <description>Request and response share one channel. Current Python converter emits 80 bytes; writes are zero-padded to channel capacity.</description>
+      <name>drone-move-input</name>
+      <type>hako_msgs/HakoDroneCmdMove</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"robot":"Drone","capacityBytes":104,"transport":"Hakoniwa mmap PDU","pduName":"drone_cmd_move","fields":[{"name":"header.request","dataType":"boolean","unit":"","description":"Request flag"},{"name":"header.result","dataType":"boolean","unit":"","description":"Completion response flag"},{"name":"header.result_code","dataType":"int32","unit":"","description":"Completion code; 0 is accepted by this controller"},{"name":"x","dataType":"float64","unit":"m","description":"Absolute simulation ROS-frame X"},{"name":"y","dataType":"float64","unit":"m","description":"Absolute simulation ROS-frame Y"},{"name":"z","dataType":"float64","unit":"m","description":"Absolute simulation ROS-frame Z"},{"name":"speed","dataType":"float64","unit":"m/s","description":"Requested speed"},{"name":"yaw_deg","dataType":"float64","unit":"deg","description":"Target yaw"}],"channelId":7}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <description>Request and response share one channel. Current Python converter emits 80 bytes; writes are zero-padded to channel capacity.</description>
+      <name>drone-move-output</name>
+      <type>hako_msgs/HakoDroneCmdMove</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"robot":"Drone","capacityBytes":104,"transport":"Hakoniwa mmap PDU","pduName":"drone_cmd_move","fields":[{"name":"header.request","dataType":"boolean","unit":"","description":"Request flag"},{"name":"header.result","dataType":"boolean","unit":"","description":"Completion response flag"},{"name":"header.result_code","dataType":"int32","unit":"","description":"Completion code; 0 is accepted by this controller"},{"name":"x","dataType":"float64","unit":"m","description":"Absolute simulation ROS-frame X"},{"name":"y","dataType":"float64","unit":"m","description":"Absolute simulation ROS-frame Y"},{"name":"z","dataType":"float64","unit":"m","description":"Absolute simulation ROS-frame Z"},{"name":"speed","dataType":"float64","unit":"m/s","description":"Requested speed"},{"name":"yaw_deg","dataType":"float64","unit":"deg","description":"Target yaw"}],"channelId":7}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>2</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+    <serviceProfile>
+      <id>registered-controller-lifecycle</id>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"Core callbacks","description":"asset_register, start, on_initialize, on_simulation_step, on_reset; no external-client initialization."}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+    <serviceProfile>
+      <id>position-route</id>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"kind":"pdu-request-response","description":"Single outstanding request; wait for completion and minimum send interval before next target; reset restores the first target."}</value>
+        </nv>
+      </additionalInfo>
+    </serviceProfile>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>${FOUNDATION_ROOT}/install/python/bin/python3</exeFileURL>
+      <shellCmd>'${FOUNDATION_ROOT}/install/python/bin/python3' '${BUSINESS_PACK_ROOT}/tools/recipe/assets/position_command/publish.py' 1.5 .5 1 --delay 10 --timeout 25 --waypoint 1.5 -.5 1 --waypoint 0 0 1 --interval 8 --loop</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"workingDirectory":"${RECIPE_ROOT}","environment":{"HAKO_CONFIG_PATH":"${RECIPE_ROOT}/config/cpp_core_config.json","HAKO_PROFILE_SERVICE_CLIENT":"0","PYTHONUNBUFFERED":"1"},"pathReferences":{"${RECIPE_ROOT}":"Resolved recipe runtime root supplied by the deployment environment","${FOUNDATION_ROOT}":"Selected compatible Foundation root supplied by the deployment environment","${DRONE_ROOT}":"Compatible Drone distribution root supplied by the deployment environment","${BUSINESS_PACK_ROOT}":"Business Pack checkout root supplied by the deployment environment"},"dependencies":["drone-service-1"],"arguments":["${BUSINESS_PACK_ROOT}/tools/recipe/assets/position_command/publish.py","1.5",".5","1","--delay","10","--timeout","25","--waypoint","1.5","-.5","1","--waypoint","0","0","1","--interval","8","--loop"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"hakoniwa.drone-three-point.position-command","id":"position-command","moduleKind":"hakoniwa","catalogReferences":[{"componentId":"hakoniwa-drone-core","path":"catalog/components/hakoniwa-drone-core.yaml","relationship":"controls","description":"Recipe-local controller using the cataloged simulator; no standalone controller catalog entry is asserted."}],"properties":{"stepUsec":"20000","waypointsMeter":"[[1.5,0.5,1],[1.5,-0.5,1],[0,0,1]]","speedMeterPerSec":"0.5","yawDegree":"0","initialDelaySimulationSec":"10","minimumSendIntervalSimulationSec":"8","replyTimeoutSimulationSec":"25","loop":"true"},"status":{"description":"Declared states/observations, not a live status snapshot or a newly implemented status service.","states":["SEND","WAIT_REPLY","DONE","Failure causes nonzero process exit"]},"requirements":["Windows 11 host; Ubuntu 24.04 WSL2 x86_64 execution","Shared compatible Foundation Core / PDU definitions / isolated mmap domain","One Conductor owned by Drone service; do not start a second owner","Launcher before_start asset; hako-cmd start begins simulation time","Foundation CPython 3.12, SOABI-tagged hakopy and hakoniwa_pdu from the same Foundation"],"constraints":["Requires legacy-api Drone mode and takeoff completed before the first move.","No concurrent writer arbitration; only one move-command sender.","Interval is simulation time between sends, not guaranteed arrival duration.","Timeout does not cancel an in-flight movement."],"modelling":"Static integration datasheet for the tested profile; no safety certification, formal model or timing guarantee is claimed.","evidence":{"sources":[{"sha256":"f05c330e7c7be59f30902ad1701a135466134454173ace5a435dbb739b67fa15","description":"tools/recipe/assets/position_command/publish.py"},{"sha256":"1622ef1bffe8b9fffb2d2aac1478903902494c3018c0611b69b602588f737c46","description":"docs/validation/drone-three-point-pdu-2026-10-30/launcher.json"},{"sha256":"991db46e8a67389f4c9960d5acb7695c6ea4db802ae674054ec5ce10386f2b5f","description":"docs/validation/drone-three-point-pdu-2026-10-30.md"}],"verification":["Registration, PDU movement and/or composition evidence is scoped to the cited local tests. Full declared interface coverage is not claimed."],"conformance":["ISO Annex B exact tags, types, cardinalities and official XSD validation remain unverified."]},"source":{"repository":"RTC-Agent-Tools"}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

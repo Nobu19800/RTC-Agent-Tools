@@ -242,8 +242,8 @@
         ],
         "source": {
           "repository": "RTC-Agent-Tools",
-          "path": "profiles/iso22166-202/drone-three-point/drone-service.xml",
-          "sha256": "844f873040df97114d7ae9821179ebe484716b7b723b7e295276ad66ddb4f5ca"
+          "path": "profiles/iso22166-202/drone-three-point/drone-service/ISO.xml",
+          "sha256": "e0a631b12ded92b92f6b516a75340fd2e74077d20e99397b46f4ea0b7e7508b1"
         },
         "name": "Hakoniwa Drone legacy API simulator",
         "instanceName": "drone_sim",

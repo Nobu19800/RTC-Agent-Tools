@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>point_cloud_xyz_node</moduleName>
+  <description>Projects a rectified depth image into an XYZ point cloud.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>2B</mID>
+      <mID>4E</mID>
+      <mID>E3</mID>
+      <mID>2B</mID>
+      <mID>FD</mID>
+      <mID>09</mID>
+      <mID>5B</mID>
+      <mID>81</mID>
+      <mID>A6</mID>
+      <mID>1F</mID>
+      <mID>A5</mID>
+      <mID>26</mID>
+      <mID>D9</mID>
+      <mID>AF</mID>
+      <mID>D5</mID>
+      <mID>3F</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>depth_image_transport</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"raw"</value>
+    </property>
+    <property>
+      <name>queue_size</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+      <value>5</value>
+    </property>
+    <property>
+      <name>invalid_depth</name>
+      <type>double</type>
+      <immutable>false</immutable>
+      <value>0.0</value>
+    </property>
+    <property>
+      <name>max_pixels</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>image_rect</name>
+      <type>sensor_msgs/msg/Image</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>camera_info</name>
+      <type>sensor_msgs/msg/CameraInfo</type>
+      <ioType>IN</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+    <variable>
+      <name>points</name>
+      <type>sensor_msgs/msg/PointCloud2</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run depth_image_proc point_cloud_xyz_node</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","depth_image_proc","point_cloud_xyz_node"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:depth_image_proc/point_cloud_xyz_node","moduleKind":"ros2","package":"depth_image_proc","category":"Depth point clouds","interfaceSummary":"Takes depth Image and CameraInfo and publishes PointCloud2.","distributionNote":"The report lists this entry for ROS 2 Jazzy.","source":{"report":"deep-research-report.md","reportSha256":"a8ac313c49c6b958a86bc11474c8a694c69f7968c10bd8d71edd93c87c2f93b6","reportRow":44,"urls":["https://github.com/ros-perception/image_pipeline/blob/rolling/depth_image_proc/CMakeLists.txt"],"upstreamSource":{"url":"https://github.com/ros-perception/image_pipeline/blob/jazzy/depth_image_proc/CMakeLists.txt","status":"jazzy-registration"},"implementationUrl":"https://github.com/ros-perception/image_pipeline/blob/6c3df3099bc7b1ec92215719215c8eefd0d3aa69/depth_image_proc/src/point_cloud_xyz.cpp","reviewNote":"Base topic names assume raw image transport; subscriptions may be created lazily."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>nav2_costmap_2d</moduleName>
+  <description>Runs a standalone Nav2 costmap lifecycle node.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>74</mID>
+      <mID>BB</mID>
+      <mID>8B</mID>
+      <mID>F2</mID>
+      <mID>CA</mID>
+      <mID>EE</mID>
+      <mID>50</mID>
+      <mID>88</mID>
+      <mID>B3</mID>
+      <mID>D8</mID>
+      <mID>F1</mID>
+      <mID>8C</mID>
+      <mID>D4</mID>
+      <mID>31</mID>
+      <mID>EB</mID>
+      <mID>43</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties />
+  <ioVariables />
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run nav2_costmap_2d nav2_costmap_2d</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","nav2_costmap_2d","nav2_costmap_2d"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:nav2_costmap_2d/nav2_costmap_2d","moduleKind":"ros2","package":"nav2_costmap_2d","category":"Navigation","interfaceSummary":"Runs a standalone Nav2 costmap lifecycle node.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-nav2-costmap-2d (1.3.13-1noble.20260903.024922).","source":{"urls":["https://github.com/ros-planning/navigation2","https://github.com/SteveMacenski/navigation2-release/tree/release/jazzy/nav2_costmap_2d/1.3.13-1","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/SteveMacenski/navigation2-release/tree/release/jazzy/nav2_costmap_2d/1.3.13-1","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ros-planning/navigation2","binaryPackage":{"name":"ros-jazzy-nav2-costmap-2d","version":"1.3.13-1noble.20260903.024922","architecture":"amd64","path":"/opt/ros/jazzy/lib/nav2_costmap_2d/nav2_costmap_2d","evidence":"installed-executable"},"reviewNote":"Layer plugins and sensor subscriptions depend on the costmap YAML. No fixed interfaces are listed for this entry; inspect the runtime configuration."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>

@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SIM>
+  <moduleName>nmea_topic_serial_reader</moduleName>
+  <description>Publishes raw NMEA sentences read from a serial device.</description>
+  <manufacturer />
+  <idnType>
+    <moduleID>
+      <mID>78</mID>
+      <mID>DA</mID>
+      <mID>B2</mID>
+      <mID>99</mID>
+      <mID>46</mID>
+      <mID>AE</mID>
+      <mID>56</mID>
+      <mID>F0</mID>
+      <mID>B0</mID>
+      <mID>58</mID>
+      <mID>77</mID>
+      <mID>01</mID>
+      <mID>9D</mID>
+      <mID>D5</mID>
+      <mID>53</mID>
+      <mID>82</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <mID>00</mID>
+      <iID>00</iID>
+    </moduleID>
+    <informationModelVersion>1.0.0</informationModelVersion>
+  </idnType>
+  <properties>
+    <property>
+      <name>port</name>
+      <type>string</type>
+      <immutable>false</immutable>
+      <value>"/dev/ttyUSB0"</value>
+    </property>
+    <property>
+      <name>baud</name>
+      <type>integer</type>
+      <immutable>false</immutable>
+      <value>4800</value>
+    </property>
+  </properties>
+  <ioVariables>
+    <variable>
+      <name>nmea_sentence</name>
+      <type>nmea_msgs/msg/Sentence</type>
+      <ioType>OUT</ioType>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"transport":"ROS 2 topic"}</value>
+        </nv>
+      </additionalInfo>
+    </variable>
+  </ioVariables>
+  <status />
+  <services>
+    <NoOfBasicService>0</NoOfBasicService>
+    <NoOfOptionalService>0</NoOfOptionalService>
+  </services>
+  <infra />
+  <exeForm>
+    <exeForm>
+      <exeFileURL>ros2</exeFileURL>
+      <shellCmd>ros2 run nmea_navsat_driver nmea_topic_serial_reader</shellCmd>
+      <additionalInfo>
+        <nv>
+          <name>rtc-agent-tools</name>
+          <value>{"arguments":["run","nmea_navsat_driver","nmea_topic_serial_reader"]}</value>
+        </nv>
+      </additionalInfo>
+    </exeForm>
+  </exeForm>
+  <additionalInfo>
+    <nv>
+      <name>rtc-agent-tools</name>
+      <value>{"catalogId":"ros2:nmea_navsat_driver/nmea_topic_serial_reader","moduleKind":"ros2","package":"nmea_navsat_driver","category":"GNSS drivers","interfaceSummary":"Publishes raw NMEA sentences read from a serial device.","distributionNote":"Confirmed in the Ubuntu Noble amd64 Jazzy binary package ros-jazzy-nmea-navsat-driver (2.0.1-3noble.20261105.091805).","source":{"urls":["https://github.com/ros-drivers/nmea_navsat_driver/blob/0ffe0aa764d60395437ab232ba913bdbe0c73f8a/src/libnmea_navsat_driver/nodes/nmea_topic_serial_reader.py","https://github.com/ros-drivers/nmea_navsat_driver/blob/0ffe0aa764d60395437ab232ba913bdbe0c73f8a/src/libnmea_navsat_driver/driver.py","https://github.com/ros2-gbp/nmea_navsat_driver-release/tree/release/jazzy/nmea_navsat_driver/2.0.1-3","https://raw.githubusercontent.com/ros/rosdistro/master/jazzy/distribution.yaml"],"upstreamSource":{"url":"https://github.com/ros2-gbp/nmea_navsat_driver-release/tree/release/jazzy/nmea_navsat_driver/2.0.1-3","status":"verified-jazzy-binary"},"implementationUrl":"https://github.com/ros-drivers/nmea_navsat_driver/blob/0ffe0aa764d60395437ab232ba913bdbe0c73f8a/src/libnmea_navsat_driver/nodes/nmea_topic_serial_reader.py","binaryPackage":{"name":"ros-jazzy-nmea-navsat-driver","version":"2.0.1-3noble.20261105.091805","architecture":"amd64","path":"/opt/ros/jazzy/lib/nmea_navsat_driver/nmea_topic_serial_reader","evidence":"deb-archive"},"reviewNote":"Configure the receiver address or serial device for the deployment."}}</value>
+    </nv>
+  </additionalInfo>
+</SIM>
