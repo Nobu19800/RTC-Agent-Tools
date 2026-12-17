@@ -1,4 +1,4 @@
-"""Collect exact-name iso22166_202.xml files from GitHub into the local SIM catalogs."""
+"""Collect exact-name SIM and ROSBuilder profiles from GitHub into the local SIM catalogs."""
 
 import argparse
 import base64
@@ -7,12 +7,14 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import sys
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from xml.etree.ElementTree import ParseError
 
-from build_rtc_catalog import GITHUB_API, github_api, search_rtc_xml
-from discovered_iso_profiles import DISCOVERY_DIR, ISO_PROFILE_FILENAME, MAX_PROFILE_BYTES, module_record
+from build_rtc_catalog import GITHUB_API, GitHubRateLimit, github_api, search_rtc_xml
+from discovered_iso_profiles import (DISCOVERY_DIR, DISCOVERY_FILENAMES, MAX_PROFILE_BYTES,
+                                     discovered_record, discovery_paths)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,7 +27,7 @@ def candidate(item):
     link = urlsplit(url)
     if (repo.get("private") is not False
             or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository)
-            or PurePosixPath(path).name != ISO_PROFILE_FILENAME
+            or PurePosixPath(path).name not in DISCOVERY_FILENAMES
             or ".." in PurePosixPath(path).parts
             or not re.fullmatch(r"[a-f0-9]{40}", blob)
             or link.scheme != "https" or link.netloc != "github.com"
@@ -52,9 +54,9 @@ def collect(root, items, current_repository):
     pending = {}
     rejected = unchanged = conflicts = 0
     existing = {}
-    for path in sorted(directory.glob(f"*/{ISO_PROFILE_FILENAME}")):
+    for path in discovery_paths(directory):
         source = json.loads(path.with_name("source.json").read_bytes())
-        existing[path.parent] = (source, module_record(path.read_bytes(), source)["catalogId"])
+        existing[path.parent] = (source, discovered_record(path.read_bytes(), source)["catalogId"])
     curated = {
         f"{node['moduleKind']}:{node['package']}/{node['executable']}"
         for node in json.loads((root / "catalog/ros2_catalog.json").read_bytes())["nodes"]
@@ -73,7 +75,7 @@ def collect(root, items, current_repository):
             continue
         try:
             raw = fetch_blob(source)
-            record = module_record(raw, source)
+            record = discovered_record(raw, source)
         except HTTPError as exc:
             if exc.code != 404:
                 raise
@@ -95,8 +97,8 @@ def collect(root, items, current_repository):
     for folder, (raw, source) in pending.items():
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "source.json").write_bytes((json.dumps(source, indent=2) + "\n").encode())
-        (folder / ISO_PROFILE_FILENAME).write_bytes(raw)
-    print(f"{ISO_PROFILE_FILENAME}: {len(pending)} imported or updated, {unchanged} unchanged, "
+        (folder / PurePosixPath(source["path"]).name).write_bytes(raw)
+    print(f"Discovered profiles: {len(pending)} imported or updated, {unchanged} unchanged, "
           f"{conflicts} conflicts, {rejected} invalid or unclassified")
 
 
@@ -107,8 +109,14 @@ def main():
     args = parser.parse_args()
     if not os.environ.get("GITHUB_TOKEN"):
         parser.error("GitHub code search requires GITHUB_TOKEN")
-    items = search_rtc_xml(f"filename:{ISO_PROFILE_FILENAME}", filename=ISO_PROFILE_FILENAME)
-    collect(ROOT, items, args.repository)
+    try:
+        items = [item for name in DISCOVERY_FILENAMES
+                 for item in search_rtc_xml(f"filename:{name}", filename=name)]
+        collect(ROOT, items, args.repository)
+    except GitHubRateLimit as error:
+        message = f"Profile discovery deferred; keeping existing profiles. {error}"
+        prefix = "::warning::" if os.environ.get("GITHUB_ACTIONS") == "true" else "Warning: "
+        print(prefix + message, file=sys.stderr)
 
 
 if __name__ == "__main__":

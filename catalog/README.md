@@ -48,9 +48,9 @@ python rtc_search.py catalog/openrtm_samples_catalog.json "ConsoleIn Python" --j
 
 ## ROS 2 ノード
 
-### GitHub で見つかった iso22166_202.xml の定期取り込み
+### GitHub の ISO・ROSBuilder プロファイルの定期取り込み
 
-RTC カタログと同じ GitHub Actions が毎月 1 日 18:00 UTC に実行されます。手動実行にも対応します。`scripts/collect_iso_profiles.py` は公開リポジトリのファイル名が正確に `iso22166_202.xml` の候補を検索し、Git blob の SHA と、名前空間なしの OpenRTP `SIM` の主要要素・入出力方向を検証します。検索結果は GitHub Code Search の索引と返却上限に従います。
+RTC カタログと同じ GitHub Actions が毎月 1 日 18:00 UTC に実行されます。手動実行にも対応します。`scripts/collect_iso_profiles.py` は公開リポジトリのファイル名が正確に `iso22166_202.xml` または `ROS.xml` の候補を検索し、Git blob の SHA と、OpenRTP `SIM` またはROSBuilderの `ROSProfile` の形式を検証します。検索結果は GitHub Code Search の索引と返却上限に従います。RTCBuilderの `RTC.xml` は一般RTCカタログで収集します。ROS 2ではパッケージ名とノード名が同じ場合、既存の項目を優先して重複登録を避けます。ROSBuilderのノード名を検索に使い、起動可否は未確認として扱います。
 
 SIM の `additionalInfo/nv` で `moduleKind=ros2` と `rosPackage` が宣言されたもの、または `exeForm` にモジュール名と一致する `ros2 run <package> <executable>` があるものは ROS 2 に分類します。`moduleKind=hakoniwa` が宣言されたものは箱庭に分類します。RTC-Agent-Tools の JSON 形式の注記も読み取ります。分類できないファイルは取り込みません。
 

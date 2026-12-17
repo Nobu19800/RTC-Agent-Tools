@@ -9,6 +9,9 @@ import xml.etree.ElementTree as ET
 
 
 ISO_PROFILE_FILENAME = "iso22166_202.xml"
+ROS_PROFILE_FILENAME = "ROS.xml"
+DISCOVERY_FILENAMES = (ISO_PROFILE_FILENAME, ROS_PROFILE_FILENAME)
+ROS_NAMESPACE = "http://www.openrtp.org/namespaces/ros"
 DISCOVERY_DIR = "profiles/iso22166-202/discovered"
 MAX_PROFILE_BYTES = 256 * 1024
 SIM_FIELDS = ("moduleName", "description", "manufacturer", "examples", "idnType",
@@ -99,6 +102,64 @@ def sim_document(raw):
                 if field(method, "reqProvType") not in ("REQUIRED", "PROVIDED"):
                     raise ValueError("Invalid SIM service direction")
     return root
+
+
+def discovery_paths(directory):
+    return sorted(path for name in DISCOVERY_FILENAMES for path in directory.glob(f"*/{name}"))
+
+
+def ros_builder_record(raw, provenance):
+    if len(raw) > MAX_PROFILE_BYTES:
+        raise ValueError("ROS profile exceeds size limit")
+    xml = raw.decode("utf-8-sig")
+    if re.search(r"<!\s*(?:DOCTYPE|ENTITY)", xml, re.IGNORECASE):
+        raise ValueError("DOCTYPE and entity declarations are unsupported")
+    root = ET.fromstring(xml)
+    ns = "{" + ROS_NAMESPACE + "}"
+    basic = root.findall(ns + "BasicInfo")
+    if root.tag != ns + "ROSProfile" or len(basic) != 1:
+        raise ValueError("Expected an OpenRTP ROSProfile with one BasicInfo")
+
+    def attr(element, key):
+        return element.get(ns + key, element.get(key, "")).strip()
+
+    package, name = (attr(basic[0], key) for key in ("package_name", "node_name"))
+    if not re.fullmatch(r"[a-z][a-z0-9_]*", package) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name):
+        raise ValueError("Invalid ROSBuilder package or node name")
+    description = attr(basic[0], "description")
+    topics, services, parameters = [], [], []
+    for item in root.findall(ns + "Topics"):
+        role = {"Publish": "output", "Subscribe": "input"}.get(attr(item, "topic_role"))
+        topic, type_name = (attr(item, key) for key in ("topic_name", "message_type"))
+        if topic and type_name and role:
+            topics.append(dict(name=topic, dataType=type_name, direction=role, transport="ROS 2 topic"))
+    for tag, kind, roles in (
+        ("Services", "service", {"Server": "server", "Client": "client"}),
+        ("Actions", "action", {"ActionServer": "server", "ActionClient": "client"}),
+    ):
+        for item in root.findall(ns + tag):
+            role = roles.get(attr(item, kind + "_role"))
+            interface, type_name = (attr(item, kind + suffix) for suffix in ("_name", "_type"))
+            if interface and type_name and role:
+                services.append(dict(name=interface, dataType=type_name, kind=kind, role=role))
+    for item in root.findall(ns + "Parameters"):
+        parameter, type_name = (attr(item, key) for key in ("parameter_name", "data_type"))
+        if parameter and type_name:
+            parameters.append(dict(name=parameter, type=type_name))
+    origin = provenance["repository"] + "/" + provenance["path"]
+    return dict(moduleKind="ros2", catalogId=f"ros2:{package}/{name}", package=package,
+                executable=name, moduleId=uuid.uuid5(uuid.NAMESPACE_URL, "github:" + origin).urn,
+                description=description, interfaceSummary=description, category="Discovered ROSBuilder profiles",
+                topics=topics, servicesAndActions=services, parameters=parameters, launch=None,
+                distributionNote="ROSBuilder node name; executable and launch are unverified.",
+                profile=dict(format="OpenRTP ROSBuilder", namespace=ROS_NAMESPACE),
+                source=dict(github=provenance, urls=[provenance["url"]]))
+
+
+def discovered_record(raw, provenance):
+    if provenance["path"].rsplit("/", 1)[-1] == ROS_PROFILE_FILENAME:
+        return ros_builder_record(raw, provenance)
+    return module_record(raw, provenance)
 
 
 def module_record(raw, provenance):
@@ -192,10 +253,10 @@ def module_record(raw, provenance):
 
 
 def discovered_records(root, kind):
-    for path in sorted((root / DISCOVERY_DIR).glob(f"*/{ISO_PROFILE_FILENAME}")):
+    for path in discovery_paths(root / DISCOVERY_DIR):
         raw = path.read_bytes()
         provenance = json.loads(path.with_name("source.json").read_bytes())
-        record = module_record(raw, provenance)
+        record = discovered_record(raw, provenance)
         if record["moduleKind"] != kind:
             continue
         path_key, hash_key = ("profilePath", "profileSha256") if kind == "ros2" else ("path", "sha256")

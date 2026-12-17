@@ -1,5 +1,7 @@
 # 搬送・検査・仕分けデモの実装
 
+[実機連動の改訂設計案（接続図とVPN）](system-design.md)
+
 | ファイル | 役割 |
 | --- | --- |
 | ConveyorProcessManager.py | Calc の指示を読み、仮想搬送、AGV 到着確認、検査、仕分け、実績記録を順に進める |
@@ -8,17 +10,17 @@
 | CobottaSortRTC.py | Windows で JARA_ARM Common・Middle を OrinArmServiceTransport に接続し、仕分け処理へ渡す |
 | run_rtc.py / connect_transports.py | RTC の起動入口と単一ポートの接続・照合・切断 |
 
-工程管理と仕分け RTC の実装言語は Python。検査 RTC と同じ IDL バインディングを利用する。OpenRTM-aist Python はサービス相互運用対応版を用意する。工程管理側は ROS2Transport と Python の箱庭通信プラグインを読み込む。工程管理から既存 OOoCalcControl へのサービスと、検査・仕分け RTC への DataPort は設計図どおりの通常の CORBA 接続を使用する。
+工程管理と仕分け RTC の実装言語は Python。検査 RTC と同じ IDL バインディングを利用する。OpenRTM-aist Python はサービス相互運用対応版を用意する。工程管理側は実機連動時にROS 1用のROSTransportとPythonの箱庭通信プラグインを読み込む。工程管理から既存 OOoCalcControl へのサービスと、検査・仕分け RTC への DataPort は設計図どおりの通常の CORBA 接続を使用する。
 
 IDL の生成にはこのディレクトリと隣の orin-image-service をインクルードパスに指定し、InspectionCapture.idl、ConveyorInspection.idl、ConveyorDemoTypes.idl を生成する。Calc は OOoRTCs の SpreadSheet.idl、COBOTTA は OpenRTM-aist の JARA_ARM IDL を生成する。各実行先の検索パスにバインディングを追加する。
 
 箱庭のプラントと工程管理は同じ HAKO_CONFIG_PATH を参照する。ConveyorPlant.py は CONVEYOR_COOKBOOK_RECIPE の cell.py を読み込む。コンベア側のチャネル・固定長レイアウトは pdutypes.json と pdu_contract.py で定義する。外部プロセス側の hakopy 初期化と共有メモリの準備は配備環境に合わせる。
 
-工程管理の Calc シートは「指示」A:D と「実績」A:E を使用し、2行目から読み書きする。この実装は1作業1個を処理する。AGV はメーカーの myagv_odometry_node の /cmd_vel と /odom を使う。固定直線の距離と速度は CONVEYOR_AGV_DISTANCE_M と CONVEYOR_AGV_SPEED_MPS で指定する。オドメトリで到着と停止を判定するため、初期姿勢・基準点と受け渡し位置の照合が必要となる。
+工程管理の Calc シートは「指示」A:D と「実績」A:E を使用し、2行目から読み書きする。実機連動時は1作業につき数量1〜3を処理する。AGV はメーカーの myagv_odometry_node の /cmd_vel と /odom を使う。固定直線の距離と速度は CONVEYOR_AGV_DISTANCE_M と CONVEYOR_AGV_SPEED_MPS で指定する。オドメトリで到着と停止を判定するため、初期姿勢・基準点と受け渡し位置の照合が必要となる。
 
 検査側は CONVEYOR_INSPECTION_DETECTOR、仕分け側は CONVEYOR_SORT_ROUTINE で機器・工程固有の処理を指定する。仕分け関数は common、middle、SortJob を受け、成功の真偽値と診断文字列を返す。COBOTTA のハンド操作とティーチング点は、この関数に機器仕様を反映してから動作確認する。
 
-実機との接続と動作は未検証。実機なしの統合試験は下記を参照。
+実機連動の構成と検証状況は改訂設計案を参照。実機なしの統合試験は下記を参照。
 
 ## RTC 間の接続
 
@@ -30,7 +32,7 @@ IDL の生成にはこのディレクトリと隣の orin-image-service をイ�
 | ConveyorProcessManager.sort_job | CobottaSortRTC.sort_job | CORBA DataPort |
 | CobottaSortRTC.sort_result | ConveyorProcessManager.sort_result | CORBA DataPort |
 
-箱庭アセット登録と共有 PDU 領域の準備後に工程管理 RTC を起動し、外部プロセスとして同じ領域に参加する。ROS 2 の接続設定は Fast RTPS のキーを使用する。対応する ROS 2 ドメインと RMW を配備先で揃える。単一ポート接続を作成し、通常の CORBA 接続を張ってから、各 RTC を活性化する。
+箱庭アセット登録と共有 PDU 領域の準備後に工程管理 RTC を起動し、外部プロセスとして同じ領域に参加する。実機連動のROS 1接続では、対応するROSマスターと各ホストのWireGuardアドレスを設定する。単一ポート接続を作成し、通常の CORBA 接続を張ってから、各 RTC を活性化する。
 
 ## 40 × 20 × 15 mm ワークの把持
 
@@ -96,7 +98,7 @@ ORBnativeCharCodeSet=UTF-8 bash check_simulated_workflow.sh --real-calc --native
 8. Calcの「指示」2行目に一意なID、品種、数量1、未処理を入力する。箱庭到着、myAGVの前進距離と速度ゼロ、Work0の検出座標、仕分け結果1個を順に照合する。「指示」D2の完了と「実績」A2:E2を読み戻す。異常時は追加指示を入れず、機器の停止を確認する。
 9. 工程管理RTCを非活性化して速度ゼロを確認し、myAGVドライバを終了する。COBOTTAの待機姿勢、停止、サーボOFFを読み戻してから仕分け・検査RTCを終了する。Calcブックを保存し、この試験で起動した箱庭・Calc・ROSマスターを終了する。
 
-この起動順での実機一連試験は未実施。既存の `check_simulated_workflow.sh` は箱庭・実Calcの確認に使用でき、実機起動の代用には使用しない。
+この節は1件試験用の手動起動手順。数量3の実機連動構成は改訂設計案を参照。既存の `check_simulated_workflow.sh` は箱庭・実Calcの確認に使用でき、実機起動の代用には使用しない。
 
 
 ### 数量3の作業指示

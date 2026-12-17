@@ -34,7 +34,7 @@ jobs:
         run: |
           python scripts/build_rtc_catalog.py
 
-      - name: Discover ISO SIM profiles and rebuild ROS 2 and Hakoniwa catalogs
+      - name: Discover ISO SIM and ROSBuilder profiles and rebuild ROS 2 and Hakoniwa catalogs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
