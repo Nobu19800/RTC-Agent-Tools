@@ -1,0 +1,34 @@
+diff --git a/OOoCalcRTC.py b/OOoCalcRTC.py
+index 78ef14b..3d969a0 100644
+--- a/OOoCalcRTC.py
++++ b/OOoCalcRTC.py
+@@ -732,8 +732,8 @@ class OOoCalcControl(CalcControl):
+   #
+ 
+   def getCell(self, l, c, sn):
+-    if self.m_comp.calc.sheets.hasByName(sn):
+-        sheet = self.m_comp.calc.sheets.getByName(sn)
++    if self.calc.sheets.hasByName(sn):
++        sheet = self.calc.sheets.getByName(sn)
+         CN = l+c
+         try:
+             cell = sheet.getCellRangeByName(CN)
+diff --git a/OOoRTC/CalcControl.py b/OOoRTC/CalcControl.py
+index a568272..def7f33 100644
+--- a/OOoRTC/CalcControl.py
++++ b/OOoRTC/CalcControl.py
+@@ -161,11 +161,9 @@ class mSpreadSheet_i (SpreadSheet__POA.mSpreadSheet):
+         guard = OpenRTM_aist.ScopedLock(self.m_comp._mutex)
+         try:
+             self.m_comp.set_string(l, c, sn, v)
+-        except:
+-            pass
+-        del guard
+-            
+-        raise CORBA.NO_IMPLEMENT(0, CORBA.COMPLETED_NO)
++        finally:
++            del guard
++
+         # *** Implement me
+         # Must return: None
+ 

@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from discovered_iso_profiles import discovered_records
+from discovered_iso_profiles import ISO_PROFILE_FILENAME, discovered_records
 from iso_profile import read_profile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,7 +21,7 @@ def asset_from_xml(path, source_root):
 
 
 def build(source_root):
-    paths = sorted((source_root / PROFILE_DIR).glob("*/ISO.xml"))
+    paths = sorted((source_root / PROFILE_DIR).glob(f"*/{ISO_PROFILE_FILENAME}"))
     if not paths:
         raise ValueError("no XML profiles found under " + str(source_root / PROFILE_DIR))
     assets = [asset_from_xml(path, source_root) for path in paths]

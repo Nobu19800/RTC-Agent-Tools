@@ -1,0 +1,14 @@
+{
+  "paths": [
+    {
+      "id": "conveyor",
+      "path": "pdutypes.json"
+    }
+  ],
+  "robots": [
+    {
+      "name": "Conveyor",
+      "pdutypes_id": "conveyor"
+    }
+  ]
+}

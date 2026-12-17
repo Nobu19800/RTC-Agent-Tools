@@ -20,3 +20,7 @@
 <a id="openrtm-lua-rtm-lua"></a>
 
 [RTM-Lua](ja/install-runtime.md#openrtm-lua-rtm-lua) · [RTM-Lua](en/install-runtime.md#openrtm-lua-rtm-lua)
+
+<a id="service-port-interop"></a>
+
+[サービスポート相互運用](ja/install-runtime.md#service-port-interop) · [Service-port interoperability](en/install-runtime.md#service-port-interop)

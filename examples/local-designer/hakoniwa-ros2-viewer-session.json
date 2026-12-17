@@ -242,7 +242,7 @@
         ],
         "source": {
           "repository": "RTC-Agent-Tools",
-          "path": "profiles/iso22166-202/drone-three-point/drone-service/ISO.xml",
+          "path": "profiles/iso22166-202/drone-three-point/drone-service/iso22166_202.xml",
           "sha256": "e0a631b12ded92b92f6b516a75340fd2e74077d20e99397b46f4ea0b7e7508b1"
         },
         "name": "Hakoniwa Drone legacy API simulator",
@@ -404,7 +404,7 @@
         ],
         "source": {
           "repository": "RTC-Agent-Tools",
-          "path": "profiles/iso22166-202/drone-three-point/visual-state-publisher/ISO.xml",
+          "path": "profiles/iso22166-202/drone-three-point/visual-state-publisher/iso22166_202.xml",
           "sha256": "56e871641b96b942fdedcd660ae5a723b67cb20f7a4e83320cbb21cc95f8e557"
         },
         "name": "Foundation Python Drone visual-state publisher",
@@ -489,7 +489,7 @@
         ],
         "source": {
           "repository": "RTC-Agent-Tools",
-          "path": "profiles/iso22166-202/drone-three-point/web-bridge/ISO.xml",
+          "path": "profiles/iso22166-202/drone-three-point/web-bridge/iso22166_202.xml",
           "sha256": "69f197157247c1dedc6919f5ef38a5bd48b676f59fc8cfd95295eac2693fb7ed"
         },
         "name": "Hakoniwa Core-aware fleets WebSocket bridge",

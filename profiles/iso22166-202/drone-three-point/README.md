@@ -6,10 +6,10 @@ OpenRTP-aist の RTC Builder が使う、名前空間なしの `SIM` 形式で�
 
 | XML | 対象 |
 | --- | --- |
-| drone-service/ISO.xml | legacy PDU APIのDroneシミュレータ |
-| position-command/ISO.xml | 3点巡回の登録型Pythonコントローラ |
-| visual-state-publisher/ISO.xml | 実際に使用したPython姿勢→可視化PDUアダプタ |
-| web-bridge/ISO.xml | Core連携WebSocket bridge |
+| drone-service/iso22166_202.xml | legacy PDU APIのDroneシミュレータ |
+| position-command/iso22166_202.xml | 3点巡回の登録型Pythonコントローラ |
+| visual-state-publisher/iso22166_202.xml | 実際に使用したPython姿勢→可視化PDUアダプタ |
+| web-bridge/iso22166_202.xml | Core連携WebSocket bridge |
 
 Launcher、HTTPサーバー、離陸準備用external client、Three.jsブラウザは対象に含めていません。
 `composition.json`はアセット間の接続をまとめた補助ファイルです。
@@ -30,7 +30,7 @@ Python/WSL2条件、Conductor所有者、制約、根拠ファイルのSHA-256�
 
 ## カタログ更新
 
-各アセットの `ISO.xml` を編集し、RTC-Agent-Tools のルートで `python scripts/build_hakoniwa_catalog.py` を実行します。`--check` を付けると XML とカタログの一致を確認できます。出典のファイルパスは Business Pack ルート相対です。
+各アセットの `iso22166_202.xml` を編集し、RTC-Agent-Tools のルートで `python scripts/build_hakoniwa_catalog.py` を実行します。`--check` を付けると XML とカタログの一致を確認できます。出典のファイルパスは Business Pack ルート相対です。
 
 ## 出典
 
@@ -67,10 +67,10 @@ Catalog側にはXMLへの参照を追加しません。関連付けはXMLからC
 
 | XML | Catalog component ID | 関連種別 |
 | --- | --- | --- |
-| [drone-service/ISO.xml](drone-service/ISO.xml) | [hakoniwa-drone-core](https://github.com/hakoniwalab/hakoniwa-business-pack/blob/main/catalog/components/hakoniwa-drone-core.yaml) | `implementation-profile`：実行構成のプロファイル |
-| [position-command/ISO.xml](position-command/ISO.xml) | hakoniwa-drone-core | `controls`：当該シミュレータを制御する別実装 |
-| [visual-state-publisher/ISO.xml](visual-state-publisher/ISO.xml) | hakoniwa-drone-core | `recipe-local-adapter-for`：姿勢出力に接続するRecipe内アダプタ |
-| [web-bridge/ISO.xml](web-bridge/ISO.xml) | [hakoniwa-pdu-bridge-core](https://github.com/hakoniwalab/hakoniwa-business-pack/blob/main/catalog/components/hakoniwa-pdu-bridge-core.yaml) | `implementation-profile`：実行構成のプロファイル |
+| [drone-service/iso22166_202.xml](drone-service/iso22166_202.xml) | [hakoniwa-drone-core](https://github.com/hakoniwalab/hakoniwa-business-pack/blob/main/catalog/components/hakoniwa-drone-core.yaml) | `implementation-profile`：実行構成のプロファイル |
+| [position-command/iso22166_202.xml](position-command/iso22166_202.xml) | hakoniwa-drone-core | `controls`：当該シミュレータを制御する別実装 |
+| [visual-state-publisher/iso22166_202.xml](visual-state-publisher/iso22166_202.xml) | hakoniwa-drone-core | `recipe-local-adapter-for`：姿勢出力に接続するRecipe内アダプタ |
+| [web-bridge/iso22166_202.xml](web-bridge/iso22166_202.xml) | [hakoniwa-pdu-bridge-core](https://github.com/hakoniwalab/hakoniwa-business-pack/blob/main/catalog/components/hakoniwa-pdu-bridge-core.yaml) | `implementation-profile`：実行構成のプロファイル |
 
 XMLのModule IDとCatalogのcomponent IDは別の識別子です。
 Catalogは提供元コンポーネント、XMLは今回の構成・実装のプロファイルなので、

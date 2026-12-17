@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "catalogKind": "ros1-nodes",
+  "nodes": [
+    {
+      "catalogId": "ros1:noetic:myagv_odometry/myagv_odometry_node",
+      "package": "myagv_odometry",
+      "executable": "myagv_odometry_node",
+      "distribution": "noetic",
+      "description": "Elephant Robotics myAGV 2023 Jetson Nano base driver for ROS 1.",
+      "sourceUrl": "https://github.com/elephantrobotics/myagv_ros/tree/myagv_ros_2023JN/myagv_odometry",
+      "notes": "The preinstalled Noetic executable initialized on the V1.0 controller and registered cmd_vel and odom. No odometry samples were received without velocity input in that check.",
+      "topics": [
+        {"name": "/cmd_vel", "direction": "input", "dataType": "geometry_msgs/Twist"},
+        {"name": "/odom", "direction": "output", "dataType": "nav_msgs/Odometry"},
+        {"name": "/imu_data", "direction": "output", "dataType": "sensor_msgs/Imu"},
+        {"name": "/imu_raw_data", "direction": "output", "dataType": "sensor_msgs/Imu"},
+        {"name": "/Voltage", "direction": "output", "dataType": "std_msgs/Int8"}
+      ]
+    }
+  ]
+}

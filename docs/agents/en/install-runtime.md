@@ -6,7 +6,22 @@ Identify the intended host and architecture. On Ubuntu or inside WSL2 check `/et
 
 - **Windows** — Select the newest compatible MSI from the [official installer directory](https://packages.openrtm.org/pub/Windows/OpenRTM-aist/). Reuse compatible Visual Studio with C++ desktop development, Python, and CMake. Install missing prerequisites and confirm the architecture, tools, SDK, and Python imports used by deployment.
 - **Ubuntu and WSL2** — Use the [official Linux procedure](https://openrtm.org/ja/doc/installation/install_2_1/install_linux_2_1/install_2_1/). Download and inspect `openrtm2_install_ubuntu.sh` from the upstream repository, then run it with Bash on the intended host. For supported ROS2Transport packages, prepare the compatible ROS 2 installation first and use the documented `-l all --ros2` option.
-- <a id="c-openrtm-aist-in-wsl2"></a>**C++ on WSL2** — After setting up APT, check `apt-cache policy openrtm2`. Build and use the upstream C++ runtime when the candidate is `2.1.0-0`. Use the APT package when a newer candidate is offered.
+- <a id="c-openrtm-aist-in-wsl2"></a>**C++ on WSL2** — After setting up APT, check `apt-cache policy openrtm2`. Build and use the upstream C++ runtime when the candidate is `2.1.0-0`. Use a newer APT package when it meets the service-port interoperability requirement below.
+
+<a id="service-port-interop"></a>
+### OpenRTM service-port interoperability
+
+Use builds containing [C++ PR #1256](https://github.com/OpenRTM/OpenRTM-aist/pull/1256) and [Python PR #353](https://github.com/OpenRTM/OpenRTM-aist-Python/pull/353). Select packaged builds only after confirming these changes and the factories are available in the runtime the RTC will actually load. This condition also applies when selecting a newer APT package.
+
+If compatible packages cannot be confirmed, build C++ revision `4388d03d3c4cf581d0ec21ee72cfc023adb09fe4` and Python revision `3ee2b0a0bf59285478cf9e507d8593f4a23108d4` in isolated locations. On WSL2 use `~/rtc-agent-deps/service-port/cpp` as the CMake install prefix, and install Python with `python3 -m pip install --no-deps --target ~/rtc-agent-deps/service-port/python <Python source directory>`. Select the same C++ prefix for configuration, compilation and runtime.
+
+On WSL2, run the following from the RTC-Agent-Tools root and build or launch the RTCs in that same shell. When launching from Windows, source it in the WSL shell that starts the RTC. Verify the actual Python import location and both factories, and check which library the C++ executable loads.
+
+```bash
+source scripts/use_service_port_openrtm.sh
+```
+
+For an external service such as a ROS 2 service, also build or install and load the adapter for the selected middleware and service type before connecting the single service port.
 
 ## ROS 2 on Ubuntu and WSL2
 

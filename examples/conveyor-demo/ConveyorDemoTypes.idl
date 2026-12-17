@@ -1,0 +1,22 @@
+#ifndef CONVEYOR_DEMO_IDL
+#define CONVEYOR_DEMO_IDL
+#include "ConveyorInspection.idl"
+module ConveyorDemo {
+    struct SpawnObject { string work_id; unsigned long sequence_id; string product; unsigned long quantity; };
+    struct ObjectDetected { string work_id; unsigned long sequence_id; double sim_time; boolean detected; };
+    struct ObjectPose {
+        string work_id; unsigned long sequence_id; double sim_time;
+        double x; double y; double z; double qx; double qy; double qz; double qw;
+    };
+    struct AgvOdometry {
+        long sec; unsigned long nanosec; string frame_id; string child_frame_id;
+        double x; double y; double z; double qx; double qy; double qz; double qw;
+        double vx; double vy; double vz; double wx; double wy; double wz;
+    };
+    struct SortJob {
+        string work_id; boolean accepted; string classification; double x; double y; double z;
+        unsigned long placement_index;
+    };
+    struct SortResult { string work_id; boolean ok; unsigned long quantity; string diagnostic; };
+};
+#endif

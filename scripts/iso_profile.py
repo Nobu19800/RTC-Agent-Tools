@@ -36,7 +36,7 @@ def render_profile(record):
     provenance = {key: value for key, value in source.items()
                   if key not in {"path", "sha256", "profilePath", "profileSha256"}}
     ros = data["moduleKind"] == "ros2"
-    data.pop("ports", None)  # Hakoniwa catalog ports are derived from these SIM variables.
+    data.pop("ports", None)  # Catalog ports, when applicable, are derived from SIM variables.
     root = ET.Element("SIM")
     element(root, "moduleName", data.pop("executable" if ros else "componentName"))
     element(root, "description", data.pop("description"))
@@ -165,7 +165,7 @@ def read_profile(raw):
             fields["description"] = var.findtext("description")
         variables.append(fields)
     data["topics" if ros else "ioVariables"] = variables
-    if not ros:
+    if data["moduleKind"] == "hakoniwa":
         data["ports"] = hakoniwa_ports(variables)
     services = []
     for service in root.findall("services/serviceProfile"):

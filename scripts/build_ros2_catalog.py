@@ -9,7 +9,7 @@ import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from discovered_iso_profiles import discovered_records
+from discovered_iso_profiles import ISO_PROFILE_FILENAME, discovered_records
 from iso_profile import read_profile as read_sim, render_profile
 
 
@@ -286,10 +286,10 @@ def main():
         PROFILE_DIR.mkdir(parents=True, exist_ok=True)
         for name, content in profiles.items():
             legacy_path = Path(name)
-            path = PROFILE_DIR / legacy_path.stem / "ISO.xml"
+            path = PROFILE_DIR / legacy_path.stem / ISO_PROFILE_FILENAME
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(render_profile(read_report_profile(content, legacy_path)))
-    profiles = [read_profile(path) for path in sorted(PROFILE_DIR.glob("*/ISO.xml"))]
+    profiles = [read_profile(path) for path in sorted(PROFILE_DIR.glob(f"*/{ISO_PROFILE_FILENAME}"))]
     report_nodes = sorted((node for node in profiles if "reportRow" in node["source"]),
                           key=lambda node: node["source"]["reportRow"])
     standalone_nodes = sorted((node for node in profiles if "reportRow" not in node["source"]),

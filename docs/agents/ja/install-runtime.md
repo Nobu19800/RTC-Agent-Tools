@@ -24,7 +24,22 @@ dpkg -l 'openrtm2*'
 公式配布の ROS2Transport を使う場合は、先に対応する ROS 2 を用意し、公式手順に示される `-l all --ros2` を使う。必要な配布パッケージと、選んだ ROS 2 との互換性を確認する。
 
 <a id="c-openrtm-aist-in-wsl2"></a>
-WSL2 で **C++ 版を実行に使う場合**は、公式 APT ソースの設定後に `apt-cache policy openrtm2` を実行する。候補が `2.1.0-0` の場合は上流ソースをビルドし、その C++ 実行ファイルとライブラリを使う。これより新しい APT 版があれば APT 版を使う。ソースビルド時は使用したリビジョンとインストール先を記録する。[OpenRTM-aist ソース](https://github.com/OpenRTM/OpenRTM-aist)
+WSL2 で **C++ 版を実行に使う場合**は、公式 APT ソースの設定後に `apt-cache policy openrtm2` を実行する。候補が `2.1.0-0` の場合は上流ソースをビルドし、その C++ 実行ファイルとライブラリを使う。これより新しい APT 版は、下記のサービスポート相互運用の要件を満たす場合に使う。ソースビルド時は使用したリビジョンとインストール先を記録する。[OpenRTM-aist ソース](https://github.com/OpenRTM/OpenRTM-aist)
+
+<a id="service-port-interop"></a>
+### サービスポート相互運用に対応する OpenRTM
+
+このプロジェクトで使用する C++ 版と Python 版には、それぞれ [C++ PR #1256](https://github.com/OpenRTM/OpenRTM-aist/pull/1256) と [Python PR #353](https://github.com/OpenRTM/OpenRTM-aist-Python/pull/353) の変更を含める。パッケージ版を選ぶ場合は、バージョン番号に加えて該当変更の取り込みと、実際に使うランタイムでのファクトリの利用可否を確認する。この条件は上記の APT 版選定にも適用する。
+
+対応パッケージを確認できないときは、C++ 版は `4388d03d3c4cf581d0ec21ee72cfc023adb09fe4`、Python 版は `3ee2b0a0bf59285478cf9e507d8593f4a23108d4` を取得して分離した場所に導入する。WSL2 では `~/rtc-agent-deps/service-port/cpp` を CMake のインストール先にし、Python 版は `python3 -m pip install --no-deps --target ~/rtc-agent-deps/service-port/python <Python ソースディレクトリ>` で導入する。C++ RTC のビルドと起動では同じプレフィックスの CMake 設定、ヘッダー、ライブラリを選ぶ。
+
+WSL2 では RTC-Agent-Tools のルートで次を実行し、同じシェルでビルドや起動を行う。Windows 側から WSL を呼ぶ場合は、RTC を起動する WSL 側のシェルで読み込む。パッケージ版との取り違えを防ぐため、Python の実際の読み込み先と両ファクトリ、C++ 実行ファイルのリンク先を確認する。
+
+```bash
+source scripts/use_service_port_openrtm.sh
+```
+
+ROS 2 などの外部サービスとの接続では、ランタイムに加えて対象の通信方式とサービス型に対応するアダプターをビルドまたは導入し、ロードしてから単一ポート接続を行う。
 
 ## ROS 2 / Ubuntu・WSL2
 

@@ -1,0 +1,25 @@
+#ifndef CONVEYOR_INSPECTION_IDL
+#define CONVEYOR_INSPECTION_IDL
+
+#include "InspectionCapture.idl"
+
+module ConveyorDemo {
+    struct InspectionJob {
+        string work_id;
+    };
+
+    struct InspectionResult {
+        string work_id;
+        boolean ok;
+        boolean accepted;
+        string classification;
+        double confidence;
+        boolean position_valid;
+        double x;
+        double y;
+        double z;
+        string diagnostic;
+    };
+};
+
+#endif

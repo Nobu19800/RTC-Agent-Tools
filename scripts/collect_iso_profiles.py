@@ -1,4 +1,4 @@
-"""Collect exact-name ISO.xml files from GitHub into the local SIM catalogs."""
+"""Collect exact-name iso22166_202.xml files from GitHub into the local SIM catalogs."""
 
 import argparse
 import base64
@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 from xml.etree.ElementTree import ParseError
 
 from build_rtc_catalog import GITHUB_API, github_api, search_rtc_xml
-from discovered_iso_profiles import DISCOVERY_DIR, MAX_PROFILE_BYTES, module_record
+from discovered_iso_profiles import DISCOVERY_DIR, ISO_PROFILE_FILENAME, MAX_PROFILE_BYTES, module_record
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,7 +25,7 @@ def candidate(item):
     link = urlsplit(url)
     if (repo.get("private") is not False
             or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository)
-            or PurePosixPath(path).name != "ISO.xml"
+            or PurePosixPath(path).name != ISO_PROFILE_FILENAME
             or ".." in PurePosixPath(path).parts
             or not re.fullmatch(r"[a-f0-9]{40}", blob)
             or link.scheme != "https" or link.netloc != "github.com"
@@ -52,7 +52,7 @@ def collect(root, items, current_repository):
     pending = {}
     rejected = unchanged = conflicts = 0
     existing = {}
-    for path in sorted(directory.glob("*/ISO.xml")):
+    for path in sorted(directory.glob(f"*/{ISO_PROFILE_FILENAME}")):
         source = json.loads(path.with_name("source.json").read_bytes())
         existing[path.parent] = (source, module_record(path.read_bytes(), source)["catalogId"])
     curated = {
@@ -95,8 +95,8 @@ def collect(root, items, current_repository):
     for folder, (raw, source) in pending.items():
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "source.json").write_bytes((json.dumps(source, indent=2) + "\n").encode())
-        (folder / "ISO.xml").write_bytes(raw)
-    print(f"ISO.xml: {len(pending)} imported or updated, {unchanged} unchanged, "
+        (folder / ISO_PROFILE_FILENAME).write_bytes(raw)
+    print(f"{ISO_PROFILE_FILENAME}: {len(pending)} imported or updated, {unchanged} unchanged, "
           f"{conflicts} conflicts, {rejected} invalid or unclassified")
 
 
@@ -107,7 +107,7 @@ def main():
     args = parser.parse_args()
     if not os.environ.get("GITHUB_TOKEN"):
         parser.error("GitHub code search requires GITHUB_TOKEN")
-    items = search_rtc_xml("filename:ISO.xml", filename="ISO.xml")
+    items = search_rtc_xml(f"filename:{ISO_PROFILE_FILENAME}", filename=ISO_PROFILE_FILENAME)
     collect(ROOT, items, args.repository)
 
 

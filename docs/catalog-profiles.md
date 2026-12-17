@@ -28,7 +28,7 @@ RTC-Agent-Tools と RTSystemDesigner が提供するのは、検索・設計用�
 
 ## ISO 22166-202 に対応づけた XML
 
-各モジュール専用のディレクトリに `ISO.xml` を置きます。ファイルは OpenRTP-aist の RTC Builder が使う名前空間なしの `SIM` 形式で、`moduleName`、`idnType`、`properties`、`ioVariables`、`services`、`exeForm` に対応する情報を収録します。
+各モジュール専用のディレクトリに `iso22166_202.xml` を置きます。ファイルは OpenRTP-aist の RTC Builder が使う名前空間なしの `SIM` 形式で、`moduleName`、`idnType`、`properties`、`ioVariables`、`services`、`exeForm` に対応する情報を収録します。
 
 PDU のチャンネルと容量、ROS 2 のインターフェース種別、出典などは `additionalInfo/nv` に保持します。RTC-Agent-Tools のカタログ生成ツールがこの補足情報を読み込みます。モジュール識別子にはローカル UUID を使い、公式 Annex B への適合性は `not-assessed` です。 [ROS 2 プロファイルの出典と範囲](../profiles/iso22166-202/ros2/README.md)
 

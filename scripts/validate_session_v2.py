@@ -46,7 +46,7 @@ def validate(session):
                     "expected a finite JSON number")
         data = node.get("data")
         require(isinstance(data, dict), path + ".data", "expected an object")
-        require(data.get("moduleKind") in ("rtc", "ros2", "hakoniwa"), path + ".data.moduleKind", "unknown kind")
+        require(data.get("moduleKind") in ("rtc", "ros1", "ros2", "hakoniwa", "orin"), path + ".data.moduleKind", "unknown kind")
         for key in ("name", "instanceName"):
             value = data.get(key)
             require(isinstance(value, str) and value.strip(), path + ".data." + key, "expected nonempty text")

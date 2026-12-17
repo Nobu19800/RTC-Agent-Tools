@@ -8,6 +8,7 @@ import uuid
 import xml.etree.ElementTree as ET
 
 
+ISO_PROFILE_FILENAME = "iso22166_202.xml"
 DISCOVERY_DIR = "profiles/iso22166-202/discovered"
 MAX_PROFILE_BYTES = 256 * 1024
 SIM_FIELDS = ("moduleName", "description", "manufacturer", "examples", "idnType",
@@ -191,7 +192,7 @@ def module_record(raw, provenance):
 
 
 def discovered_records(root, kind):
-    for path in sorted((root / DISCOVERY_DIR).glob("*/ISO.xml")):
+    for path in sorted((root / DISCOVERY_DIR).glob(f"*/{ISO_PROFILE_FILENAME}")):
         raw = path.read_bytes()
         provenance = json.loads(path.with_name("source.json").read_bytes())
         record = module_record(raw, provenance)

@@ -1,0 +1,11 @@
+module ConveyorDemo {
+    typedef sequence<octet> ImageBytes;
+
+    exception CaptureError {
+        string reason;
+    };
+
+    interface InspectionCapture {
+        ImageBytes capture(in string work_id) raises (CaptureError);
+    };
+};

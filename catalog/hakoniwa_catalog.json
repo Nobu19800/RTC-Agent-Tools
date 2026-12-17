@@ -70,7 +70,7 @@
       },
       "source": {
         "repository": "RTC-Agent-Tools",
-        "path": "profiles/iso22166-202/drone-three-point/drone-service/ISO.xml",
+        "path": "profiles/iso22166-202/drone-three-point/drone-service/iso22166_202.xml",
         "sha256": "e0a631b12ded92b92f6b516a75340fd2e74077d20e99397b46f4ea0b7e7508b1"
       },
       "description": "Single simulated Drone using built-in physics and legacy PDU API; owns the built-in Conductor.",
@@ -587,7 +587,7 @@
       },
       "source": {
         "repository": "RTC-Agent-Tools",
-        "path": "profiles/iso22166-202/drone-three-point/position-command/ISO.xml",
+        "path": "profiles/iso22166-202/drone-three-point/position-command/iso22166_202.xml",
         "sha256": "33a2009ee0a442c3ac193bb628d5b9e53e11b33eae86e45b653bdbbd9e0d8bdc"
       },
       "description": "Registered controller that visits three absolute targets using existing legacy Drone move PDUs.",
@@ -974,7 +974,7 @@
       },
       "source": {
         "repository": "RTC-Agent-Tools",
-        "path": "profiles/iso22166-202/drone-three-point/visual-state-publisher/ISO.xml",
+        "path": "profiles/iso22166-202/drone-three-point/visual-state-publisher/iso22166_202.xml",
         "sha256": "56e871641b96b942fdedcd660ae5a723b67cb20f7a4e83320cbb21cc95f8e557"
       },
       "description": "Reads actual pose and publishes a one-drone visual-state packet; does not generate physics.",
@@ -1231,7 +1231,7 @@
       },
       "source": {
         "repository": "RTC-Agent-Tools",
-        "path": "profiles/iso22166-202/drone-three-point/web-bridge/ISO.xml",
+        "path": "profiles/iso22166-202/drone-three-point/web-bridge/iso22166_202.xml",
         "sha256": "69f197157247c1dedc6919f5ef38a5bd48b676f59fc8cfd95295eac2693fb7ed"
       },
       "description": "Registered bridge that forwards only the selected visual-state PDU from shared memory to WebSocket.",

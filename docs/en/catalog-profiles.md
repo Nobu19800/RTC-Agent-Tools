@@ -28,7 +28,7 @@ The general RTC catalog distinguishes candidates by component name and implement
 
 ## XML mapped to ISO 22166-202
 
-Each module has its own `ISO.xml`. These files use the unnamespaced `SIM` format of the OpenRTP-aist RTC Builder, with module information, identifiers, properties, variables, services, and launch details.
+Each module has its own `iso22166_202.xml`. These files use the unnamespaced `SIM` format of the OpenRTP-aist RTC Builder, with module information, identifiers, properties, variables, services, and launch details.
 
 The catalog builders read supplementary data from `additionalInfo/nv`, including PDU channels and capacities, ROS 2 interface kinds, and provenance. Module identifiers use local UUIDs. Official Annex B conformance remains `not-assessed`. [ROS 2 profile provenance and scope](../../profiles/iso22166-202/ros2/README.md)
 

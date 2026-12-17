@@ -1,0 +1,50 @@
+[
+  {
+    "channel_id": 0,
+    "pdu_size": 8,
+    "name": "belt_speed",
+    "type": "conveyor_demo/belt_speed"
+  },
+  {
+    "channel_id": 1,
+    "pdu_size": 1,
+    "name": "enable",
+    "type": "conveyor_demo/enable"
+  },
+  {
+    "channel_id": 2,
+    "pdu_size": 104,
+    "name": "spawn_object",
+    "type": "conveyor_demo/spawn_object"
+  },
+  {
+    "channel_id": 3,
+    "pdu_size": 77,
+    "name": "object_detected",
+    "type": "conveyor_demo/object_detected"
+  },
+  {
+    "channel_id": 4,
+    "pdu_size": 132,
+    "name": "object_pose",
+    "type": "conveyor_demo/object_pose"
+  },
+  {
+    "channel_id": 5,
+    "pdu_size": 4,
+    "name": "object_count",
+    "type": "conveyor_demo/object_count"
+  },
+  {
+    "channel_id": 6,
+    "pdu_size": 65,
+    "name": "sort_request",
+    "type": "conveyor_demo/sort_request"
+  },
+  {
+    "channel_id": 7,
+    "pdu_size": 65,
+    "name": "sort_complete",
+    "type": "conveyor_demo/sort_complete"
+  }
+]

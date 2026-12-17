@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "1.0",
+  "catalogKind": "orin-providers",
+  "sourceDirectory": "profiles/iso22166-202/orin",
+  "providers": [
+  ]
+}
